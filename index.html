@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ClubPulse — Live Football Club Hub</title>
 
-  <meta name="theme-color" content="#070a11" />
+  <meta name="theme-color" content="#060911" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ClubPulse" />
   <link rel="manifest" href="manifest.json" />
@@ -19,28 +20,28 @@
 
   <style>
     :root {
-      --bg: #070a11;
-      --surface: #101624;
-      --surface-2: #172033;
-      --surface-3: #1e2940;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
+      --bg: #060911;
+      --glass-bg: rgba(18, 25, 42, 0.56);
+      --glass-bg-strong: rgba(15, 22, 38, 0.72);
+      --glass-bg-light: rgba(255, 255, 255, 0.065);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-rim-top: rgba(255, 255, 255, 0.34);
+      --glass-rim-bottom: rgba(255, 255, 255, 0.05);
+      --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
       --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #8b9bb4;
+      --text-soft: #d5dfed;
+      --muted: #8fa1bc;
       --club: hsl(0, 84%, 60%);
-      --club-soft: hsla(0, 84%, 60%, 0.16);
-      --club-glow: hsla(0, 84%, 60%, 0.30);
-      --win: #22c55e;
-      --draw: #f59e0b;
-      --loss: #ef4444;
-      --nav-height: 70px;
+      --club-2: hsl(24, 90%, 56%);
+      --club-soft: hsla(0, 84%, 60%, 0.22);
+      --club-glow: hsla(0, 84%, 60%, 0.38);
+      --dock-space: 102px;
       --reader-size: 18px;
-      --reader-bg: #070a11;
-      --reader-surface: #101624;
+      --reader-bg: #060911;
+      --reader-surface: rgba(20, 28, 46, 0.74);
       --reader-text: #e6edf7;
       --reader-heading: #ffffff;
-      --reader-muted: #8b9bb4;
+      --reader-muted: #93a4be;
     }
 
     * {
@@ -48,53 +49,140 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
+    input, textarea, .reader-body, .reader-body * {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    /* LOCKED NATIVE APP VIEWPORT — Blocks browser pull-to-refresh & webpage bounce */
     html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
     }
 
-    body.reader-open {
+    /* Animated Liquid Ambient Orbs (Refract behind glass surfaces) */
+    .liquid-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #0d1527 0%, #060911 65%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.62;
+      will-change: transform;
+      transition: background 0.7s ease;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -110px;
+      left: -70px;
+      background: var(--club-glow);
+      animation: drift1 16s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 310px;
+      height: 310px;
+      top: 16%;
+      right: -120px;
+      background: var(--club-soft);
+      opacity: 0.75;
+      animation: drift2 20s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 280px;
+      bottom: -90px;
+      left: 20%;
+      background: var(--club-glow);
+      opacity: 0.36;
+      animation: drift3 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.14); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 55px) scale(1.1); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.15); }
+    }
+
+    /* Core Liquid Glass Utility */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(10, 15, 28, 0.52) 100%);
+      backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+      -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-rim-top),
+        inset 0 -1px 0 0 var(--glass-rim-bottom),
+        var(--glass-shadow);
+    }
+
+    .liquid-glass-subtle {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.085) 0%, rgba(16, 23, 39, 0.62) 100%);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Native App Frame */
+    .app-frame {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
 
-    /* Ambient Stadium Lighting */
-    .stadium-glow {
-      position: fixed;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 130vw;
-      height: 380px;
-      background: radial-gradient(ellipse at center, var(--club-glow) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-      transition: background 0.55s ease;
-    }
-
-    .app-shell {
+    /* Floating Liquid Glass Header */
+    .header-wrap {
       position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding-bottom: calc(var(--nav-height) + 34px + env(safe-area-inset-bottom));
+      z-index: 30;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 6px;
+      flex-shrink: 0;
     }
 
-    /* Sticky Top Header */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(7, 10, 17, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(11px + env(safe-area-inset-top)) 16px 11px;
+      border-radius: 22px;
+      padding: 9px 12px;
+      transition: border-radius 0.25s ease;
     }
 
     .topbar-row {
@@ -107,42 +195,41 @@
     .club-identity {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       cursor: pointer;
       min-width: 0;
       flex: 1;
     }
 
     .club-crest-wrap {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
-      background: linear-gradient(145deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px var(--club-soft);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
-      box-shadow: 0 6px 18px var(--club-soft);
-      position: relative;
     }
 
     .club-crest-wrap img {
-      width: 31px;
-      height: 31px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
     }
 
     .crest-fallback {
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: #fff;
-      background: var(--club);
+      background: linear-gradient(135deg, var(--club), var(--club-2));
       width: 100%;
       height: 100%;
       display: grid;
       place-items: center;
-      letter-spacing: 0.03em;
     }
 
     .club-meta { min-width: 0; }
@@ -154,7 +241,7 @@
     }
 
     .club-name-row h1 {
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -163,10 +250,11 @@
     }
 
     .club-rank-chip {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       background: var(--club-soft);
-      color: var(--club);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
       padding: 2px 7px;
       border-radius: 999px;
       flex-shrink: 0;
@@ -176,7 +264,7 @@
     .club-rank-chip.show { display: inline-flex; }
 
     .club-sub {
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -189,95 +277,136 @@
       height: 7px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+      box-shadow: 0 0 9px #22c55e;
       animation: pulse 2s infinite;
       flex-shrink: 0;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.42; transform: scale(0.84); }
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .circle-btn {
-      width: 38px;
-      height: 38px;
+    .glass-icon-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s;
     }
 
-    .circle-btn:active { transform: scale(0.92); }
-    .circle-btn.active {
+    .glass-icon-btn:active { transform: scale(0.88); }
+    .glass-icon-btn.active {
       background: var(--club-soft);
       border-color: var(--club);
-      color: var(--club);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 0 16px var(--club-soft);
     }
 
-    .circle-btn.spinning svg { animation: spin 0.7s linear infinite; }
+    .glass-icon-btn.spinning svg { animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Expandable Feed Search Bar */
+    /* Expandable Feed Search */
     .feed-search-wrap {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.25s ease, margin-top 0.25s ease;
+      transition: max-height 0.26s ease, margin-top 0.26s ease;
     }
+    .feed-search-wrap.open { max-height: 52px; margin-top: 9px; }
 
-    .feed-search-wrap.open {
-      max-height: 54px;
-      margin-top: 10px;
-    }
-
-    .feed-search-bar {
-      display: flex;
-      gap: 8px;
-    }
-
+    .feed-search-bar { display: flex; gap: 7px; }
     .feed-search-bar input {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
+      background: rgba(6, 9, 17, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-family: inherit;
       outline: none;
     }
-
     .feed-search-bar input:focus { border-color: var(--club); }
-
     .feed-search-bar button {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-soft);
       border-radius: 12px;
       padding: 0 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
     }
+
+    /* Internal Native Scroll Viewport */
+    .app-scroll {
+      position: relative;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
+      scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+
+    /* Custom Native Pull-to-Refresh Liquid Pill (Replaces ugly browser loading bar) */
+    .ptr-indicator {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translate(-50%, -62px) scale(0.85);
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+    }
+
+    .ptr-indicator.pulling { transition: none; }
+    .ptr-indicator.refreshing {
+      opacity: 1;
+      transform: translate(-50%, 6px) scale(1);
+    }
+
+    .ptr-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: var(--club);
+      border-radius: 50%;
+      transition: transform 0.1s linear;
+    }
+    .ptr-indicator.refreshing .ptr-spinner { animation: spin 0.65s linear infinite; }
 
     /* Followed Clubs Quick Strip */
     .followed-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 12px 16px 4px;
+      padding: 8px 14px 6px;
       scrollbar-width: none;
     }
     .followed-strip::-webkit-scrollbar { display: none; }
@@ -288,30 +417,30 @@
       gap: 7px;
       padding: 6px 12px 6px 8px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.065);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       color: var(--text-soft);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
       font-family: inherit;
     }
 
+    .club-pill:active { transform: scale(0.94); }
     .club-pill.no-icon { padding: 6px 13px; }
-
-    .club-pill img {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-    }
+    .club-pill img { width: 18px; height: 18px; object-fit: contain; }
 
     .club-pill.active {
+      background: linear-gradient(135deg, var(--club), color-mix(in srgb, var(--club) 75%, #000));
       background: var(--club);
-      border-color: var(--club);
+      border-color: rgba(255, 255, 255, 0.4);
       color: #fff;
-      box-shadow: 0 4px 16px var(--club-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px var(--club-soft);
     }
 
     .club-pill.add-pill {
@@ -321,51 +450,68 @@
     }
 
     /* Views */
-    .view { display: none; padding: 12px 16px 0; animation: fadeIn 0.22s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Compact Matchday Banner on Feed */
-    .match-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--club);
-      border-radius: 18px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
+    .view {
       display: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s;
+      padding: 8px 14px 0;
+      animation: viewIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .view.active { display: block; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .match-card:active { transform: scale(0.985); }
+    /* Liquid Glass Matchday Widget */
+    .match-card {
+      border-radius: 22px;
+      padding: 13px 15px;
+      margin-bottom: 13px;
+      display: none;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .match-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, var(--club-soft) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .match-card > * { position: relative; z-index: 1; }
+    .match-card:active { transform: scale(0.975); }
     .match-card.visible { display: block; }
 
     .match-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      opacity: 0.85;
       margin-bottom: 10px;
       gap: 8px;
     }
 
     .match-badge {
-      background: var(--club-soft);
-      color: var(--club);
-      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       white-space: nowrap;
     }
 
     .match-badge.live {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #fecaca;
       animation: pulse 1.5s infinite;
     }
 
@@ -383,20 +529,17 @@
       min-width: 0;
     }
 
-    .match-team.away {
-      flex-direction: row-reverse;
-      text-align: right;
-    }
-
+    .match-team.away { flex-direction: row-reverse; text-align: right; }
     .match-team img {
       width: 28px;
       height: 28px;
       object-fit: contain;
       flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.4));
     }
 
     .match-team span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -404,20 +547,21 @@
     }
 
     .match-score {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
+      background: rgba(6, 9, 17, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
       padding: 6px 12px;
-      border-radius: 11px;
-      font-size: 0.86rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
       font-weight: 800;
       text-align: center;
       white-space: nowrap;
     }
 
     .match-subline {
-      margin-top: 9px;
+      margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -425,28 +569,28 @@
       color: var(--muted);
     }
 
-    .countdown-pill {
-      color: var(--text-soft);
-      font-weight: 700;
-    }
+    .countdown-pill { color: #fff; font-weight: 700; }
 
-    /* Category Pills */
+    /* Category Glass Pills */
     .cats {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
     .cats::-webkit-scrollbar { display: none; }
 
     .cat-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       color: var(--muted);
       padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -454,30 +598,32 @@
       transition: all 0.18s;
     }
 
+    .cat-btn:active { transform: scale(0.94); }
     .cat-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: rgba(248, 250, 252, 0.94);
+      color: #060911;
+      border-color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.22);
     }
 
-    /* Hero Featured Story */
+    /* Hero Featured Story Card */
     .hero-card {
       position: relative;
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
-      min-height: 295px;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      background: linear-gradient(145deg, var(--surface-2), #0c1220);
-      border: 1px solid var(--border-strong);
-      margin-bottom: 16px;
+      background: linear-gradient(145deg, #162038, #090e1a);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
       cursor: pointer;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
-      transition: transform 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 18px 42px rgba(0, 0, 0, 0.52);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-card:active { transform: scale(0.985); }
+    .hero-card:active { transform: scale(0.978); }
 
     .hero-img {
       position: absolute;
@@ -491,21 +637,28 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7,10,17,0.12) 0%, rgba(7,10,17,0.62) 45%, rgba(7,10,17,0.97) 100%);
+      background: linear-gradient(180deg, rgba(6,9,17,0.08) 0%, rgba(6,9,17,0.45) 42%, rgba(6,9,17,0.95) 100%);
       z-index: 1;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 20px 18px 18px;
+      padding: 18px;
+      margin: 10px;
+      border-radius: 20px;
+      background: rgba(12, 17, 30, 0.54);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .hero-badges {
       display: flex;
       align-items: center;
-      gap: 7px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
@@ -515,49 +668,53 @@
       gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.69rem;
+      font-size: 0.67rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .pill-club { background: var(--club); color: #fff; }
+    .pill-club {
+      background: var(--club);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
     .pill-glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f1f5f9;
     }
 
     .hero-title {
-      font-size: 1.34rem;
+      font-size: 1.24rem;
       font-weight: 800;
-      line-height: 1.24;
+      line-height: 1.25;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       color: #fff;
     }
 
     .hero-excerpt {
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       color: var(--text-soft);
-      line-height: 1.45;
+      line-height: 1.44;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin-bottom: 11px;
+      margin-bottom: 9px;
     }
 
     .hero-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    /* Editorial Story Cards */
+    /* Glass Story Cards */
     .story-list {
       display: flex;
       flex-direction: column;
@@ -565,50 +722,44 @@
     }
 
     .story-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 13px;
       display: grid;
-      grid-template-columns: 1fr 104px;
+      grid-template-columns: 1fr 102px;
       gap: 12px;
       align-items: center;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s;
     }
 
     .story-card.no-img { grid-template-columns: 1fr; }
-    .story-card.read { opacity: 0.74; }
-    .story-card:active { transform: scale(0.985); background: var(--surface-2); }
+    .story-card.read { opacity: 0.72; }
+    .story-card:active { transform: scale(0.978); }
 
     .story-meta {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
-    .src-chip {
-      color: var(--club);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
+    .src-chip { color: var(--club); font-weight: 800; letter-spacing: 0.02em; }
     .club-tag-mini {
-      background: var(--surface-2);
-      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
     }
 
     .full-dot {
-      font-size: 0.65rem;
-      background: rgba(34, 197, 94, 0.14);
+      font-size: 0.64rem;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.28);
       color: #4ade80;
       padding: 1px 6px;
       border-radius: 6px;
@@ -616,7 +767,7 @@
     }
 
     .new-dot {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       background: var(--club);
       color: #fff;
       padding: 1px 6px;
@@ -625,7 +776,7 @@
     }
 
     .story-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       line-height: 1.35;
       color: var(--text);
@@ -640,17 +791,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--muted);
     }
 
     .story-thumb {
-      width: 104px;
-      height: 88px;
-      border-radius: 13px;
+      width: 102px;
+      height: 86px;
+      border-radius: 14px;
       object-fit: cover;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .bookmark-mini {
@@ -664,43 +815,40 @@
     }
     .bookmark-mini.saved { color: var(--club); }
 
-    /* MATCHDAY TAB (Form, Fixtures, Results, Live Table) */
+    /* MATCHDAY TAB (4 Segments: Fixtures, Results, Table, League Live) */
     .segment-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       padding: 5px;
-      border-radius: 15px;
-      margin-bottom: 16px;
+      border-radius: 17px;
+      margin-bottom: 14px;
     }
 
     .seg-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 9px 6px;
-      border-radius: 11px;
+      padding: 9px 4px;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .seg-btn.active {
       background: var(--club);
       color: #fff;
-      box-shadow: 0 4px 12px var(--club-soft);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 14px var(--club-soft);
     }
 
     .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      border-radius: 20px;
+      padding: 13px 15px;
+      margin-bottom: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -708,22 +856,9 @@
       flex-wrap: wrap;
     }
 
-    .form-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-soft);
-    }
-
-    .form-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .form-dots {
-      display: flex;
-      gap: 6px;
-    }
+    .form-label { font-size: 0.78rem; font-weight: 700; color: #fff; }
+    .form-sub { font-size: 0.69rem; color: var(--muted); margin-top: 2px; }
+    .form-dots { display: flex; gap: 6px; }
 
     .form-badge {
       width: 28px;
@@ -731,344 +866,219 @@
       border-radius: 9px;
       display: grid;
       place-items: center;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      color: #fff;
     }
 
-    .form-W { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
-    .form-D { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .form-L { background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .form-W { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.44); }
+    .form-D { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.44); }
+    .form-L { background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.44); }
 
-    .fixture-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .fixture-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-    }
+    .fixture-list { display: flex; flex-direction: column; gap: 10px; }
+    .fixture-card { border-radius: 18px; padding: 12px 14px; }
 
     .fixture-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--muted);
       margin-bottom: 9px;
       font-weight: 600;
     }
 
-    .result-tag {
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 0.67rem;
-    }
+    .result-tag { padding: 2px 7px; border-radius: 6px; font-weight: 800; font-size: 0.66rem; }
 
-    /* League Standings Table */
-    .table-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .standings-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
+    /* Standings Table */
+    .table-card { border-radius: 20px; overflow: hidden; }
+    .standings-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
     .standings-table th {
       text-align: left;
       padding: 11px 8px;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
     }
 
-    .standings-table th.num, .standings-table td.num {
-      text-align: center;
-      width: 34px;
-    }
-
+    .standings-table th.num, .standings-table td.num { text-align: center; width: 34px; }
     .standings-table td {
       padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       vertical-align: middle;
     }
-
     .standings-table tr:last-child td { border-bottom: none; }
+    .standings-table tr.my-club-row { background: var(--club-soft); }
+    .standings-table tr.my-club-row td { font-weight: 800; color: #fff; }
 
-    .standings-table tr.my-club-row {
-      background: var(--club-soft);
-    }
-
-    .standings-table tr.my-club-row td {
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .rank-cell {
-      width: 34px;
-      text-align: center;
-      font-weight: 800;
-      color: var(--muted);
-      position: relative;
-    }
-
-    .zone-bar {
-      position: absolute;
-      left: 0;
-      top: 5px;
-      bottom: 5px;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-    }
-
-    .team-cell {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .team-cell img {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .team-cell span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 155px;
-    }
-
-    .pts-cell {
-      font-weight: 800;
-      color: var(--text);
-    }
+    .rank-cell { width: 34px; text-align: center; font-weight: 800; color: var(--muted); position: relative; }
+    .zone-bar { position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px; border-radius: 0 3px 3px 0; }
+    .team-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .team-cell img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+    .team-cell span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+    .pts-cell { font-weight: 800; color: #fff; }
 
     /* Clubs Tab */
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+    .section-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .section-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 13px; }
 
-    .section-sub {
-      font-size: 0.81rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .followed-manage {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .followed-manage { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .manage-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 6px 8px 6px 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
     }
-
-    .manage-chip img {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-    }
-
+    .manage-chip img { width: 18px; height: 18px; object-fit: contain; }
     .unfollow-x {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border: none;
-      color: var(--muted);
+      color: var(--text-soft);
       width: 22px;
       height: 22px;
       border-radius: 7px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
     }
 
-    .unfollow-x:hover { background: rgba(239, 68, 68, 0.25); color: #f87171; }
-
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .search-box { display: flex; gap: 8px; margin-bottom: 13px; }
     .search-box input {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: rgba(16, 23, 39, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 15px;
       padding: 12px 14px;
       color: var(--text);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       font-family: inherit;
       outline: none;
     }
-
     .search-box input:focus { border-color: var(--club); }
 
     .primary-btn {
       background: var(--club);
       color: #fff;
-      border: none;
-      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 18px var(--club-soft);
+      border-radius: 15px;
       padding: 0 18px;
       font-weight: 800;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .league-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
+    .league-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 13px; scrollbar-width: none; }
     .league-tabs::-webkit-scrollbar { display: none; }
 
-    .club-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
+    .club-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .club-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 11px;
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: transform 0.16s, border-color 0.18s;
       text-align: left;
       color: var(--text);
       font-family: inherit;
     }
-
+    .club-tile:active { transform: scale(0.96); }
     .club-tile.followed {
       border-color: var(--club);
-      background: var(--club-soft);
+      background: linear-gradient(150deg, var(--club-soft), rgba(15, 22, 38, 0.72));
     }
-
-    .club-tile img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
+    .club-tile img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
     .club-tile-info { min-width: 0; flex: 1; }
-    .club-tile-name {
-      font-size: 0.84rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .club-tile-status {
-      font-size: 0.69rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .club-tile.followed .club-tile-status {
-      color: var(--club);
-      font-weight: 700;
-    }
+    .club-tile-name { font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .club-tile-status { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .club-tile.followed .club-tile-status { color: #fff; font-weight: 700; }
 
     /* Skeleton Loader */
-    .skel-hero {
-      height: 280px;
-      border-radius: 24px;
-      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+    .skel-hero, .skel-card {
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.11) 50%, rgba(255,255,255,0.05) 75%);
       background-size: 200% 100%;
-      animation: shimmer 1.3s infinite;
-      margin-bottom: 14px;
+      animation: shimmer 1.35s infinite;
+      border: 1px solid rgba(255,255,255,0.08);
     }
+    .skel-hero { height: 280px; border-radius: 26px; margin-bottom: 13px; }
+    .skel-card { height: 106px; border-radius: 20px; margin-bottom: 11px; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    .skel-card {
-      height: 108px;
-      border-radius: 18px;
-      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.3s infinite;
-      margin-bottom: 11px;
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    /* Empty State */
     .empty-box {
       text-align: center;
-      padding: 40px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: 20px;
+      padding: 38px 20px;
+      border-radius: 22px;
       color: var(--muted);
     }
-
     .empty-box h3 { color: var(--text); font-size: 0.98rem; margin-bottom: 6px; }
-    .empty-box p { font-size: 0.83rem; line-height: 1.5; }
+    .empty-box p { font-size: 0.82rem; line-height: 1.5; }
 
-    /* Bottom Navigation Bar (4 Tabs) */
-    .bottom-nav {
+    /* FLOATING LIQUID GLASS BOTTOM DOCK WITH GLIDING BUBBLE */
+    .dock-container {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      z-index: 40;
-      background: rgba(10, 14, 24, 0.94);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid var(--border);
-      padding-bottom: env(safe-area-inset-bottom);
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 45;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
     }
 
-    .bottom-nav-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      height: var(--nav-height);
+    .liquid-dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      height: 66px;
+      border-radius: 33px;
+      padding: 5px;
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(8, 12, 24, 0.72) 100%);
+      backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
+      -webkit-backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+        0 18px 42px rgba(0, 0, 0, 0.62);
+    }
+
+    .dock-slider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      width: calc((100% - 10px) / 4);
+      border-radius: 28px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.24) 0%, var(--club-soft) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 4px 16px var(--club-soft);
+      transition: transform 0.34s cubic-bezier(0.32, 1.15, 0.52, 1);
+      z-index: 0;
+      pointer-events: none;
     }
 
     .nav-item {
+      position: relative;
+      z-index: 1;
       background: none;
       border: none;
       color: var(--muted);
@@ -1076,33 +1086,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       font-family: inherit;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
-      position: relative;
-      transition: color 0.18s;
+      transition: color 0.2s, transform 0.14s;
     }
 
-    .nav-item .nav-pill-bg {
-      padding: 4px 14px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s;
-    }
-
-    .nav-item.active { color: var(--club); }
-    .nav-item.active .nav-pill-bg { background: var(--club-soft); }
+    .nav-item:active { transform: scale(0.9); }
+    .nav-item.active { color: #ffffff; }
+    .nav-item.active svg { filter: drop-shadow(0 0 8px var(--club-glow)); }
 
     .nav-badge {
       position: absolute;
-      top: 7px;
+      top: 6px;
       right: calc(50% - 21px);
       background: var(--club);
       color: #fff;
-      font-size: 0.6rem;
+      font-size: 0.59rem;
       font-weight: 800;
       min-width: 16px;
       height: 16px;
@@ -1110,40 +1112,41 @@
       display: none;
       place-items: center;
       padding: 0 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
     }
-
     .nav-badge.show { display: grid; }
 
-    /* Full-Screen In-App Reader with Themes + Audio Listen */
+    /* Full-Screen Native Reader */
     .reader-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
       background: var(--reader-bg);
       color: var(--reader-text);
-      transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+      transform: translate3d(0, 100%, 0);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
       display: flex;
       flex-direction: column;
       visibility: hidden;
+      overscroll-behavior: none;
     }
 
     .reader-overlay.open {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
       visibility: visible;
     }
 
     .reader-overlay.theme-amoled {
       --reader-bg: #000000;
-      --reader-surface: #0c0c0f;
+      --reader-surface: rgba(18, 18, 22, 0.85);
       --reader-text: #e5e7eb;
       --reader-heading: #ffffff;
       --reader-muted: #9ca3af;
     }
 
     .reader-overlay.theme-sepia {
-      --reader-bg: #f6efe2;
-      --reader-surface: #ece2cf;
+      --reader-bg: #f5ede0;
+      --reader-surface: rgba(235, 224, 205, 0.86);
       --reader-text: #2c241b;
       --reader-heading: #16110c;
       --reader-muted: #6e5e4b;
@@ -1156,7 +1159,7 @@
       height: 3px;
       width: 0%;
       background: var(--club);
-      z-index: 10;
+      z-index: 15;
       transition: width 0.08s linear;
     }
 
@@ -1166,86 +1169,73 @@
       justify-content: space-between;
       gap: 6px;
       padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
-      background: var(--reader-bg);
-      border-bottom: 1px solid var(--border);
+      background: var(--reader-surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
       flex-shrink: 0;
     }
 
-    .reader-overlay.theme-sepia .reader-header {
-      border-bottom-color: rgba(44, 36, 27, 0.14);
-    }
+    .reader-overlay.theme-sepia .reader-header { border-bottom-color: rgba(44, 36, 27, 0.14); }
 
     .reader-back {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--reader-surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--reader-heading);
-      padding: 8px 12px;
-      border-radius: 11px;
+      padding: 7px 12px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 0.82rem;
       font-family: inherit;
       cursor: pointer;
     }
 
-    .reader-tools {
-      display: flex;
-      align-items: center;
-      gap: 5px;
+    .reader-overlay.theme-sepia .reader-back,
+    .reader-overlay.theme-sepia .tool-btn {
+      background: rgba(44, 36, 27, 0.07);
+      border-color: rgba(44, 36, 27, 0.15);
     }
 
+    .reader-tools { display: flex; align-items: center; gap: 5px; }
+
     .tool-btn {
-      background: var(--reader-surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--reader-heading);
-      height: 35px;
-      min-width: 35px;
+      height: 34px;
+      min-width: 34px;
       padding: 0 9px;
-      border-radius: 10px;
-      font-size: 0.77rem;
+      border-radius: 11px;
+      font-size: 0.76rem;
       font-weight: 700;
       font-family: inherit;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       cursor: pointer;
     }
 
     .tool-btn.active {
       background: var(--club-soft);
       border-color: var(--club);
-      color: var(--club);
+      color: #fff;
     }
 
     .reader-scroll {
       flex: 1;
       overflow-y: auto;
+      overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
       padding-bottom: calc(56px + env(safe-area-inset-bottom));
     }
 
     .reader-inner { max-width: 660px; margin: 0 auto; }
-
-    .reader-hero-img {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      display: block;
-      background: var(--reader-surface);
-    }
-
+    .reader-hero-img { width: 100%; max-height: 320px; object-fit: cover; display: block; background: var(--reader-surface); }
     .reader-article { padding: 20px 18px 28px; }
-
-    .reader-kicker {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .reader-kicker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
     .reader-title {
       font-size: 1.54rem;
@@ -1256,13 +1246,7 @@
       color: var(--reader-heading);
     }
 
-    .reader-standfirst {
-      font-size: 1.02rem;
-      line-height: 1.55;
-      color: var(--reader-muted);
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
+    .reader-standfirst { font-size: 1.01rem; line-height: 1.55; color: var(--reader-muted); margin-bottom: 16px; font-weight: 500; }
 
     .reader-byline {
       display: flex;
@@ -1272,15 +1256,12 @@
       gap: 8px;
       padding: 12px 0;
       margin-bottom: 20px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.79rem;
       color: var(--reader-muted);
     }
-
-    .reader-overlay.theme-sepia .reader-byline {
-      border-color: rgba(44, 36, 27, 0.14);
-    }
+    .reader-overlay.theme-sepia .reader-byline { border-color: rgba(44, 36, 27, 0.14); }
 
     .reader-body {
       font-family: 'Newsreader', Georgia, serif;
@@ -1288,9 +1269,7 @@
       line-height: 1.76;
       color: var(--reader-text);
     }
-
     .reader-body p { margin-bottom: 1.15em; }
-
     .reader-body h2, .reader-body h3, .reader-body h4 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--reader-heading);
@@ -1298,37 +1277,29 @@
       margin: 1.4em 0 0.6em;
       line-height: 1.3;
     }
-
     .reader-body blockquote {
       border-left: 3px solid var(--club);
       background: var(--reader-surface);
       padding: 14px 16px;
-      border-radius: 0 12px 12px 0;
+      border-radius: 0 14px 14px 0;
       margin: 1.3em 0;
       font-style: italic;
-      color: var(--reader-text);
     }
-
     .reader-body ul, .reader-body ol { margin: 0 0 1.2em 1.3em; }
     .reader-body li { margin-bottom: 0.45em; }
     .reader-body figure { margin: 1.4em 0; }
-    .reader-body img { width: 100%; border-radius: 14px; display: block; margin: 0.8em 0; }
-    .reader-body figcaption {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      color: var(--reader-muted);
-      margin-top: 6px;
-    }
+    .reader-body img { width: 100%; border-radius: 16px; display: block; margin: 0.8em 0; }
+    .reader-body figcaption { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; color: var(--reader-muted); margin-top: 6px; }
 
     .reader-loading {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 18px;
+      padding: 16px;
       background: var(--reader-surface);
-      border-radius: 14px;
+      border-radius: 16px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--reader-muted);
       margin-bottom: 18px;
     }
@@ -1336,7 +1307,7 @@
     .spinner {
       width: 18px;
       height: 18px;
-      border: 2px solid var(--border);
+      border: 2px solid rgba(255,255,255,0.2);
       border-top-color: var(--club);
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
@@ -1346,17 +1317,16 @@
     .reader-footer-card {
       margin-top: 28px;
       padding: 15px;
-      border-radius: 16px;
+      border-radius: 18px;
       background: var(--reader-surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-
-    .reader-footer-card span { font-size: 0.8rem; color: var(--reader-muted); }
+    .reader-footer-card span { font-size: 0.79rem; color: var(--reader-muted); }
 
     .ext-link-btn {
       display: inline-flex;
@@ -1367,170 +1337,183 @@
       background: var(--club-soft);
       border: 1px solid var(--club);
       padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.8rem;
+      border-radius: 11px;
+      font-size: 0.79rem;
       font-weight: 700;
     }
 
-    /* Toast */
+    /* Liquid Glass Toast Pill */
     .toast {
       position: fixed;
-      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+      bottom: calc(92px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #fff;
-      color: #090d16;
-      font-weight: 800;
-      font-size: 0.83rem;
+      transform: translateX(-50%) translateY(16px) scale(0.95);
+      background: rgba(20, 28, 48, 0.82);
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 32px rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
       padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 200;
       white-space: nowrap;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
   </style>
 </head>
 <body>
-  <div class="stadium-glow"></div>
+  <!-- Ambient Liquid Club Light Backdrop -->
+  <div class="liquid-backdrop">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="topbar-row">
-        <div class="club-identity" id="headerClubBtn" title="Switch or follow clubs">
-          <div class="club-crest-wrap" id="headerCrest"></div>
-          <div class="club-meta">
-            <div class="club-name-row">
-              <h1 id="headerClubName">Arsenal</h1>
-              <span class="club-rank-chip" id="headerRankChip"></span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+  <!-- Locked Native App Frame -->
+  <div class="app-frame">
+    <!-- Floating Liquid Glass Header -->
+    <div class="header-wrap">
+      <header class="topbar liquid-glass">
+        <div class="topbar-row">
+          <div class="club-identity" id="headerClubBtn" title="Switch or follow clubs">
+            <div class="club-crest-wrap" id="headerCrest"></div>
+            <div class="club-meta">
+              <div class="club-name-row">
+                <h1 id="headerClubName">Arsenal</h1>
+                <span class="club-rank-chip" id="headerRankChip"></span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+              <div class="club-sub">
+                <span class="live-dot"></span>
+                <span id="headerStatus">Live club feed</span>
+              </div>
             </div>
-            <div class="club-sub">
-              <span class="live-dot"></span>
-              <span id="headerStatus">Live club feed</span>
-            </div>
+          </div>
+
+          <div class="top-actions">
+            <button class="glass-icon-btn active" id="installBtn" title="Install ClubPulse" aria-label="Install app" style="display:none; width:auto; padding:0 10px; font-size:0.74rem; font-weight:800; gap:4px; font-family:inherit;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Install</span>
+            </button>
+            <button class="glass-icon-btn" id="searchToggleBtn" title="Search club news" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <button class="glass-icon-btn" id="notifyBtn" title="Toggle breaking news alerts" aria-label="Alerts">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <button class="glass-icon-btn" id="refreshBtn" title="Refresh news" aria-label="Refresh">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
           </div>
         </div>
 
-        <div class="top-actions">
-          <button class="circle-btn active" id="installBtn" title="Install ClubPulse App" aria-label="Install app" style="display:none; width:auto; padding:0 11px; font-size:0.76rem; font-weight:800; gap:4px; font-family:inherit;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Install</span>
-          </button>
-          <button class="circle-btn" id="searchToggleBtn" title="Search club news" aria-label="Search">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </button>
-          <button class="circle-btn" id="notifyBtn" title="Toggle breaking news alerts" aria-label="Alerts">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </button>
-          <button class="circle-btn" id="refreshBtn" title="Refresh news" aria-label="Refresh">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          </button>
+        <div class="feed-search-wrap" id="feedSearchWrap">
+          <form class="feed-search-bar" id="feedSearchForm">
+            <input id="feedSearchInput" type="search" placeholder="Filter headlines, players, or transfers..." autocomplete="off" />
+            <button type="button" id="feedSearchClear">Clear</button>
+          </form>
         </div>
+      </header>
+    </div>
+
+    <!-- Internal Scroll Viewport (Zero Browser Pull-to-Refresh) -->
+    <div class="app-scroll" id="appScroll">
+      <!-- Custom In-App Liquid Pull-to-Refresh Pill -->
+      <div class="ptr-indicator liquid-glass" id="ptrIndicator">
+        <div class="ptr-spinner" id="ptrSpinner"></div>
+        <span id="ptrText">Pull to refresh</span>
       </div>
 
-      <!-- Expandable Feed Search -->
-      <div class="feed-search-wrap" id="feedSearchWrap">
-        <form class="feed-search-bar" id="feedSearchForm">
-          <input id="feedSearchInput" type="search" placeholder="Filter headlines or search player/topic..." autocomplete="off" />
-          <button type="button" id="feedSearchClear">Clear</button>
+      <!-- Followed Clubs Quick Bar -->
+      <div class="followed-strip" id="followedStrip"></div>
+
+      <!-- VIEW 1: FEED -->
+      <section class="view active" id="view-feed">
+        <div class="match-card liquid-glass" id="matchCard" title="Tap for Matchday Hub"></div>
+
+        <div class="cats" id="categoryBar">
+          <button class="cat-btn active" data-cat="all">Latest</button>
+          <button class="cat-btn" data-cat="transfers">Transfers</button>
+          <button class="cat-btn" data-cat="matches">Matches</button>
+          <button class="cat-btn" data-cat="injuries">Injuries</button>
+        </div>
+
+        <div id="feedContainer"></div>
+      </section>
+
+      <!-- VIEW 2: MATCHDAY HUB -->
+      <section class="view" id="view-matchday">
+        <div class="segment-bar liquid-glass" id="matchdaySegments">
+          <button class="seg-btn active" data-seg="fixtures">Fixtures</button>
+          <button class="seg-btn" data-seg="results">Results</button>
+          <button class="seg-btn" data-seg="table">Table</button>
+          <button class="seg-btn" data-seg="league">League</button>
+        </div>
+
+        <div id="formSummaryBox"></div>
+        <div id="matchdayContent"></div>
+      </section>
+
+      <!-- VIEW 3: SAVED -->
+      <section class="view" id="view-saved">
+        <h2 class="section-title">Saved Stories</h2>
+        <p class="section-sub">Full articles cached on your phone for instant offline reading.</p>
+        <div id="savedContainer"></div>
+      </section>
+
+      <!-- VIEW 4: FOLLOW CLUBS -->
+      <section class="view" id="view-clubs">
+        <h2 class="section-title">Your Clubs</h2>
+        <p class="section-sub">Tap a club to follow &amp; switch, or remove any club below.</p>
+
+        <div class="followed-manage" id="followedManage"></div>
+
+        <form class="search-box" id="customClubForm">
+          <input id="customClubInput" type="text" placeholder="Filter league or add any club worldwide..." autocomplete="off" />
+          <button type="submit" class="primary-btn">Follow</button>
         </form>
-      </div>
-    </header>
 
-    <!-- Followed Clubs Quick Bar -->
-    <div class="followed-strip" id="followedStrip"></div>
-
-    <!-- VIEW 1: FEED -->
-    <section class="view active" id="view-feed">
-      <div class="match-card" id="matchCard" title="Tap for full Matchday Hub"></div>
-
-      <div class="cats" id="categoryBar">
-        <button class="cat-btn active" data-cat="all">Latest</button>
-        <button class="cat-btn" data-cat="transfers">Transfers</button>
-        <button class="cat-btn" data-cat="matches">Matches</button>
-        <button class="cat-btn" data-cat="injuries">Injuries</button>
-      </div>
-
-      <div id="feedContainer"></div>
-    </section>
-
-    <!-- VIEW 2: MATCHDAY HUB -->
-    <section class="view" id="view-matchday">
-      <div class="segment-bar" id="matchdaySegments">
-        <button class="seg-btn active" data-seg="fixtures">Fixtures</button>
-        <button class="seg-btn" data-seg="results">Results</button>
-        <button class="seg-btn" data-seg="table">Table</button>
-      </div>
-
-      <div id="formSummaryBox"></div>
-      <div id="matchdayContent"></div>
-    </section>
-
-    <!-- VIEW 3: SAVED -->
-    <section class="view" id="view-saved">
-      <h2 class="section-title">Saved Stories</h2>
-      <p class="section-sub">Full articles cached on your phone for offline reading anytime.</p>
-      <div id="savedContainer"></div>
-    </section>
-
-    <!-- VIEW 4: FOLLOW CLUBS -->
-    <section class="view" id="view-clubs">
-      <h2 class="section-title">Your Clubs</h2>
-      <p class="section-sub">Tap a club to follow &amp; switch, or remove any club you no longer want.</p>
-
-      <div class="followed-manage" id="followedManage"></div>
-
-      <form class="search-box" id="customClubForm">
-        <input id="customClubInput" type="text" placeholder="Filter league or add any club worldwide..." autocomplete="off" />
-        <button type="submit" class="primary-btn">Follow</button>
-      </form>
-
-      <div class="league-tabs" id="leagueTabs"></div>
-      <div class="club-grid" id="clubGrid"></div>
-    </section>
+        <div class="league-tabs" id="leagueTabs"></div>
+        <div class="club-grid" id="clubGrid"></div>
+      </section>
+    </div>
   </div>
 
-  <!-- 4-Tab Bottom Navigation -->
-  <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button class="nav-item active" data-view="feed">
-        <span class="nav-pill-bg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-        </span>
+  <!-- Floating Liquid Glass Bottom Dock -->
+  <div class="dock-container">
+    <nav class="liquid-dock" aria-label="Primary navigation">
+      <div class="dock-slider" id="dockSlider"></div>
+      <button class="nav-item active" data-view="feed" data-idx="0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
         <span>Feed</span>
       </button>
-      <button class="nav-item" data-view="matchday">
-        <span class="nav-pill-bg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </span>
+      <button class="nav-item" data-view="matchday" data-idx="1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Matchday</span>
       </button>
-      <button class="nav-item" data-view="saved">
+      <button class="nav-item" data-view="saved" data-idx="2">
         <span class="nav-badge" id="savedBadge">0</span>
-        <span class="nav-pill-bg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         <span>Saved</span>
       </button>
-      <button class="nav-item" data-view="clubs">
-        <span class="nav-pill-bg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </span>
+      <button class="nav-item" data-view="clubs" data-idx="3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>Clubs</span>
       </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
-  <!-- In-App Full Article Reader -->
+  <!-- Full-Screen Native Article Reader -->
   <div class="reader-overlay" id="readerOverlay" aria-hidden="true">
     <div class="reader-progress" id="readerProgress"></div>
     <div class="reader-header">
@@ -1542,7 +1525,7 @@
         <button class="tool-btn" id="listenBtn" title="Listen to article">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
-        <button class="tool-btn" id="themeCycleBtn" title="Switch reader theme (Dark / Black / Sepia)">Aa</button>
+        <button class="tool-btn" id="themeCycleBtn" title="Reader Theme">Aa</button>
         <button class="tool-btn" id="fontDownBtn" title="Smaller text">A-</button>
         <button class="tool-btn" id="fontUpBtn" title="Larger text">A+</button>
         <button class="tool-btn" id="readerSaveBtn" title="Save story">
@@ -1605,6 +1588,13 @@
     };
 
     const READER_THEMES = ["dark", "amoled", "sepia"];
+    const VIEW_ORDER = ["feed", "matchday", "saved", "clubs"];
+
+    function haptic(ms = 10) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch {}
+      }
+    }
 
     function getLS(key, fallback) {
       try { const v = localStorage.getItem(key); return v !== null ? v : fallback; } catch { return fallback; }
@@ -1622,12 +1612,12 @@
       finally { clearTimeout(timer); }
     }
 
-    // App State
+    // State
     let followedClubs = loadJSON("cp2_followed", [FALLBACK_CLUBS[0]]);
     if (!Array.isArray(followedClubs) || followedClubs.length === 0) followedClubs = [FALLBACK_CLUBS[0]];
     let activeClub = loadJSON("cp2_active_club", followedClubs[0]);
     if (!activeClub || !activeClub.name) activeClub = followedClubs[0];
-    let feedMode = getLS("cp3_feed_mode", "single"); // "single" or "all"
+    let feedMode = getLS("cp3_feed_mode", "single");
     let savedStories = loadJSON("cp2_saved", []);
     if (!Array.isArray(savedStories)) savedStories = [];
     let readIds = new Set(loadJSON("cp3_read", []));
@@ -1643,6 +1633,7 @@
     let leagueCache = {};
     let scheduleCache = {};
     let standingsCache = {};
+    let scoreboardCache = {};
     let currentStories = [];
     let freshStoryIds = new Set();
     let activeReaderStory = null;
@@ -1650,6 +1641,11 @@
     let isSpeaking = false;
 
     // DOM Refs
+    const appScroll = document.getElementById("appScroll");
+    const ptrIndicator = document.getElementById("ptrIndicator");
+    const ptrSpinner = document.getElementById("ptrSpinner");
+    const ptrText = document.getElementById("ptrText");
+    const dockSlider = document.getElementById("dockSlider");
     const headerCrest = document.getElementById("headerCrest");
     const headerClubName = document.getElementById("headerClubName");
     const headerRankChip = document.getElementById("headerRankChip");
@@ -1689,24 +1685,18 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2500);
     }
 
-    function httpsUrl(url) {
-      if (!url) return "";
-      return String(url).replace(/^http:\/\//i, "https://");
-    }
-
+    function httpsUrl(url) { return url ? String(url).replace(/^http:\/\//i, "https://") : ""; }
     function stripHtml(html) {
       const div = document.createElement("div");
       div.innerHTML = html || "";
       return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
     }
-
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
-
     function getInitials(name) {
       return (name || "FC").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
     }
@@ -1714,7 +1704,7 @@
     function buildClubPalette(hex) {
       let c = (hex || "").replace("#", "").trim();
       if (!/^[0-9a-f]{6}$/i.test(c)) {
-        return { main: "hsl(0, 84%, 60%)", soft: "hsla(0, 84%, 60%, 0.17)", glow: "hsla(0, 84%, 60%, 0.30)" };
+        return { main: "hsl(0, 84%, 60%)", main2: "hsl(22, 88%, 55%)", soft: "hsla(0, 84%, 60%, 0.22)", glow: "hsla(0, 84%, 60%, 0.38)" };
       }
       let r = parseInt(c.slice(0, 2), 16) / 255;
       let g = parseInt(c.slice(2, 4), 16) / 255;
@@ -1729,24 +1719,26 @@
         else h = ((r - g) / d + 4) / 6;
       }
       if (s < 0.25) {
-        return { main: "hsl(199, 89%, 60%)", soft: "hsla(199, 89%, 60%, 0.17)", glow: "hsla(199, 89%, 60%, 0.30)" };
+        return { main: "hsl(199, 89%, 60%)", main2: "hsl(220, 85%, 56%)", soft: "hsla(199, 89%, 60%, 0.22)", glow: "hsla(199, 89%, 60%, 0.36)" };
       }
       const H = Math.round(h * 360);
-      const S = Math.round(Math.max(s, 0.65) * 100);
-      const L = Math.round(Math.min(Math.max(l, 0.52), 0.64) * 100);
+      const S = Math.round(Math.max(s, 0.68) * 100);
+      const L = Math.round(Math.min(Math.max(l, 0.52), 0.62) * 100);
       return {
         main: `hsl(${H}, ${S}%, ${L}%)`,
-        soft: `hsla(${H}, ${S}%, ${L}%, 0.17)`,
-        glow: `hsla(${H}, ${S}%, ${L}%, 0.30)`
+        main2: `hsl(${(H + 22) % 360}, ${S}%, ${Math.max(44, L - 6)}%)`,
+        soft: `hsla(${H}, ${S}%, ${L}%, 0.22)`,
+        glow: `hsla(${H}, ${S}%, ${L}%, 0.38)`
       };
     }
 
     function applyClubTheme(club) {
       const pal = feedMode === "all"
-        ? { main: "hsl(158, 74%, 46%)", soft: "hsla(158, 74%, 46%, 0.17)", glow: "hsla(158, 74%, 46%, 0.28)" }
+        ? { main: "hsl(162, 78%, 46%)", main2: "hsl(192, 82%, 48%)", soft: "hsla(162, 78%, 46%, 0.22)", glow: "hsla(162, 78%, 46%, 0.36)" }
         : buildClubPalette(club.color);
 
       document.documentElement.style.setProperty("--club", pal.main);
+      document.documentElement.style.setProperty("--club-2", pal.main2);
       document.documentElement.style.setProperty("--club-soft", pal.soft);
       document.documentElement.style.setProperty("--club-glow", pal.glow);
 
@@ -1803,6 +1795,69 @@
     }
 
     /* ========================
+       CUSTOM APP-NATIVE PULL TO REFRESH
+       ======================== */
+    let ptrStartY = 0;
+    let ptrPulling = false;
+    let ptrDist = 0;
+    let ptrRefreshing = false;
+
+    appScroll.addEventListener("touchstart", (e) => {
+      if (ptrRefreshing || appScroll.scrollTop > 2) return;
+      ptrStartY = e.touches[0].clientY;
+      ptrPulling = true;
+      ptrDist = 0;
+    }, { passive: true });
+
+    appScroll.addEventListener("touchmove", (e) => {
+      if (!ptrPulling || ptrRefreshing) return;
+      if (appScroll.scrollTop > 2) { ptrPulling = false; return; }
+      const dy = e.touches[0].clientY - ptrStartY;
+      if (dy > 8) {
+        ptrDist = Math.min(92, (dy - 8) * 0.55);
+        ptrIndicator.classList.add("pulling");
+        ptrIndicator.style.opacity = String(Math.min(1, ptrDist / 52));
+        ptrIndicator.style.transform = `translate(-50%, ${-56 + ptrDist}px) scale(${0.86 + Math.min(0.14, ptrDist / 450)})`;
+        ptrSpinner.style.transform = `rotate(${ptrDist * 4.5}deg)`;
+        ptrText.textContent = ptrDist >= 56 ? "Release to update" : "Pull to refresh";
+      }
+    }, { passive: true });
+
+    appScroll.addEventListener("touchend", async () => {
+      if (!ptrPulling) return;
+      ptrPulling = false;
+      ptrIndicator.classList.remove("pulling");
+
+      if (ptrDist >= 56 && !ptrRefreshing) {
+        ptrRefreshing = true;
+        haptic(14);
+        ptrText.textContent = "Updating...";
+        ptrIndicator.style.opacity = "";
+        ptrIndicator.style.transform = "";
+        ptrIndicator.classList.add("refreshing");
+
+        scheduleCache = {};
+        standingsCache = {};
+        scoreboardCache = {};
+        await Promise.all([
+          fetchClubMatchdayBanner(activeClub),
+          loadClubFeed(false, true)
+        ]);
+        if (document.getElementById("view-matchday").classList.contains("active")) {
+          await renderMatchdayHub();
+        }
+        setTimeout(() => {
+          ptrIndicator.classList.remove("refreshing");
+          ptrRefreshing = false;
+        }, 350);
+      } else {
+        ptrIndicator.style.opacity = "0";
+        ptrIndicator.style.transform = "translate(-50%, -62px) scale(0.85)";
+      }
+      ptrDist = 0;
+    });
+
+    /* ========================
        NEWS DATA ENGINES
        ======================== */
     function fetchGuardian(clubName, category, limit = 12) {
@@ -1810,7 +1865,6 @@
         const cbName = "__cp_g_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
         const script = document.createElement("script");
         let done = false;
-
         const finish = (items) => {
           if (done) return;
           done = true;
@@ -1818,14 +1872,13 @@
           script.remove();
           resolve(items);
         };
-
         const timer = setTimeout(() => finish([]), 7000);
 
         window[cbName] = (data) => {
           clearTimeout(timer);
           try {
             const results = (data && data.response && data.response.results) ? data.response.results : [];
-            const mapped = results.map((r) => {
+            finish(results.map((r) => {
               const f = r.fields || {};
               const plain = stripHtml(f.body || f.trailText || "");
               return {
@@ -1843,15 +1896,13 @@
                 readTime: estimateReadTime(plain),
                 provider: "guardian"
               };
-            });
-            finish(mapped);
+            }));
           } catch { finish([]); }
         };
 
         const extra = CATEGORY_TERMS[category] ? CATEGORY_TERMS[category].guardian : "";
         const q = extra ? `"${clubName}" AND (${extra})` : `"${clubName}"`;
-        const url = `https://content.guardianapis.com/search?section=football&q=${encodeURIComponent(q)}&show-fields=headline,trailText,body,thumbnail,byline&order-by=newest&page-size=${limit}&api-key=test&callback=${cbName}`;
-        script.src = url;
+        script.src = `https://content.guardianapis.com/search?section=football&q=${encodeURIComponent(q)}&show-fields=headline,trailText,body,thumbnail,byline&order-by=newest&page-size=${limit}&api-key=test&callback=${cbName}`;
         script.onerror = () => { clearTimeout(timer); finish([]); };
         document.body.appendChild(script);
       });
@@ -1864,13 +1915,11 @@
         if (!res.ok) return [];
         const data = await res.json();
         let articles = data.articles || [];
-
         const regex = CATEGORY_TERMS[category] ? CATEGORY_TERMS[category].regex : null;
         if (regex) {
           const filtered = articles.filter(a => regex.test(`${a.headline || ""} ${a.description || ""}`));
           if (filtered.length > 0) articles = filtered;
         }
-
         return articles.map((a) => {
           const img = (a.images && a.images[0] && a.images[0].url) ? a.images[0].url : "";
           const apiHref = httpsUrl((a.links && a.links.api && a.links.api.news && a.links.api.news.href) ? a.links.api.news.href : "");
@@ -1904,7 +1953,6 @@
         const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, {}, 7500);
         const data = await res.json();
         if (data.status !== "ok" || !Array.isArray(data.items)) return [];
-
         return data.items.slice(0, limit).map((item) => {
           const raw = item.title || "";
           const sep = raw.lastIndexOf(" - ");
@@ -1931,7 +1979,7 @@
     }
 
     /* ========================
-       MATCHDAY, FORM & TABLE
+       MATCHDAY, FORM, TABLE & LEAGUE SCORES
        ======================== */
     async function fetchClubMatchdayBanner(club) {
       clearInterval(countdownTimer);
@@ -1943,8 +1991,6 @@
         const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${club.league}/teams/${club.espnId}`, {}, 7000);
         if (!res.ok) return;
         const data = await res.json();
-
-        // Update header rank pill if standingSummary exists (e.g. "2nd in Premier League")
         const summary = data && data.team && data.team.standingSummary;
         if (summary) {
           const shortRank = summary.split(" ")[0];
@@ -1953,7 +1999,6 @@
             headerRankChip.classList.add("show");
           }
         }
-
         const ev = data && data.team && data.team.nextEvent && data.team.nextEvent[0];
         if (!ev) return;
 
@@ -2017,7 +2062,7 @@
     function buildMatchTeamEl(team, isAway) {
       const wrap = document.createElement("div");
       wrap.className = "match-team" + (isAway ? " away" : "");
-      const logoUrl = httpsUrl((team && team.logos && team.logos[0] && team.logos[0].href) || "");
+      const logoUrl = httpsUrl((team && team.logos && team.logos[0] && team.logos[0].href) || (team && team.logo) || "");
       if (logoUrl) {
         const img = document.createElement("img");
         img.src = logoUrl;
@@ -2044,10 +2089,9 @@
 
       const map = new Map();
       const all = [...((resPast && resPast.events) || []), ...((resNext && resNext.events) || [])];
-      for (const ev of all) {
-        if (ev && ev.id) map.set(ev.id, ev);
-      }
+      for (const ev of all) if (ev && ev.id) map.set(ev.id, ev);
       const events = Array.from(map.values());
+
       const past = events.filter(e => {
         const st = e.competitions && e.competitions[0] && e.competitions[0].status && e.competitions[0].status.type;
         return st && st.state === "post";
@@ -2058,9 +2102,8 @@
         return !st || st.state !== "post";
       }).sort((a, b) => new Date(a.date) - new Date(b.date));
 
-      const result = { past, upcoming };
-      scheduleCache[key] = result;
-      return result;
+      scheduleCache[key] = { past, upcoming };
+      return scheduleCache[key];
     }
 
     async function fetchLeagueStandings(leagueId) {
@@ -2070,10 +2113,20 @@
         if (!res.ok) return [];
         const data = await res.json();
         const entries = (data.children && data.children[0] && data.children[0].standings && data.children[0].standings.entries)
-          || (data.standings && data.standings.entries)
-          || [];
+          || (data.standings && data.standings.entries) || [];
         standingsCache[leagueId] = entries;
         return entries;
+      } catch { return []; }
+    }
+
+    async function fetchLeagueScoreboard(leagueId) {
+      if (scoreboardCache[leagueId]) return scoreboardCache[leagueId];
+      try {
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueId}/scoreboard`, {}, 8000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        scoreboardCache[leagueId] = data.events || [];
+        return scoreboardCache[leagueId];
       } catch { return []; }
     }
 
@@ -2095,9 +2148,9 @@
       formSummaryBox.innerHTML = "";
       if (!activeClub.league || !activeClub.espnId) {
         matchdayContent.innerHTML = `
-          <div class="empty-box">
+          <div class="empty-box liquid-glass-subtle">
             <h3>Matchday data unavailable for custom club</h3>
-            <p>Pick a club from one of the 10 supported leagues in the <strong>Clubs</strong> tab to unlock live fixtures, recent form, and league standings.</p>
+            <p>Pick a club from one of the 10 supported leagues in <strong>Clubs</strong> to unlock live fixtures, league scores, form, and standings.</p>
           </div>`;
         return;
       }
@@ -2105,12 +2158,10 @@
       matchdayContent.innerHTML = `<div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>`;
 
       const sched = await fetchClubSchedule(activeClub);
-
-      // Render Last 5 Form Bar
       const last5 = sched.past.slice(0, 5).map(ev => getMatchOutcome(ev, activeClub.espnId)).filter(Boolean);
-      if (last5.length > 0) {
+      if (last5.length > 0 && activeMatchdaySeg !== "league") {
         formSummaryBox.innerHTML = `
-          <div class="form-card">
+          <div class="form-card liquid-glass-subtle">
             <div>
               <div class="form-label">${escapeHtml(activeClub.short || activeClub.name)} Recent Form</div>
               <div class="form-sub">Most recent on the left</div>
@@ -2124,20 +2175,23 @@
       if (activeMatchdaySeg === "table") {
         const entries = await fetchLeagueStandings(activeClub.league);
         renderStandingsTable(entries);
+      } else if (activeMatchdaySeg === "league") {
+        const events = await fetchLeagueScoreboard(activeClub.league);
+        renderFixtureList(events, false, true);
       } else if (activeMatchdaySeg === "results") {
-        renderFixtureList(sched.past.slice(0, 14), true);
+        renderFixtureList(sched.past.slice(0, 14), true, false);
       } else {
-        renderFixtureList(sched.upcoming.slice(0, 14), false);
+        renderFixtureList(sched.upcoming.slice(0, 14), false, false);
       }
     }
 
-    function renderFixtureList(events, isResults) {
+    function renderFixtureList(events, isResults, isLeagueBoard = false) {
       matchdayContent.innerHTML = "";
       if (!events || events.length === 0) {
         matchdayContent.innerHTML = `
-          <div class="empty-box">
-            <h3>No ${isResults ? "recent results" : "upcoming fixtures"} listed</h3>
-            <p>Check back closer to matchday or tap Table to view the league standings.</p>
+          <div class="empty-box liquid-glass-subtle">
+            <h3>No matches listed right now</h3>
+            <p>Check back closer to matchday or switch tabs to see results and the league table.</p>
           </div>`;
         return;
       }
@@ -2153,13 +2207,14 @@
         const away = comps.find(c => c.homeAway === "away") || comps[1];
         const st = (comp && comp.status && comp.status.type) || {};
         const isLive = st.state === "in";
+        const isPost = st.state === "post";
         const dt = ev.date ? new Date(ev.date) : null;
         const dateLabel = dt && !isNaN(dt)
           ? dt.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })
           : "";
 
         let scoreLabel = "VS";
-        if (isResults || isLive) {
+        if (isResults || isLive || isPost) {
           const hs = (home.score && home.score.displayValue != null) ? home.score.displayValue : (home.score != null ? home.score : "0");
           const as = (away.score && away.score.displayValue != null) ? away.score.displayValue : (away.score != null ? away.score : "0");
           scoreLabel = `${hs} - ${as}`;
@@ -2167,14 +2222,14 @@
           scoreLabel = dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         }
 
-        const outcome = isResults ? getMatchOutcome(ev, activeClub.espnId) : null;
-        const badgeHtml = isLive
-          ? `<span class="match-badge live">LIVE ${escapeHtml(st.shortDetail || "")}</span>`
-          : (outcome ? `<span class="result-tag form-${outcome}">${outcome === "W" ? "WIN" : (outcome === "D" ? "DRAW" : "LOSS")}</span>`
-            : `<span>${escapeHtml((ev.league && ev.league.shortName) || (ev.seasonType && ev.seasonType.name) || "Fixture")}</span>`);
+        const outcome = (isResults && !isLeagueBoard) ? getMatchOutcome(ev, activeClub.espnId) : null;
+        let badgeHtml = `<span>${escapeHtml(st.shortDetail || (ev.seasonType && ev.seasonType.name) || "Match")}</span>`;
+        if (isLive) badgeHtml = `<span class="match-badge live">LIVE ${escapeHtml(st.shortDetail || "")}</span>`;
+        else if (outcome) badgeHtml = `<span class="result-tag form-${outcome}">${outcome === "W" ? "WIN" : (outcome === "D" ? "DRAW" : "LOSS")}</span>`;
+        else if (isPost && isLeagueBoard) badgeHtml = `<span class="match-badge">FT</span>`;
 
         const card = document.createElement("div");
-        card.className = "fixture-card";
+        card.className = "fixture-card liquid-glass-subtle";
 
         const top = document.createElement("div");
         top.className = "fixture-top";
@@ -2209,26 +2264,15 @@
     function renderStandingsTable(entries) {
       matchdayContent.innerHTML = "";
       if (!entries || entries.length === 0) {
-        matchdayContent.innerHTML = `<div class="empty-box"><h3>Standings unavailable</h3><p>League table could not be loaded right now.</p></div>`;
+        matchdayContent.innerHTML = `<div class="empty-box liquid-glass-subtle"><h3>Standings unavailable</h3><p>League table could not be loaded right now.</p></div>`;
         return;
       }
 
       const card = document.createElement("div");
-      card.className = "table-card";
+      card.className = "table-card liquid-glass-subtle";
       const table = document.createElement("table");
       table.className = "standings-table";
-      table.innerHTML = `
-        <thead>
-          <tr>
-            <th class="num">#</th>
-            <th>Club</th>
-            <th class="num">P</th>
-            <th class="num">GD</th>
-            <th class="num">Pts</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      `;
+      table.innerHTML = `<thead><tr><th class="num">#</th><th>Club</th><th class="num">P</th><th class="num">GD</th><th class="num">Pts</th></tr></thead><tbody></tbody>`;
 
       const tbody = table.querySelector("tbody");
       entries.forEach((entry, idx) => {
@@ -2243,18 +2287,9 @@
 
         const tr = document.createElement("tr");
         if (isMine) tr.className = "my-club-row";
-
         tr.innerHTML = `
-          <td class="rank-cell">
-            ${noteColor ? `<span class="zone-bar" style="background:${escapeHtml(noteColor)}"></span>` : ""}
-            ${escapeHtml(rank)}
-          </td>
-          <td>
-            <div class="team-cell">
-              ${logo ? `<img src="${escapeHtml(logo)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
-              <span>${escapeHtml(team.shortDisplayName || team.displayName || "Team")}</span>
-            </div>
-          </td>
+          <td class="rank-cell">${noteColor ? `<span class="zone-bar" style="background:${escapeHtml(noteColor)}"></span>` : ""}${escapeHtml(rank)}</td>
+          <td><div class="team-cell">${logo ? `<img src="${escapeHtml(logo)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}<span>${escapeHtml(team.shortDisplayName || team.displayName || "Team")}</span></div></td>
           <td class="num">${escapeHtml(gp)}</td>
           <td class="num">${escapeHtml(gd)}</td>
           <td class="num pts-cell">${escapeHtml(pts)}</td>
@@ -2267,17 +2302,29 @@
     }
 
     /* ========================
-       FEED ORCHESTRATION
+       FEED ORCHESTRATION + INSTANT LAUNCH CACHE
        ======================== */
+    function getCacheKey() {
+      return `cp4_cache_${feedMode}_${activeClub.name.toLowerCase()}_${activeCategory}`;
+    }
+
     function renderSkeletons() {
       feedContainer.innerHTML = `<div class="skel-hero"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>`;
     }
 
-    async function loadClubFeed(silent = false) {
-      if (!silent) {
-        renderSkeletons();
+    async function loadClubFeed(silent = false, keepExistingWhileLoading = false) {
+      const cacheKey = getCacheKey();
+      if (!silent && !keepExistingWhileLoading) {
+        const cached = loadJSON(cacheKey, null);
+        if (Array.isArray(cached) && cached.length > 0) {
+          currentStories = cached;
+          renderFeed();
+          headerStatus.textContent = "Syncing latest...";
+        } else {
+          renderSkeletons();
+          headerStatus.textContent = "Updating...";
+        }
         refreshBtn.classList.add("spinning");
-        headerStatus.textContent = "Updating...";
       }
 
       let combined = [];
@@ -2316,7 +2363,6 @@
         seenTitles.add(key);
         deduped.push(item);
       }
-
       deduped.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 
       const fresh = deduped.filter(s => !seenIds.has(s.id));
@@ -2325,14 +2371,18 @@
         const label = feedMode === "all" ? "followed clubs" : (activeClub.short || activeClub.name);
         showToast(`${fresh.length} new ${label} story!`);
         if (notificationsOn && "Notification" in window && Notification.permission === "granted") {
-          new Notification(`ClubPulse Update`, { body: fresh[0].title });
+          new Notification("ClubPulse Update", { body: fresh[0].title });
         }
       }
 
       deduped.forEach(s => seenIds.add(s.id));
       saveJSON("cp2_seen", Array.from(seenIds).slice(-240));
 
-      currentStories = deduped;
+      if (deduped.length > 0) {
+        currentStories = deduped;
+        // Cache lightweight summaries for 0ms instant app launch
+        saveJSON(cacheKey, deduped.slice(0, 18).map(s => ({ ...s, bodyHtml: "" })));
+      }
       renderFeed();
       refreshBtn.classList.remove("spinning");
       headerStatus.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -2342,6 +2392,7 @@
 
     function toggleSaveStory(story, event) {
       if (event) event.stopPropagation();
+      haptic(12);
       const idx = savedStories.findIndex(s => s.id === story.id);
       if (idx > -1) {
         savedStories.splice(idx, 1);
@@ -2367,7 +2418,6 @@
     function renderFeed() {
       feedContainer.innerHTML = "";
       let stories = currentStories;
-
       if (activeSearchQuery) {
         const q = activeSearchQuery.toLowerCase();
         stories = stories.filter(s =>
@@ -2380,11 +2430,11 @@
 
       if (stories.length === 0) {
         feedContainer.innerHTML = `
-          <div class="empty-box">
+          <div class="empty-box liquid-glass-subtle">
             <h3>No matching stories</h3>
             <p>${activeSearchQuery
-              ? `No headlines matched "<strong>${escapeHtml(activeSearchQuery)}</strong>". Try clearing the search filter.`
-              : `No recent ${escapeHtml(activeCategory)} news found right now. Try Latest or tap Refresh.`}</p>
+              ? `No headlines matched "<strong>${escapeHtml(activeSearchQuery)}</strong>".`
+              : `No recent ${escapeHtml(activeCategory)} news found right now. Pull down to refresh.`}</p>
           </div>`;
         return;
       }
@@ -2445,7 +2495,7 @@
     function createStoryCard(story) {
       const card = document.createElement("div");
       const isRead = readIds.has(story.id);
-      card.className = "story-card" + (story.image ? "" : " no-img") + (isRead ? " read" : "");
+      card.className = "story-card liquid-glass-subtle" + (story.image ? "" : " no-img") + (isRead ? " read" : "");
       card.addEventListener("click", () => openReader(story));
 
       const left = document.createElement("div");
@@ -2485,13 +2535,9 @@
         img.src = story.image;
         img.alt = "";
         img.loading = "lazy";
-        img.onerror = () => {
-          img.remove();
-          card.classList.add("no-img");
-        };
+        img.onerror = () => { img.remove(); card.classList.add("no-img"); };
         card.appendChild(img);
       }
-
       return card;
     }
 
@@ -2499,7 +2545,7 @@
       savedContainer.innerHTML = "";
       if (savedStories.length === 0) {
         savedContainer.innerHTML = `
-          <div class="empty-box">
+          <div class="empty-box liquid-glass-subtle">
             <h3>No saved articles yet</h3>
             <p>Tap the bookmark icon on any story—or inside the reader—to keep full articles saved offline.</p>
           </div>`;
@@ -2512,7 +2558,7 @@
     }
 
     /* ========================
-       IN-APP READER + TTS AUDIO
+       IN-APP READER + SWIPE BACK + AUDIO
        ======================== */
     function applyReaderTheme() {
       const theme = READER_THEMES[readerThemeIdx] || "dark";
@@ -2525,24 +2571,15 @@
     function stopSpeech() {
       isSpeaking = false;
       listenBtn.classList.remove("active");
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch {}
-      }
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
     }
 
     function toggleSpeech() {
-      if (!("speechSynthesis" in window)) {
-        return showToast("Audio reading isn't supported on this device");
-      }
-      if (isSpeaking) {
-        stopSpeech();
-        showToast("Audio stopped");
-        return;
-      }
+      haptic(10);
+      if (!("speechSynthesis" in window)) return showToast("Audio reading not supported");
+      if (isSpeaking) { stopSpeech(); showToast("Audio stopped"); return; }
       const textToRead = `${readerTitle.textContent}. ${readerBody.textContent}`.replace(/\s+/g, " ").trim();
-      if (!textToRead || textToRead.length < 30) {
-        return showToast("Wait for article to finish loading");
-      }
+      if (!textToRead || textToRead.length < 30) return showToast("Wait for article to finish loading");
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(textToRead.slice(0, 6000));
       utter.rate = 1.02;
@@ -2558,13 +2595,11 @@
       const parser = new DOMParser();
       const doc = parser.parseFromString(rawHtml || "", "text/html");
       doc.querySelectorAll("script, style, iframe, form, button, aside, svg, .element-interactive, .element-embed, .element-tweet, .element-video").forEach(el => el.remove());
-
       const allowed = new Set(["P", "H2", "H3", "H4", "BLOCKQUOTE", "UL", "OL", "LI", "STRONG", "B", "EM", "I", "BR", "FIGURE", "FIGCAPTION", "IMG"]);
 
       function cleanNode(node) {
         if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
         if (node.nodeType !== Node.ELEMENT_NODE) return null;
-
         const tag = node.tagName;
         if (tag === "IMG") {
           const src = httpsUrl(node.getAttribute("src") || "");
@@ -2576,14 +2611,12 @@
           img.onerror = () => img.remove();
           return img;
         }
-
         const targetTag = allowed.has(tag) ? tag : (tag === "DIV" ? "P" : "SPAN");
         const el = document.createElement(targetTag);
         for (const child of node.childNodes) {
           const cleaned = cleanNode(child);
           if (cleaned) el.appendChild(cleaned);
         }
-
         const txt = el.textContent.trim();
         if (targetTag === "P" && !txt && !el.querySelector("img")) return null;
         if (/sign up to football daily|get our free football newsletter/i.test(txt)) return null;
@@ -2602,16 +2635,13 @@
       const candidates = [];
       if (story.espnApiUrl) candidates.push(httpsUrl(story.espnApiUrl));
       if (story.espnStoryId) candidates.push(`https://now.core.api.espn.com/v1/sports/news/${story.espnStoryId}`);
-
       for (const endpoint of candidates) {
         try {
           const res = await fetchWithTimeout(endpoint, {}, 7500);
           if (!res.ok) continue;
           const data = await res.json();
           const row = (data && data.headlines && data.headlines[0]) || data;
-          if (row && row.story && row.story.length > 100) {
-            return { html: row.story, byline: row.byline || story.byline };
-          }
+          if (row && row.story && row.story.length > 100) return { html: row.story, byline: row.byline || story.byline };
         } catch {}
       }
       return null;
@@ -2623,7 +2653,6 @@
         if (!res.ok) return null;
         const text = await res.text();
         if (!text || text.length < 250) return null;
-
         const marker = text.indexOf("Markdown Content:");
         const body = marker > -1 ? text.slice(marker + 17) : text;
         const paragraphs = body
@@ -2631,23 +2660,20 @@
           .map(p => p.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^[#>*\s]+/, "").trim())
           .filter(p => p.length > 55 && !/cookie|subscribe|sign in|privacy policy|advertisement/i.test(p))
           .slice(0, 18);
-
         if (paragraphs.length < 2) return null;
         return paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("");
       } catch { return null; }
     }
 
     async function openReader(story) {
+      haptic(8);
       stopSpeech();
       activeReaderStory = story;
-
-      // Mark as read
       readIds.add(story.id);
       freshStoryIds.delete(story.id);
       saveJSON("cp3_read", Array.from(readIds).slice(-250));
       renderFeed();
 
-      document.body.classList.add("reader-open");
       readerOverlay.classList.add("open");
       readerOverlay.setAttribute("aria-hidden", "false");
       readerScroll.scrollTop = 0;
@@ -2711,7 +2737,6 @@
         story.fullReady = true;
         readerBody.innerHTML = "";
         readerBody.appendChild(sanitizeArticleHtml(fetchedHtml));
-
         const savedIdx = savedStories.findIndex(s => s.id === story.id);
         if (savedIdx > -1) {
           savedStories[savedIdx].bodyHtml = fetchedHtml;
@@ -2731,7 +2756,6 @@
       stopSpeech();
       readerOverlay.classList.remove("open");
       readerOverlay.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("reader-open");
       activeReaderStory = null;
       if (!fromPopState && history.state && history.state.reader === true) {
         try { history.back(); } catch {}
@@ -2744,18 +2768,32 @@
 
     readerScroll.addEventListener("scroll", () => {
       const max = readerScroll.scrollHeight - readerScroll.clientHeight;
-      const pct = max > 0 ? Math.min(100, (readerScroll.scrollTop / max) * 100) : 0;
-      readerProgress.style.width = pct + "%";
+      readerProgress.style.width = (max > 0 ? Math.min(100, (readerScroll.scrollTop / max) * 100) : 0) + "%";
     });
+
+    // Edge-swipe right inside reader to close smoothly like a native app
+    let swipeStartX = 0, swipeStartY = 0;
+    readerOverlay.addEventListener("touchstart", (e) => {
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+    }, { passive: true });
+    readerOverlay.addEventListener("touchend", (e) => {
+      if (swipeStartX > 48) return;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = Math.abs(e.changedTouches[0].clientY - swipeStartY);
+      if (dx > 85 && dy < 70) {
+        haptic(8);
+        closeReader(false);
+      }
+    }, { passive: true });
 
     /* ========================
        CLUB MANAGEMENT
        ======================== */
-    function isFollowed(clubName) {
-      return followedClubs.some(c => c.name.toLowerCase() === clubName.toLowerCase());
-    }
+    function isFollowed(clubName) { return followedClubs.some(c => c.name.toLowerCase() === clubName.toLowerCase()); }
 
     function followAndSelectClub(club) {
+      haptic(12);
       if (!isFollowed(club.name)) {
         followedClubs.unshift(club);
         if (followedClubs.length > 8) followedClubs = followedClubs.slice(0, 8);
@@ -2769,9 +2807,8 @@
     }
 
     function unfollowClub(clubName) {
-      if (followedClubs.length <= 1) {
-        return showToast("Keep at least one club followed");
-      }
+      haptic(10);
+      if (followedClubs.length <= 1) return showToast("Keep at least one club followed");
       followedClubs = followedClubs.filter(c => c.name.toLowerCase() !== clubName.toLowerCase());
       saveJSON("cp2_followed", followedClubs);
       if (activeClub.name.toLowerCase() === clubName.toLowerCase()) {
@@ -2792,6 +2829,7 @@
     }
 
     function selectActiveClub(club) {
+      haptic(8);
       feedMode = "single";
       setLS("cp3_feed_mode", "single");
       activeClub = club;
@@ -2805,6 +2843,7 @@
     }
 
     function selectAllFollowedMode() {
+      haptic(10);
       feedMode = "all";
       setLS("cp3_feed_mode", "all");
       applyClubTheme(activeClub);
@@ -2816,7 +2855,6 @@
 
     function renderFollowedStrip() {
       followedStrip.innerHTML = "";
-
       if (followedClubs.length > 1) {
         const allBtn = document.createElement("button");
         allBtn.className = "club-pill no-icon" + (feedMode === "all" ? " active" : "");
@@ -2824,7 +2862,6 @@
         allBtn.addEventListener("click", selectAllFollowedMode);
         followedStrip.appendChild(allBtn);
       }
-
       followedClubs.forEach((club) => {
         const btn = document.createElement("button");
         const isCurrent = feedMode === "single" && club.name.toLowerCase() === activeClub.name.toLowerCase();
@@ -2845,7 +2882,6 @@
         });
         followedStrip.appendChild(btn);
       });
-
       const addBtn = document.createElement("button");
       addBtn.className = "club-pill add-pill";
       addBtn.textContent = "+ Add Club";
@@ -2857,7 +2893,7 @@
       followedManage.innerHTML = "";
       followedClubs.forEach((club) => {
         const chip = document.createElement("div");
-        chip.className = "manage-chip";
+        chip.className = "manage-chip liquid-glass-subtle";
         if (club.logo) {
           const img = document.createElement("img");
           img.src = httpsUrl(club.logo);
@@ -2868,12 +2904,10 @@
         const sp = document.createElement("span");
         sp.textContent = club.short || club.name;
         chip.appendChild(sp);
-
         if (followedClubs.length > 1) {
           const x = document.createElement("button");
           x.className = "unfollow-x";
           x.textContent = "×";
-          x.title = "Unfollow " + club.name;
           x.addEventListener("click", () => unfollowClub(club.name));
           chip.appendChild(x);
         }
@@ -2888,6 +2922,7 @@
         btn.className = "cat-btn" + (lg.id === activeLeague ? " active" : "");
         btn.textContent = lg.name;
         btn.addEventListener("click", () => {
+          haptic(8);
           activeLeague = lg.id;
           renderLeagueTabs();
           loadLeagueClubs(lg.id);
@@ -2897,10 +2932,7 @@
     }
 
     async function loadLeagueClubs(leagueId) {
-      if (leagueCache[leagueId]) {
-        renderClubGrid(leagueCache[leagueId]);
-        return;
-      }
+      if (leagueCache[leagueId]) { renderClubGrid(leagueCache[leagueId]); return; }
       clubGrid.innerHTML = `<div class="skel-card" style="height:62px"></div><div class="skel-card" style="height:62px"></div><div class="skel-card" style="height:62px"></div><div class="skel-card" style="height:62px"></div>`;
       try {
         const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueId}/teams`, {}, 7500);
@@ -2914,11 +2946,8 @@
           color: team.color ? "#" + team.color.replace("#", "") : "#3b82f6",
           logo: httpsUrl((team.logos && team.logos[0] && team.logos[0].href) || "")
         })).sort((a, b) => a.name.localeCompare(b.name));
-
         leagueCache[leagueId] = clubs.length ? clubs : FALLBACK_CLUBS;
-      } catch {
-        leagueCache[leagueId] = FALLBACK_CLUBS;
-      }
+      } catch { leagueCache[leagueId] = FALLBACK_CLUBS; }
       renderClubGrid(leagueCache[leagueId]);
     }
 
@@ -2926,22 +2955,20 @@
       const list = leagueCache[activeLeague];
       if (!list) return;
       const q = filterText.trim().toLowerCase();
-      const filtered = q ? list.filter(c => c.name.toLowerCase().includes(q) || c.short.toLowerCase().includes(q)) : list;
-      renderClubGrid(filtered);
+      renderClubGrid(q ? list.filter(c => c.name.toLowerCase().includes(q) || c.short.toLowerCase().includes(q)) : list);
     }
 
     function renderClubGrid(clubs) {
       clubGrid.innerHTML = "";
       if (clubs.length === 0) {
-        clubGrid.innerHTML = `<div class="empty-box" style="grid-column:1/-1"><p>Not in this league list—tap <strong>Follow</strong> above to add it as a custom club.</p></div>`;
+        clubGrid.innerHTML = `<div class="empty-box liquid-glass-subtle" style="grid-column:1/-1"><p>Not in this league list—tap <strong>Follow</strong> above to add as a custom club.</p></div>`;
         return;
       }
       clubs.forEach((club) => {
         const followed = isFollowed(club.name);
         const isCurrent = feedMode === "single" && club.name.toLowerCase() === activeClub.name.toLowerCase();
         const tile = document.createElement("button");
-        tile.className = "club-tile" + (isCurrent ? " followed" : "");
-
+        tile.className = "club-tile liquid-glass-subtle" + (isCurrent ? " followed" : "");
         if (club.logo) {
           const img = document.createElement("img");
           img.src = club.logo;
@@ -2950,13 +2977,9 @@
           img.onerror = () => img.remove();
           tile.appendChild(img);
         }
-
         const info = document.createElement("div");
         info.className = "club-tile-info";
-        info.innerHTML = `
-          <div class="club-tile-name">${escapeHtml(club.short || club.name)}</div>
-          <div class="club-tile-status">${isCurrent ? "Active Club" : (followed ? "Following" : "Tap to follow")}</div>
-        `;
+        info.innerHTML = `<div class="club-tile-name">${escapeHtml(club.short || club.name)}</div><div class="club-tile-status">${isCurrent ? "Active Club" : (followed ? "Following" : "Tap to follow")}</div>`;
         tile.appendChild(info);
         tile.addEventListener("click", () => followAndSelectClub(club));
         clubGrid.appendChild(tile);
@@ -2964,14 +2987,18 @@
     }
 
     /* ========================
-       NAVIGATION & EVENTS
+       NAVIGATION & LIQUID DOCK SLIDER
        ======================== */
     function switchView(viewName) {
+      haptic(8);
+      const idx = Math.max(0, VIEW_ORDER.indexOf(viewName));
+      dockSlider.style.transform = `translateX(${idx * 100}%)`;
+
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       const target = document.getElementById("view-" + viewName);
       if (target) target.classList.add("active");
       document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.view === viewName));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      appScroll.scrollTo({ top: 0, behavior: "smooth" });
 
       if (viewName === "clubs") {
         renderFollowedManage();
@@ -2991,6 +3018,7 @@
     document.getElementById("matchdaySegments").addEventListener("click", (e) => {
       const btn = e.target.closest(".seg-btn");
       if (!btn) return;
+      haptic(8);
       document.querySelectorAll("#matchdaySegments .seg-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeMatchdaySeg = btn.dataset.seg;
@@ -3000,14 +3028,15 @@
     document.getElementById("categoryBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-btn");
       if (!btn) return;
+      haptic(8);
       document.querySelectorAll("#categoryBar .cat-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeCategory = btn.dataset.cat;
       loadClubFeed(false);
     });
 
-    // Feed search toggle & live filtering
     searchToggleBtn.addEventListener("click", () => {
+      haptic(8);
       const open = feedSearchWrap.classList.toggle("open");
       searchToggleBtn.classList.toggle("active", open);
       if (open) {
@@ -3024,12 +3053,7 @@
       activeSearchQuery = feedSearchInput.value.trim();
       renderFeed();
     });
-
-    document.getElementById("feedSearchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      feedSearchInput.blur();
-    });
-
+    document.getElementById("feedSearchForm").addEventListener("submit", (e) => { e.preventDefault(); feedSearchInput.blur(); });
     document.getElementById("feedSearchClear").addEventListener("click", () => {
       activeSearchQuery = "";
       feedSearchInput.value = "";
@@ -3037,18 +3061,13 @@
       feedSearchInput.focus();
     });
 
-    // Clubs live filter & custom add
     const customClubInput = document.getElementById("customClubInput");
-    customClubInput.addEventListener("input", () => {
-      renderClubGridCurrent(customClubInput.value);
-    });
-
+    customClubInput.addEventListener("input", () => renderClubGridCurrent(customClubInput.value));
     document.getElementById("customClubForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const val = customClubInput.value.trim();
       if (!val) return;
       customClubInput.value = "";
-
       const allLoaded = Object.values(leagueCache).flat().concat(FALLBACK_CLUBS);
       const match = allLoaded.find(c => c.name.toLowerCase().includes(val.toLowerCase()) || c.short.toLowerCase() === val.toLowerCase());
       if (match) followAndSelectClub(match);
@@ -3056,13 +3075,13 @@
     });
 
     refreshBtn.addEventListener("click", () => {
+      haptic(12);
       scheduleCache = {};
       standingsCache = {};
+      scoreboardCache = {};
       fetchClubMatchdayBanner(activeClub);
-      loadClubFeed(false);
-      if (document.getElementById("view-matchday").classList.contains("active")) {
-        renderMatchdayHub();
-      }
+      loadClubFeed(false, true);
+      if (document.getElementById("view-matchday").classList.contains("active")) renderMatchdayHub();
     });
 
     function syncNotifyBtn() {
@@ -3071,7 +3090,8 @@
     }
 
     notifyBtn.addEventListener("click", async () => {
-      if (!("Notification" in window)) return showToast("Alerts not supported in this browser");
+      haptic(10);
+      if (!("Notification" in window)) return showToast("Alerts not supported here");
       if (Notification.permission === "default") {
         const perm = await Notification.requestPermission();
         notificationsOn = perm === "granted";
@@ -3082,81 +3102,56 @@
         setLS("cp2_notify", String(notificationsOn));
         showToast(notificationsOn ? "Alerts turned on" : "Alerts paused");
       } else {
-        showToast("Enable notifications in Chrome settings");
+        showToast("Enable notifications in Android Settings");
       }
       syncNotifyBtn();
     });
 
     // Reader controls
-    document.getElementById("readerCloseBtn").addEventListener("click", () => closeReader(false));
+    document.getElementById("readerCloseBtn").addEventListener("click", () => { haptic(8); closeReader(false); });
     listenBtn.addEventListener("click", toggleSpeech);
     document.getElementById("themeCycleBtn").addEventListener("click", () => {
+      haptic(8);
       readerThemeIdx = (readerThemeIdx + 1) % READER_THEMES.length;
       applyReaderTheme();
-      const names = ["Dark theme", "AMOLED Black", "Warm Sepia"];
-      showToast(names[readerThemeIdx]);
+      showToast(["Liquid Dark", "AMOLED Black", "Warm Sepia"][readerThemeIdx]);
     });
-    readerSaveBtn.addEventListener("click", () => {
-      if (activeReaderStory) toggleSaveStory(activeReaderStory);
-    });
+    readerSaveBtn.addEventListener("click", () => { if (activeReaderStory) toggleSaveStory(activeReaderStory); });
     document.getElementById("readerShareBtn").addEventListener("click", async () => {
+      haptic(8);
       if (!activeReaderStory) return;
-      if (navigator.share) {
-        try { await navigator.share({ title: activeReaderStory.title, url: activeReaderStory.url }); } catch {}
-      } else if (navigator.clipboard && activeReaderStory.url) {
-        await navigator.clipboard.writeText(activeReaderStory.url);
-        showToast("Story link copied");
-      }
+      if (navigator.share) { try { await navigator.share({ title: activeReaderStory.title, url: activeReaderStory.url }); } catch {} }
+      else if (navigator.clipboard && activeReaderStory.url) { await navigator.clipboard.writeText(activeReaderStory.url); showToast("Story link copied"); }
     });
 
     function applyFontSize() {
       document.documentElement.style.setProperty("--reader-size", readerFontSize + "px");
       setLS("cp2_font", String(readerFontSize));
     }
-
-    document.getElementById("fontDownBtn").addEventListener("click", () => {
-      readerFontSize = Math.max(15, readerFontSize - 1.5);
-      applyFontSize();
-    });
-
-    document.getElementById("fontUpBtn").addEventListener("click", () => {
-      readerFontSize = Math.min(24, readerFontSize + 1.5);
-      applyFontSize();
-    });
+    document.getElementById("fontDownBtn").addEventListener("click", () => { haptic(6); readerFontSize = Math.max(15, readerFontSize - 1.5); applyFontSize(); });
+    document.getElementById("fontUpBtn").addEventListener("click", () => { haptic(6); readerFontSize = Math.min(24, readerFontSize + 1.5); applyFontSize(); });
 
     // PWA Service Worker & One-Tap Install
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
     }
-
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById("installBtn");
-
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       if (installBtn) installBtn.style.display = "inline-flex";
     });
-
     if (installBtn) {
       installBtn.addEventListener("click", async () => {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          installBtn.style.display = "none";
-          showToast("Installing ClubPulse...");
-        }
+        if (choice && choice.outcome === "accepted") { installBtn.style.display = "none"; showToast("Installing ClubPulse..."); }
         deferredInstallPrompt = null;
       });
     }
-
-    window.addEventListener("appinstalled", () => {
-      if (installBtn) installBtn.style.display = "none";
-      showToast("ClubPulse installed!");
-    });
+    window.addEventListener("appinstalled", () => { if (installBtn) installBtn.style.display = "none"; showToast("ClubPulse installed!"); });
 
     // Boot
     applyFontSize();
@@ -3169,7 +3164,6 @@
     fetchClubMatchdayBanner(activeClub);
     loadClubFeed(false);
 
-    // Background poll every 2 minutes
     setInterval(() => loadClubFeed(true), 120000);
   </script>
 </body>
