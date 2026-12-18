@@ -592,6 +592,153 @@
       padding: 4px 10px; font-family: inherit; font-size: 0.73rem; font-weight: 800; cursor: pointer;
     }
 
+  
+    /* =============================================
+       CLUBPULSE 8.0: LINEUPS, SUB BENCH & MATCH INFO
+       ============================================= */
+    .mc-tabs-4 { grid-template-columns: repeat(4, 1fr) !important; }
+    .mc-tabs-4 .seg-btn { font-size: 0.72rem; padding: 9px 2px; }
+
+    .lineup-team-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      margin-bottom: 12px; padding: 4px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .lu-sw-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 8px 10px; border-radius: 10px; font-family: inherit;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.18s;
+    }
+    .lu-sw-btn img { width: 17px; height: 17px; object-fit: contain; flex-shrink: 0; }
+    .lu-sw-btn.active { background: var(--club); color: #fff; box-shadow: 0 3px 10px var(--club-soft); }
+
+    .formation-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 0.76rem; font-weight: 800; color: var(--text-soft);
+    }
+    .formation-pill {
+      background: var(--club-soft); border: 1px solid var(--club);
+      color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+    }
+
+    /* Football Pitch Graphic */
+    .pitch-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 16px 8px 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.035) 0 38px, rgba(0,0,0,0.04) 38px 76px),
+        radial-gradient(circle at 50% 50%, #15803d 0%, #0f5f2e 68%, #0a4220 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 30px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pitch-line-mid {
+      position: absolute; top: 50%; left: 0; right: 0; height: 1px;
+      background: rgba(255,255,255,0.26); pointer-events: none;
+    }
+    .pitch-circle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.26); pointer-events: none;
+    }
+    .pitch-box-top, .pitch-box-bot {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      width: 52%; height: 42px; border: 1px solid rgba(255,255,255,0.24); pointer-events: none;
+    }
+    .pitch-box-top { top: 0; border-top: none; }
+    .pitch-box-bot { bottom: 0; border-bottom: none; }
+
+    .pitch-row {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-around; align-items: flex-start; gap: 2px;
+    }
+    .pitch-player {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      width: 64px; text-align: center;
+    }
+    .pp-jersey {
+      position: relative;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(8, 11, 18, 0.88);
+      border: 2px solid #ffffff;
+      color: #fff; font-size: 0.78rem; font-weight: 800;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+    }
+    .pp-jersey.gk { background: #f59e0b; color: #080b12; border-color: #fff; }
+    .pp-jersey.away { background: #1e293b; border-color: #38bdf8; }
+    .pp-badge {
+      position: absolute; top: -5px; right: -7px;
+      font-size: 0.56rem; background: #fff; color: #080b12;
+      border-radius: 999px; padding: 1px 3px; font-weight: 800; line-height: 1.1;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .pp-badge.sub-out { background: #ef4444; color: #fff; }
+    .pp-name {
+      font-size: 0.63rem; font-weight: 800; color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+      line-height: 1.15; max-width: 64px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Player List & Substitute Bench Cards */
+    .lu-section-title {
+      font-size: 0.71rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin: 14px 2px 8px;
+    }
+    .lu-list { display: flex; flex-direction: column; gap: 6px; }
+    .lu-row {
+      border-radius: 13px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      overflow: hidden;
+    }
+    .lu-row > * { position: relative; z-index: 2; }
+    .lu-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lu-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.74rem; font-weight: 800; color: #fff;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .lu-name { font-size: 0.83rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lu-pos { font-size: 0.67rem; color: var(--muted); font-weight: 700; margin-left: 6px; }
+    .lu-events { display: flex; align-items: center; gap: 4px; flex-shrink: 0; font-size: 0.72rem; font-weight: 800; }
+    .lu-tag {
+      font-size: 0.63rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+      background: rgba(255,255,255,0.1); color: var(--text-soft);
+    }
+    .lu-tag.in { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .lu-tag.out { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .lu-tag.goal { background: rgba(250, 204, 21, 0.2); color: #fde047; }
+
+    /* Match Info Card (Venue, Ref, Attendance, Manager) */
+    .info-card { border-radius: var(--lg-radius); padding: 4px 14px; margin-bottom: 12px; overflow: hidden; }
+    .info-card > * { position: relative; z-index: 2; }
+    .info-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-k { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .info-v { color: #fff; font-weight: 700; text-align: right; }
+
+    /* Last XI button on Followed Club Card */
+    .last-xi-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 9px; border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac; font-family: inherit; font-size: 0.7rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .last-xi-btn:active { transform: scale(0.92); }
+
   </style>
 </head>
 <body>
@@ -1769,8 +1916,9 @@
           </div>
           <div class="mc-meta-sub">${escapeHtml((comp && comp.venue && comp.venue.fullName) || kickoffStr)}</div>
         </div>
-        <div class="mc-tabs liquid-glass" id="mcTabs">
-          <button class="seg-btn active" data-mctab="events">Timeline</button>
+        <div class="mc-tabs mc-tabs-4 liquid-glass" id="mcTabs">
+          <button class="seg-btn active" data-mctab="lineups">Lineups</button>
+          <button class="seg-btn" data-mctab="events">Timeline</button>
           <button class="seg-btn" data-mctab="stats">Stats</button>
           <button class="seg-btn" data-mctab="table">Table</button>
         </div>
@@ -1790,15 +1938,20 @@
           const entries = await fetchLeagueStandings(ev._leagueId);
           tabContent.innerHTML = "";
           tabContent.appendChild(buildStandingsCardEl(entries, [String(home.id || ""), String(away.id || "")]));
-        } else if (tab === "stats") renderMatchStats(tabContent, summaryData, hName, aName);
-        else renderMatchEvents(tabContent, summaryData, String(home.id || ""));
+        } else if (tab === "lineups") {
+          renderMatchLineups(tabContent, summaryData, hName, aName, hLogo, aLogo);
+        } else if (tab === "stats") {
+          renderMatchStats(tabContent, summaryData, hName, aName);
+        } else {
+          renderMatchEvents(tabContent, summaryData, String(home.id || ""));
+        }
       };
       document.getElementById("mcTabs").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn"); if (!btn) return;
         haptic(6); document.querySelectorAll("#mcTabs .seg-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active"); renderMcTab(btn.dataset.mctab);
       });
-      renderMcTab("events");
+      renderMcTab("lineups");
     }
 
     function renderMatchEvents(container, summary, homeId) {
@@ -1847,6 +2000,249 @@
       });
       if (count === 0) { container.innerHTML = `<div class="empty-box liquid-glass-subtle"><h3>Stats not ready yet</h3><p>Check back during or after the match.</p></div>`; return; }
       card.innerHTML = html; container.innerHTML = ""; container.appendChild(card);
+    }
+
+    /* =============================================
+       CLUBPULSE 8.0: PITCH LINEUPS, SUB BENCH & MATCH INFO
+       ============================================= */
+    function shortPlayerName(fullName) {
+      const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length <= 1) return fullName || "";
+      return parts[parts.length - 1];
+    }
+
+    function getAthleteEventsMap(summary) {
+      const map = {};
+      const keyEvents = (summary && summary.keyEvents) || [];
+      keyEvents.forEach((ke) => {
+        const t = ((ke.type && ke.type.text) || "").toLowerCase();
+        const min = (ke.clock && ke.clock.displayValue) || "";
+        const participants = ke.participants || [];
+        participants.forEach((p, idx) => {
+          const aid = p && p.athlete && p.athlete.id ? String(p.athlete.id) : null;
+          if (!aid) return;
+          if (!map[aid]) map[aid] = { goals: 0, yellow: 0, red: 0, subIn: "", subOut: "" };
+          if (t.includes("goal") || t.includes("penalty - scored")) map[aid].goals++;
+          else if (t.includes("yellow")) map[aid].yellow++;
+          else if (t.includes("red")) map[aid].red++;
+          else if (t.includes("sub")) {
+            if (idx === 0) map[aid].subIn = min || "SUB";
+            else map[aid].subOut = min || "SUB";
+          }
+        });
+      });
+      return map;
+    }
+
+    function buildMatchInfoHTML(summary) {
+      if (!summary) return "";
+      const gi = summary.gameInfo || {};
+      const rows = [];
+      if (gi.venue && gi.venue.fullName) {
+        const city = gi.venue.address && gi.venue.address.city ? `, ${gi.venue.address.city}` : "";
+        rows.push(["Stadium", gi.venue.fullName + city]);
+      }
+      if (gi.attendance) rows.push(["Attendance", Number(gi.attendance).toLocaleString()]);
+      const officials = gi.officials || [];
+      if (officials.length > 0 && officials[0].displayName) {
+        rows.push(["Referee", officials[0].displayName]);
+      }
+      if (rows.length === 0) return "";
+      return `
+        <div class="lu-section-title">Match Info</div>
+        <div class="info-card liquid-glass-subtle">
+          ${rows.map(([k, v]) => `<div class="info-row"><span class="info-k">${escapeHtml(k)}</span><span class="info-v">${escapeHtml(v)}</span></div>`).join("")}
+        </div>`;
+    }
+
+    function buildPitchRowsFromFormation(starters, formationStr) {
+      if (!starters || starters.length === 0) return [];
+      const gk = starters.find(p => {
+        const pos = ((p.position && (p.position.abbreviation || p.position.name)) || "").toUpperCase();
+        return pos === "G" || pos === "GK" || pos.includes("GOAL");
+      }) || starters[0];
+
+      const outfield = starters.filter(p => p !== gk);
+      let counts = [];
+      if (formationStr && /^\d+(-\d+)+$/.test(formationStr.trim())) {
+        counts = formationStr.trim().split("-").map(Number).filter(n => n > 0);
+      }
+      const sum = counts.reduce((a, b) => a + b, 0);
+      if (counts.length === 0 || sum !== outfield.length) {
+        // Smart default grouping by position (DF, MF, FW)
+        const defs = [], mids = [], fwds = [];
+        outfield.forEach((p) => {
+          const pos = ((p.position && (p.position.abbreviation || p.position.name)) || "").toUpperCase();
+          if (pos.includes("D") || pos.includes("B")) defs.push(p);
+          else if (pos.includes("F") || pos.includes("W") || pos.includes("S")) fwds.push(p);
+          else mids.push(p);
+        });
+        const rows = [];
+        if (fwds.length) rows.push(fwds);
+        if (mids.length) rows.push(mids);
+        if (defs.length) rows.push(defs);
+        rows.push([gk]);
+        return rows;
+      }
+
+      // Slice outfield according to formation (e.g. 4-3-3 -> render FW top, MF mid, DF bottom, GK bottom)
+      const lines = [];
+      let cursor = 0;
+      counts.forEach((n) => {
+        lines.push(outfield.slice(cursor, cursor + n));
+        cursor += n;
+      });
+      lines.reverse(); // Forwards at the top, defenders closest to GK
+      lines.push([gk]);
+      return lines;
+    }
+
+    function renderMatchLineups(container, summary, hName, aName, hLogo, aLogo) {
+      const rosters = (summary && summary.rosters) || [];
+      if (rosters.length < 2 || (!rosters[0].roster || rosters[0].roster.length === 0)) {
+        container.innerHTML = `
+          <div class="empty-box liquid-glass-subtle">
+            <h3>Lineups not announced yet</h3>
+            <p>Confirmed Starting XIs, formation, and substitute bench usually appear ~1 hour before kickoff—or check any finished match for full lineups.</p>
+          </div>
+          ${buildMatchInfoHTML(summary)}`;
+        return;
+      }
+
+      const evMap = getAthleteEventsMap(summary);
+      let activeIdx = 0;
+
+      const drawTeam = (idx) => {
+        const teamRosterObj = rosters[idx] || rosters[0];
+        const players = teamRosterObj.roster || [];
+        const starters = players.filter(p => p.starter === true);
+        const subs = players.filter(p => p.starter !== true);
+        const formation = teamRosterObj.formation || "";
+        const isAway = idx === 1;
+
+        const pitchLines = buildPitchRowsFromFormation(starters, formation);
+        const pitchHtml = pitchLines.map((line, rIdx) => {
+          const isGkRow = rIdx === pitchLines.length - 1;
+          return `<div class="pitch-row">${line.map((p) => {
+            const ath = p.athlete || {};
+            const aid = String(ath.id || "");
+            const ev = evMap[aid] || {};
+            const jersey = p.jersey || ath.jersey || "•";
+            let badgeHtml = "";
+            if (ev.goals > 0) badgeHtml = `<span class="pp-badge">⚽${ev.goals > 1 ? ev.goals : ""}</span>`;
+            else if (ev.red > 0) badgeHtml = `<span class="pp-badge">🟥</span>`;
+            else if (ev.yellow > 0) badgeHtml = `<span class="pp-badge">🟨</span>`;
+            else if (ev.subOut) badgeHtml = `<span class="pp-badge sub-out">↓</span>`;
+            return `
+              <div class="pitch-player">
+                <div class="pp-jersey${isGkRow ? " gk" : (isAway ? " away" : "")}">${escapeHtml(jersey)}${badgeHtml}</div>
+                <div class="pp-name">${escapeHtml(shortPlayerName(ath.displayName || ath.shortName || ""))}</div>
+              </div>`;
+          }).join("")}</div>`;
+        }).join("");
+
+        const renderPlayerRow = (p) => {
+          const ath = p.athlete || {};
+          const aid = String(ath.id || "");
+          const ev = evMap[aid] || {};
+          const jersey = p.jersey || ath.jersey || "-";
+          const pos = (p.position && (p.position.abbreviation || p.position.name)) || "";
+          const tags = [];
+          if (ev.goals > 0) tags.push(`<span class="lu-tag goal">⚽ ${ev.goals > 1 ? ev.goals : ""}</span>`);
+          if (ev.yellow > 0) tags.push(`<span class="lu-tag">🟨</span>`);
+          if (ev.red > 0) tags.push(`<span class="lu-tag">🟥</span>`);
+          if (ev.subIn) tags.push(`<span class="lu-tag in">↑ ${escapeHtml(ev.subIn)}</span>`);
+          if (ev.subOut) tags.push(`<span class="lu-tag out">↓ ${escapeHtml(ev.subOut)}</span>`);
+          if (p.subbedIn && !ev.subIn) tags.push(`<span class="lu-tag in">↑ Sub</span>`);
+          if (p.subbedOut && !ev.subOut) tags.push(`<span class="lu-tag out">↓ Off</span>`);
+          return `
+            <div class="lu-row liquid-glass-subtle">
+              <div class="lu-row-left">
+                <span class="lu-num">${escapeHtml(jersey)}</span>
+                <div style="min-width:0;">
+                  <span class="lu-name">${escapeHtml(ath.displayName || "Player")}</span>
+                  ${pos ? `<span class="lu-pos">${escapeHtml(pos)}</span>` : ""}
+                </div>
+              </div>
+              <div class="lu-events">${tags.join("")}</div>
+            </div>`;
+        };
+
+        container.innerHTML = `
+          <div class="lineup-team-switch">
+            <button class="lu-sw-btn${idx === 0 ? " active" : ""}" data-luidx="0">
+              ${hLogo ? `<img src="${escapeHtml(hLogo)}" alt="" onerror="this.remove()" />` : ""}
+              <span>${escapeHtml(hName)}</span>
+            </button>
+            <button class="lu-sw-btn${idx === 1 ? " active" : ""}" data-luidx="1">
+              ${aLogo ? `<img src="${escapeHtml(aLogo)}" alt="" onerror="this.remove()" />` : ""}
+              <span>${escapeHtml(aName)}</span>
+            </button>
+          </div>
+
+          <div class="formation-header">
+            <span>Starting XI (${starters.length})</span>
+            ${formation ? `<span class="formation-pill">${escapeHtml(formation)}</span>` : ""}
+          </div>
+
+          <div class="pitch-wrap">
+            <div class="pitch-box-top"></div>
+            <div class="pitch-line-mid"></div>
+            <div class="pitch-circle"></div>
+            <div class="pitch-box-bot"></div>
+            ${pitchHtml}
+          </div>
+
+          <div class="lu-section-title">Starting Lineup</div>
+          <div class="lu-list">${starters.map(renderPlayerRow).join("")}</div>
+
+          ${subs.length > 0 ? `
+            <div class="lu-section-title">Substitute Bench (${subs.length})</div>
+            <div class="lu-list">${subs.map(renderPlayerRow).join("")}</div>
+          ` : ""}
+
+          ${buildMatchInfoHTML(summary)}
+        `;
+
+        container.querySelectorAll(".lu-sw-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            haptic(6);
+            activeIdx = Number(b.dataset.luidx);
+            drawTeam(activeIdx);
+          });
+        });
+      };
+
+      drawTeam(activeIdx);
+    }
+
+    async function openLastMatchForClub(club) {
+      if (!club.league || !club.espnId) {
+        return showToast("Last XI unavailable for custom clubs");
+      }
+      haptic(10);
+      showToast(`Loading ${club.short || club.name}'s last game...`);
+      try {
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${club.league}/teams/${club.espnId}/schedule`, {}, 8000);
+        if (!res.ok) throw new Error("Schedule error");
+        const data = await res.json();
+        const events = data.events || [];
+        const finished = events.filter((ev) => {
+          const st = ev.competitions && ev.competitions[0] && ev.competitions[0].status && ev.competitions[0].status.type;
+          return st && st.state === "post";
+        }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        if (finished.length === 0) {
+          return showToast(`No recent finished match found for ${club.short || club.name}`);
+        }
+        const lastEv = finished[0];
+        const lgObj = SCOREBOARD_LEAGUES.find(l => l.id === club.league);
+        lastEv._leagueId = club.league;
+        lastEv._leagueName = lgObj ? lgObj.name : "Last Match";
+        openMatchCenter(lastEv);
+      } catch {
+        showToast("Couldn't load last match right now");
+      }
     }
 
     async function fetchLeagueStandings(leagueId) {
@@ -2337,6 +2733,15 @@
 
         const actions = document.createElement("div");
         actions.className = "fc-actions";
+
+        if (club.league && club.espnId) {
+          const xiBtn = document.createElement("button");
+          xiBtn.className = "last-xi-btn";
+          xiBtn.title = "View last match lineup, subs & stats";
+          xiBtn.textContent = "Last XI";
+          xiBtn.addEventListener("click", (e) => { e.stopPropagation(); openLastMatchForClub(club); });
+          actions.appendChild(xiBtn);
+        }
 
         const bellBtn = document.createElement("button");
         bellBtn.className = "alert-chip-btn " + (alertCount > 0 ? "has-alerts" : "muted");
