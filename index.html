@@ -1044,6 +1044,283 @@
       font-size: 0.72rem; color: var(--muted); line-height: 1.45;
     }
 
+  
+    /* =============================================
+       CLUBPULSE 11.0: iOS FLUID MOTION ENGINE & DEPTH PARALLAX
+       ============================================= */
+    :root {
+      --anim-dur: 380ms;
+      --anim-fast: 220ms;
+      --anim-ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --anim-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+      --press-scale: 0.962;
+    }
+
+    /* App frame depth parallax when an overlay sheet sits above it */
+    .app-frame {
+      transition: transform var(--anim-dur) var(--anim-ease),
+                  filter var(--anim-dur) var(--anim-ease),
+                  border-radius var(--anim-dur) var(--anim-ease);
+      transform-origin: center top;
+      will-change: transform;
+    }
+    .dock-container {
+      transition: transform var(--anim-dur) var(--anim-ease), opacity var(--anim-fast) ease;
+    }
+    body.has-open-sheet .dock-container {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.94);
+      pointer-events: none;
+    }
+
+    /* Unified GPU-accelerated transitions for ALL overlays */
+    .sheet-overlay, .settings-overlay, .reader-overlay {
+      will-change: transform, opacity;
+      transition: transform var(--anim-dur) var(--anim-ease),
+                  opacity var(--anim-dur) var(--anim-ease),
+                  filter var(--anim-dur) var(--anim-ease),
+                  border-radius var(--anim-dur) var(--anim-ease),
+                  visibility 0s linear var(--anim-dur);
+      box-shadow: -18px 0 46px rgba(0, 0, 0, 0.58);
+    }
+    .sheet-overlay.open, .settings-overlay.open, .reader-overlay.open {
+      transition: transform var(--anim-dur) var(--anim-ease),
+                  opacity var(--anim-dur) var(--anim-ease),
+                  filter var(--anim-dur) var(--anim-ease),
+                  border-radius var(--anim-dur) var(--anim-ease),
+                  visibility 0s linear 0s;
+    }
+    .sheet-overlay.swiping, .settings-overlay.swiping, .reader-overlay.swiping {
+      transition: none !important;
+    }
+
+    /* STYLE 1: iOS PUSH (Default — Native UINavigationController horizontal push + parallax) */
+    body.anim-push .sheet-overlay,
+    body.anim-push .reader-overlay {
+      transform: translate3d(100%, 0, 0);
+      opacity: 1;
+    }
+    body.anim-push .sheet-overlay.open,
+    body.anim-push .reader-overlay.open {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    body.anim-push .settings-overlay {
+      transform: translate3d(0, 100%, 0);
+    }
+    body.anim-push .settings-overlay.open {
+      transform: translate3d(0, 0, 0);
+    }
+    body.anim-push.parallax-on .app-frame.behind-sheet,
+    body.anim-push.parallax-on .sheet-overlay.behind-sheet {
+      transform: translate3d(-18%, 0, 0) scale(0.97);
+      filter: brightness(0.68);
+    }
+    body.anim-push.parallax-on .app-frame.behind-modal {
+      transform: translate3d(0, 8px, 0) scale(0.935);
+      border-radius: 22px;
+      filter: brightness(0.66);
+    }
+
+    /* STYLE 2: iOS SHEET (Native iOS 18 modal card rise + background scale-back) */
+    body.anim-sheet .sheet-overlay,
+    body.anim-sheet .settings-overlay,
+    body.anim-sheet .reader-overlay {
+      transform: translate3d(0, 100%, 0);
+      border-radius: 24px 24px 0 0;
+    }
+    body.anim-sheet .sheet-overlay.open,
+    body.anim-sheet .settings-overlay.open,
+    body.anim-sheet .reader-overlay.open {
+      transform: translate3d(0, 0, 0);
+      border-radius: 0;
+    }
+    body.anim-sheet.parallax-on .app-frame.behind-sheet,
+    body.anim-sheet.parallax-on .app-frame.behind-modal,
+    body.anim-sheet.parallax-on .sheet-overlay.behind-sheet {
+      transform: translate3d(0, 10px, 0) scale(0.935);
+      border-radius: 22px;
+      filter: brightness(0.65);
+    }
+
+    /* STYLE 3: iOS ZOOM (App-launch spring scale pop) */
+    body.anim-zoom .sheet-overlay,
+    body.anim-zoom .settings-overlay,
+    body.anim-zoom .reader-overlay {
+      transform: scale(0.91) translate3d(0, 18px, 0);
+      opacity: 0;
+    }
+    body.anim-zoom .sheet-overlay.open,
+    body.anim-zoom .settings-overlay.open,
+    body.anim-zoom .reader-overlay.open {
+      transform: scale(1) translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    body.anim-zoom.parallax-on .app-frame.behind-sheet,
+    body.anim-zoom.parallax-on .app-frame.behind-modal,
+    body.anim-zoom.parallax-on .sheet-overlay.behind-sheet {
+      transform: scale(0.955);
+      filter: brightness(0.68);
+    }
+
+    /* STYLE 4: CLEAN FADE */
+    body.anim-fade .sheet-overlay,
+    body.anim-fade .settings-overlay,
+    body.anim-fade .reader-overlay {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    body.anim-fade .sheet-overlay.open,
+    body.anim-fade .settings-overlay.open,
+    body.anim-fade .reader-overlay.open {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    /* Tactile iOS Spring Press Feedback */
+    body.bounce-on .fm-match-row,
+    body.bounce-on .story-card,
+    body.bounce-on .hero-card,
+    body.bounce-on .club-tile,
+    body.bounce-on .fc-row,
+    body.bounce-on .cp-match-card,
+    body.bounce-on .gs-result-row,
+    body.bounce-on .lu-row.tappable,
+    body.bounce-on .mc-club.tappable,
+    body.bounce-on .glass-icon-btn,
+    body.bounce-on .date-chip,
+    body.bounce-on .club-pill,
+    body.bounce-on .cat-btn,
+    body.bounce-on .cp-btn,
+    body.bounce-on .reader-back {
+      transition: transform var(--anim-fast) var(--anim-spring), background 0.16s ease, border-color 0.18s ease !important;
+    }
+    body.bounce-on .fm-match-row:active,
+    body.bounce-on .story-card:active,
+    body.bounce-on .cp-match-card:active,
+    body.bounce-on .gs-result-row:active,
+    body.bounce-on .lu-row.tappable:active {
+      transform: scale(var(--press-scale)) !important;
+    }
+    body.bounce-on .mc-club.tappable:active {
+      transform: scale(0.89) !important;
+    }
+    body.bounce-on .dock-slider {
+      transition: transform var(--anim-dur) var(--anim-spring) !important;
+    }
+    body.bounce-off .fm-match-row:active,
+    body.bounce-off .story-card:active,
+    body.bounce-off .hero-card:active,
+    body.bounce-off .club-tile:active,
+    body.bounce-off .mc-club.tappable:active,
+    body.bounce-off .cp-match-card:active,
+    body.bounce-off .gs-result-row:active,
+    body.bounce-off .lu-row.tappable:active {
+      transform: none !important;
+    }
+
+    /* Smooth View & Card Reveal Animations */
+    @keyframes iosViewIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.988); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes iosCardPop {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .view.active {
+      animation: iosViewIn var(--anim-dur) var(--anim-ease) both;
+    }
+    body.cards-anim-on .league-group,
+    body.cards-anim-on .story-card,
+    body.cards-anim-on .hero-card,
+    body.cards-anim-on .cp-match-card,
+    body.cards-anim-on .kpi-box,
+    body.cards-anim-on .pstat-group,
+    body.cards-anim-on .radar-card {
+      animation: iosCardPop var(--anim-dur) var(--anim-ease) both;
+    }
+    body.cards-anim-off .view.active {
+      animation: none !important;
+    }
+
+    /* Animations Master OFF — Zero delay crisp UI */
+    body.anim-off *,
+    body.anim-off *::before,
+    body.anim-off *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    body.anim-off .app-frame.behind-sheet,
+    body.anim-off .app-frame.behind-modal,
+    body.anim-off .sheet-overlay.behind-sheet {
+      transform: none !important;
+      filter: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* Clean Match Center Club Logo Button (No "Stats >" clutter) */
+    .mc-club.tappable {
+      padding: 8px 10px;
+      border-radius: 16px;
+    }
+    .mc-club.tappable img {
+      transition: transform var(--anim-fast) var(--anim-spring);
+    }
+    .mc-club.tappable:active img {
+      transform: scale(0.88);
+    }
+
+    /* 4-Tab Settings Bar + Live Motion Preview Stage */
+    .settings-tabs { grid-template-columns: repeat(4, 1fr) !important; }
+    .settings-tabs .st-tab { font-size: 0.72rem; padding: 9px 4px; }
+
+    .motion-stage {
+      position: relative; height: 144px; border-radius: 22px; overflow: hidden;
+      margin-bottom: 14px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at 20% 25%, var(--club-soft) 0%, transparent 55%), #0a1020;
+      display: flex; align-items: center; justify-content: center; gap: 16px; padding: 14px;
+    }
+    .ms-phone {
+      position: relative; width: 92px; height: 118px; border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.22); background: #080b12;
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+    }
+    .ms-screen {
+      position: absolute; inset: 0; padding: 10px 8px;
+      display: flex; flex-direction: column; gap: 6px;
+      transition: transform var(--anim-dur) var(--anim-ease), opacity var(--anim-dur) var(--anim-ease), filter var(--anim-dur) var(--anim-ease), border-radius var(--anim-dur) var(--anim-ease);
+    }
+    .ms-home { background: linear-gradient(180deg, #111827, #080b12); }
+    .ms-bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.16); width: 72%; }
+    .ms-card { height: 22px; border-radius: 6px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.1); }
+    .ms-detail {
+      background: linear-gradient(160deg, var(--club), #111827 72%);
+      z-index: 2; justify-content: center; align-items: center; text-align: center;
+      font-size: 0.62rem; font-weight: 800; color: #fff;
+      box-shadow: -8px 0 22px rgba(0,0,0,0.55);
+    }
+    .ms-detail.hidden-push { transform: translate3d(100%, 0, 0); }
+    .ms-detail.hidden-sheet { transform: translate3d(0, 100%, 0); border-radius: 14px 14px 0 0; }
+    .ms-detail.hidden-zoom { transform: scale(0.86); opacity: 0; }
+    .ms-detail.hidden-fade { opacity: 0; }
+    .ms-detail.shown { transform: translate3d(0, 0, 0) scale(1); opacity: 1; border-radius: 0; }
+
+    .ms-home.behind-push { transform: translate3d(-20%, 0, 0) scale(0.96); filter: brightness(0.65); }
+    .ms-home.behind-sheet { transform: scale(0.91) translate3d(0, 4px, 0); border-radius: 10px; filter: brightness(0.62); }
+    .ms-home.behind-zoom { transform: scale(0.94); filter: brightness(0.68); }
+
+    .ms-info { flex: 1; min-width: 0; }
+    .ms-info-title { font-size: 0.9rem; font-weight: 800; color: #fff; }
+    .ms-info-sub { font-size: 0.71rem; color: var(--muted); margin: 3px 0 10px; line-height: 1.35; }
+    .ms-play-btn {
+      background: var(--club); color: #fff; border: none; border-radius: 999px;
+      padding: 7px 14px; font-family: inherit; font-size: 0.74rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 14px var(--club-soft);
+    }
+    .ms-play-btn:active { transform: scale(0.93); }
+
   </style>
 </head>
 <body>
@@ -1267,9 +1544,10 @@
     </div>
 
     <div class="settings-tabs" id="settingsTabs">
-      <button class="st-tab active" data-pane="glass">Liquid Glass</button>
-      <button class="st-tab" data-pane="feed">Feed &amp; Sources</button>
-      <button class="st-tab" data-pane="system">Experience</button>
+      <button class="st-tab active" data-pane="glass">Glass</button>
+      <button class="st-tab" data-pane="motion">Motion</button>
+      <button class="st-tab" data-pane="feed">Feed</button>
+      <button class="st-tab" data-pane="system">System</button>
     </div>
 
     <div class="settings-scroll">
@@ -1324,6 +1602,85 @@
             <div class="st-row"><div><div class="st-label">Animate Orbs</div><div class="st-desc">Slow liquid drift (turn off to save battery)</div></div><label class="toggle"><input type="checkbox" id="optOrbMotion" checked /><span class="toggle-track"></span></label></div>
             <div class="st-row col"><div class="st-label">Corner Geometry</div><div class="choice-row" id="radiusChoices"><button class="choice-chip" data-radius="12">Sharp</button><button class="choice-chip" data-radius="22">Modern</button><button class="choice-chip" data-radius="28">Liquid Pill</button></div></div>
             <div class="st-row col"><div class="st-label">Bottom Navigation Style</div><div class="choice-row" id="dockChoices"><button class="choice-chip" data-dock="floating">Floating Pill</button><button class="choice-chip" data-dock="bar">Edge Bar</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-pane" id="st-pane-motion">
+        <div class="st-group">
+          <div class="st-row">
+            <div><div class="st-label">iOS Fluid Animations</div><div class="st-desc">Turn off for instant zero-motion transitions</div></div>
+            <label class="toggle"><input type="checkbox" id="optAnimEnabled" checked /><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="motion-stage" id="motionStage">
+          <div class="ms-phone">
+            <div class="ms-screen ms-home" id="msHome">
+              <div class="ms-bar"></div>
+              <div class="ms-card"></div>
+              <div class="ms-card"></div>
+              <div class="ms-card"></div>
+            </div>
+            <div class="ms-screen ms-detail hidden-push" id="msDetail">Club<br/>Hub</div>
+          </div>
+          <div class="ms-info">
+            <div class="ms-info-title">iOS Motion Preview</div>
+            <div class="ms-info-sub" id="msInfoSub">iOS Push · Fluid · 1.0x speed</div>
+            <button type="button" class="ms-play-btn" id="msPlayBtn">▶ Preview Transition</button>
+          </div>
+        </div>
+
+        <div class="glass-controls-wrap" id="motionControlsWrap">
+          <div class="st-group-title">Page Transition Style</div>
+          <div class="st-group">
+            <div class="st-row col">
+              <div class="choice-row" id="animStyleChoices">
+                <button class="choice-chip" data-astyle="push">iOS Push</button>
+                <button class="choice-chip" data-astyle="sheet">iOS Sheet</button>
+                <button class="choice-chip" data-astyle="zoom">iOS Zoom</button>
+                <button class="choice-chip" data-astyle="fade">Fade</button>
+              </div>
+              <div class="st-desc">iOS Push glides from the right like native iOS apps; iOS Sheet rises like a card</div>
+            </div>
+          </div>
+
+          <div class="st-group-title">Spring Physics &amp; Speed</div>
+          <div class="st-group">
+            <div class="st-row col">
+              <div class="st-label">Animation Feel</div>
+              <div class="choice-row" id="animFeelChoices">
+                <button class="choice-chip" data-afeel="ios">iOS Fluid</button>
+                <button class="choice-chip" data-afeel="spring">Springy</button>
+                <button class="choice-chip" data-afeel="silky">Silky</button>
+                <button class="choice-chip" data-afeel="snappy">Snappy</button>
+              </div>
+            </div>
+            <div class="st-row col">
+              <div class="slider-head"><span class="st-label">Transition Speed</span><span class="st-val" id="valAnimSpeed">1.0x (iOS)</span></div>
+              <input class="st-range" type="range" id="optAnimSpeed" min="0.5" max="1.6" step="0.1" />
+              <div class="st-desc">Lower is faster &amp; snappier; higher is slower &amp; more dramatic</div>
+            </div>
+          </div>
+
+          <div class="st-group-title">iOS Details &amp; Gestures</div>
+          <div class="st-group">
+            <div class="st-row">
+              <div><div class="st-label">Background Depth Parallax</div><div class="st-desc">Shifts &amp; dims the screen behind open sheets like iOS</div></div>
+              <label class="toggle"><input type="checkbox" id="optAnimParallax" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">Tactile Press Bounce</div><div class="st-desc">Spring squeeze on club logos, match cards &amp; buttons</div></div>
+              <label class="toggle"><input type="checkbox" id="optAnimBounce" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">Smooth Card Reveals</div><div class="st-desc">Fluid fade-in when switching tabs or loading lists</div></div>
+              <label class="toggle"><input type="checkbox" id="optAnimCards" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">iOS Edge Swipe-Back</div><div class="st-desc">Swipe right from the left edge to smoothly close any screen</div></div>
+              <label class="toggle"><input type="checkbox" id="optAnimSwipe" checked /><span class="toggle-track"></span></label>
+            </div>
           </div>
         </div>
       </div>
@@ -1468,7 +1825,8 @@
       glassEnabled: true, preset: "liquid", refract: 20, bezel: 22, blur: 18, alpha: 36, sat: 200, rim: 44, angle: 145,
       prism: false, grain: false, tint: "navy", orbs: true, orbIntensity: 62, orbMotion: true, radius: 22,
       dockStyle: "floating", density: "magazine", readDim: true, refreshMin: 2,
-      srcGuardian: true, srcEspn: true, srcWire: true, baseBg: "navy", accent: "auto", haptics: true, readerTheme: "dark", ttsRate: 1.0
+      srcGuardian: true, srcEspn: true, srcWire: true, baseBg: "navy", accent: "auto", haptics: true, readerTheme: "dark", ttsRate: 1.0,
+      animEnabled: true, animStyle: "push", animFeel: "ios", animSpeed: 1.0, animParallax: true, animBounce: true, animCards: true, animSwipe: true
     };
 
     const READER_THEMES = ["dark", "amoled", "sepia"];
@@ -1709,28 +2067,165 @@
       return notificationsOn;
     }
 
+
+    /* =============================================
+       CLUBPULSE 11.0: UNIFIED iOS NAVIGATION STACK (ZERO POPSTATE RACE BUGS)
+       ============================================= */
+    const appFrameEl = document.querySelector(".app-frame");
+    const overlayStack = [];
+    let ignorePopCount = 0;
+
+    function getOverlayCleanup(id) {
+      if (id === "matchsheet") return () => { clearInterval(activeMatchCenterPoll); activeMatchCenterEvent = null; };
+      if (id === "clubprofile") return () => { activeClubProfile = null; };
+      if (id === "playerprofile") return () => { activePlayerProfile = null; };
+      if (id === "clubnotif") return () => {
+        activeNotifClubName = null;
+        renderFollowedManage();
+        renderClubGridCurrent(document.getElementById("customClubInput").value || "");
+      };
+      if (id === "globalsearch") return () => { globalSearchInput.blur(); };
+      if (id === "reader") return () => { stopSpeech(); activeReaderStory = null; syncStatusBarDefault(); };
+      return null;
+    }
+
+    function syncOverlayStackLayout() {
+      // Reset depth classes on app frame & all overlays
+      if (appFrameEl) appFrameEl.classList.remove("behind-sheet", "behind-modal");
+      document.querySelectorAll(".sheet-overlay, .settings-overlay, .reader-overlay").forEach((el) => {
+        el.classList.remove("behind-sheet");
+      });
+
+      const hasAny = overlayStack.length > 0;
+      document.body.classList.toggle("has-open-sheet", hasAny);
+
+      overlayStack.forEach((item, idx) => {
+        item.el.style.zIndex = String(100 + idx * 2);
+        const isTop = idx === overlayStack.length - 1;
+        if (!isTop) item.el.classList.add("behind-sheet");
+      });
+
+      if (hasAny && appFrameEl) {
+        const topId = overlayStack[overlayStack.length - 1].id;
+        appFrameEl.classList.add(topId === "settings" ? "behind-modal" : "behind-sheet");
+      }
+    }
+
+    function pushOverlay(id, el) {
+      const existingIdx = overlayStack.findIndex(x => x.id === id);
+      if (existingIdx !== -1) {
+        // Move existing sheet smoothly to top of stack without duplicating history entries
+        const [entry] = overlayStack.splice(existingIdx, 1);
+        overlayStack.push(entry);
+        el.classList.add("open");
+        el.setAttribute("aria-hidden", "false");
+        syncOverlayStackLayout();
+        return;
+      }
+      overlayStack.push({ id, el });
+      el.style.zIndex = String(100 + (overlayStack.length - 1) * 2);
+      // Trigger GPU layout frame before adding .open for silky first-frame animation
+      void el.offsetWidth;
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+      syncOverlayStackLayout();
+      try { history.pushState({ cpStack: id, depth: overlayStack.length }, ""); } catch {}
+    }
+
+    function popOverlay(id, fromPop = false) {
+      const idx = id ? overlayStack.findIndex(x => x.id === id) : (overlayStack.length - 1);
+      if (idx === -1) return;
+      const [removed] = overlayStack.splice(idx, 1);
+      removed.el.classList.remove("open", "swiping");
+      removed.el.style.transform = "";
+      removed.el.setAttribute("aria-hidden", "true");
+      const cleanup = getOverlayCleanup(removed.id);
+      if (cleanup) cleanup();
+      syncOverlayStackLayout();
+
+      if (!fromPop && history.state && history.state.cpStack) {
+        ignorePopCount++;
+        try { history.back(); } catch { ignorePopCount = Math.max(0, ignorePopCount - 1); }
+      }
+    }
+
+    function closeAllOverlays() {
+      const count = overlayStack.length;
+      while (overlayStack.length > 0) {
+        const removed = overlayStack.pop();
+        removed.el.classList.remove("open", "swiping");
+        removed.el.style.transform = "";
+        removed.el.setAttribute("aria-hidden", "true");
+        const cleanup = getOverlayCleanup(removed.id);
+        if (cleanup) cleanup();
+      }
+      syncOverlayStackLayout();
+      if (count > 0 && history.state && history.state.cpStack) {
+        ignorePopCount++;
+        try { history.go(-count); } catch { ignorePopCount = Math.max(0, ignorePopCount - 1); }
+      }
+    }
+
+    /* Interactive iOS Left-Edge Swipe-Back on EVERY Overlay Sheet */
+    function attachEdgeSwipeBack(el, id) {
+      let startX = 0, startY = 0, startTime = 0, tracking = false, locked = false, dx = 0;
+      el.addEventListener("touchstart", (e) => {
+        if (!settings.animSwipe || !el.classList.contains("open")) return;
+        const top = overlayStack[overlayStack.length - 1];
+        if (!top || top.id !== id) return;
+        const t = e.touches[0];
+        if (t.clientX > 38) return; // Must start near left edge like iOS
+        startX = t.clientX; startY = t.clientY; startTime = Date.now();
+        tracking = true; locked = false; dx = 0;
+      }, { passive: true });
+
+      el.addEventListener("touchmove", (e) => {
+        if (!tracking) return;
+        const t = e.touches[0];
+        const moveX = t.clientX - startX;
+        const moveY = Math.abs(t.clientY - startY);
+        if (!locked) {
+          if (moveY > 18 && moveY > moveX) { tracking = false; return; }
+          if (moveX > 10) {
+            locked = true;
+            el.classList.add("swiping");
+          } else {
+            return;
+          }
+        }
+        dx = Math.max(0, moveX);
+        el.style.transform = `translate3d(${dx}px, 0, 0)`;
+      }, { passive: true });
+
+      const finishSwipe = () => {
+        if (!tracking) return;
+        tracking = false;
+        if (!locked) return;
+        el.classList.remove("swiping");
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = dx / elapsed;
+        if (dx > window.innerWidth * 0.28 || (dx > 55 && velocity > 0.45)) {
+          haptic(8);
+          el.style.transform = "";
+          popOverlay(id, false);
+        } else {
+          el.style.transform = "";
+        }
+      };
+      el.addEventListener("touchend", finishSwipe, { passive: true });
+      el.addEventListener("touchcancel", finishSwipe, { passive: true });
+    }
+
     function openClubNotifSheet(club) {
       haptic(10);
       activeNotifClubName = club.name;
       renderClubNotifSheet(club);
-      clubNotifSheet.classList.add("open");
-      clubNotifSheet.setAttribute("aria-hidden", "false");
       clubNotifBody.scrollTop = 0;
-      if (!(history.state && history.state.overlay === "clubnotif")) {
-        try { history.pushState({ overlay: "clubnotif" }, ""); } catch {}
-      }
+      pushOverlay("clubnotif", clubNotifSheet);
     }
 
     function closeClubNotifSheet(fromPop = false) {
-      if (!clubNotifSheet.classList.contains("open")) return;
-      clubNotifSheet.classList.remove("open");
-      clubNotifSheet.setAttribute("aria-hidden", "true");
-      activeNotifClubName = null;
-      renderFollowedManage();
-      renderClubGridCurrent(document.getElementById("customClubInput").value || "");
-      if (!fromPop && history.state && history.state.overlay === "clubnotif") {
-        try { history.back(); } catch {}
-      }
+      popOverlay("clubnotif", fromPop);
     }
 
     function renderClubNotifSheet(club) {
@@ -1991,6 +2486,42 @@
       b.add("density-" + settings.density);
       b.toggle("no-read-dim", !settings.readDim);
 
+      // Apply iOS Motion & Animation Settings
+      const motionWrap = document.getElementById("motionControlsWrap");
+      if (motionWrap) motionWrap.classList.toggle("disabled-block", !settings.animEnabled);
+      b.toggle("anim-off", !settings.animEnabled);
+      b.remove("anim-push", "anim-sheet", "anim-zoom", "anim-fade");
+      b.add("anim-" + (settings.animStyle || "push"));
+      b.toggle("parallax-on", Boolean(settings.animEnabled && settings.animParallax));
+      b.toggle("bounce-on", Boolean(settings.animEnabled && settings.animBounce));
+      b.toggle("bounce-off", !settings.animEnabled || !settings.animBounce);
+      b.toggle("cards-anim-on", Boolean(settings.animEnabled && settings.animCards));
+      b.toggle("cards-anim-off", !settings.animEnabled || !settings.animCards);
+
+      const feelCurves = {
+        ios:    { ease: "cubic-bezier(0.32, 0.72, 0, 1)",     spring: "cubic-bezier(0.22, 1.12, 0.36, 1)", baseMs: 380 },
+        spring: { ease: "cubic-bezier(0.22, 1.18, 0.36, 1)",  spring: "cubic-bezier(0.18, 1.32, 0.32, 1)", baseMs: 420 },
+        silky:  { ease: "cubic-bezier(0.25, 0.9, 0.25, 1)",   spring: "cubic-bezier(0.25, 1.05, 0.35, 1)", baseMs: 440 },
+        snappy: { ease: "cubic-bezier(0.18, 0.88, 0.24, 1)",  spring: "cubic-bezier(0.2, 1.08, 0.3, 1)",   baseMs: 260 }
+      };
+      const fc = feelCurves[settings.animFeel] || feelCurves.ios;
+      const spd = Math.max(0.5, Math.min(1.6, Number(settings.animSpeed) || 1.0));
+      const durMs = Math.round(fc.baseMs * spd);
+      const fastMs = Math.round(200 * spd);
+      root.setProperty("--anim-dur", durMs + "ms");
+      root.setProperty("--anim-fast", fastMs + "ms");
+      root.setProperty("--anim-ease", fc.ease);
+      root.setProperty("--anim-spring", fc.spring);
+
+      const msSub = document.getElementById("msInfoSub");
+      if (msSub) {
+        const sNames = { push: "iOS Push", sheet: "iOS Sheet", zoom: "iOS Zoom", fade: "Fade" };
+        const fNames = { ios: "iOS Fluid", spring: "Springy", silky: "Silky", snappy: "Snappy" };
+        msSub.textContent = !settings.animEnabled
+          ? "Animations OFF (Instant UI)"
+          : `${sNames[settings.animStyle] || "iOS Push"} · ${fNames[settings.animFeel] || "iOS Fluid"} · ${spd.toFixed(1)}x`;
+      }
+
       applyReaderTheme();
       applyClubTheme(activeClub);
       scheduleAutoRefresh();
@@ -2038,6 +2569,21 @@
       document.getElementById("valAccentMode").textContent = settings.accent === "auto" ? "Club Auto" : settings.accent.toUpperCase();
       document.querySelectorAll("#accentSwatches [data-accent]").forEach(b => b.classList.toggle("active", b.dataset.accent === settings.accent));
       if (settings.accent !== "auto") document.getElementById("customAccentPicker").value = settings.accent;
+
+      // Sync Motion Studio controls
+      const elAnimOn = document.getElementById("optAnimEnabled");
+      if (elAnimOn) {
+        elAnimOn.checked = settings.animEnabled;
+        document.getElementById("optAnimParallax").checked = settings.animParallax;
+        document.getElementById("optAnimBounce").checked = settings.animBounce;
+        document.getElementById("optAnimCards").checked = settings.animCards;
+        document.getElementById("optAnimSwipe").checked = settings.animSwipe;
+        const spd = Number(settings.animSpeed) || 1.0;
+        document.getElementById("optAnimSpeed").value = spd;
+        document.getElementById("valAnimSpeed").textContent = spd === 1.0 ? "1.0x (iOS)" : (spd < 0.8 ? `${spd.toFixed(1)}x (Fast)` : (spd > 1.2 ? `${spd.toFixed(1)}x (Slow)` : `${spd.toFixed(1)}x`));
+        document.querySelectorAll("#animStyleChoices .choice-chip").forEach(b => b.classList.toggle("active", b.dataset.astyle === settings.animStyle));
+        document.querySelectorAll("#animFeelChoices .choice-chip").forEach(b => b.classList.toggle("active", b.dataset.afeel === settings.animFeel));
+      }
     }
 
     function timeAgo(dateInput) {
@@ -2309,19 +2855,17 @@
         <div class="mc-hero liquid-glass">
           <div class="mc-league-lbl">${escapeHtml(ev._leagueName || "Match Center")}</div>
           <div class="mc-board">
-            <div class="mc-club tappable" id="mcHomeClubBtn">
+            <div class="mc-club tappable" id="mcHomeClubBtn" title="Tap club logo for stats &amp; UCL">
               ${hLogo ? `<img src="${escapeHtml(hLogo)}" alt="" />` : ""}
               <div class="mc-club-name">${escapeHtml(hName)}</div>
-              <div class="mc-club-tap-hint">Stats ›</div>
             </div>
             <div>
               <div class="mc-score-big" id="mcScoreBig">${escapeHtml(scoreText)}</div>
               <div style="margin-top:4px;" id="mcStatusBadge">${statusBadge}</div>
             </div>
-            <div class="mc-club tappable" id="mcAwayClubBtn">
+            <div class="mc-club tappable" id="mcAwayClubBtn" title="Tap club logo for stats &amp; UCL">
               ${aLogo ? `<img src="${escapeHtml(aLogo)}" alt="" />` : ""}
               <div class="mc-club-name">${escapeHtml(aName)}</div>
-              <div class="mc-club-tap-hint">Stats ›</div>
             </div>
           </div>
           <div class="mc-meta-sub">${escapeHtml((comp && comp.venue && comp.venue.fullName) || kickoffStr)}</div>
@@ -2334,8 +2878,8 @@
         </div>
         <div id="mcTabContent"><div class="skel-card"></div><div class="skel-card"></div></div>`;
 
-      document.getElementById("mcHomeClubBtn").addEventListener("click", () => { closeMatchSheet(false); openClubProfile(hClubObj); });
-      document.getElementById("mcAwayClubBtn").addEventListener("click", () => { closeMatchSheet(false); openClubProfile(aClubObj); });
+      document.getElementById("mcHomeClubBtn").addEventListener("click", () => { openClubProfile(hClubObj); });
+      document.getElementById("mcAwayClubBtn").addEventListener("click", () => { openClubProfile(aClubObj); });
 
       let summaryData = null;
       const pullSummary = async () => {
@@ -2670,7 +3214,7 @@
         container.innerHTML = `
           <div class="empty-box liquid-glass-subtle">
             <h3>Lineups not announced yet</h3>
-            <p>Confirmed Starting XIs, formation, and substitute bench appear ~1 hour before kickoff—or tap either club at the top to inspect their full squad &amp; last game XI.</p>
+            <p>Confirmed Starting XIs, formation, and substitute bench appear ~1 hour before kickoff—or tap either club logo at the top to inspect their stats, squad &amp; UCL matches.</p>
           </div>
           ${buildMatchInfoHTML(summary)}`;
         return;
@@ -2968,12 +3512,8 @@
       activeClubProfile = club;
       activeClubProfileTab = "stats";
       clubProfileTitle.textContent = club.short || club.name;
-      clubProfileSheet.classList.add("open");
-      clubProfileSheet.setAttribute("aria-hidden", "false");
       clubProfileBody.scrollTop = 0;
-      if (!(history.state && history.state.overlay === "clubprofile")) {
-        try { history.pushState({ overlay: "clubprofile" }, ""); } catch {}
-      }
+      pushOverlay("clubprofile", clubProfileSheet);
 
       if (!club.espnId) {
         clubProfileBody.innerHTML = `<div class="empty-box liquid-glass-subtle"><h3>Custom Club</h3><p>Live deep statistics, UCL schedule, and squad rosters require a supported league club. You can still follow <strong>${escapeHtml(club.name)}</strong> for instant club news.</p></div>`;
@@ -2988,13 +3528,7 @@
     }
 
     function closeClubProfile(fromPop = false) {
-      if (!clubProfileSheet.classList.contains("open")) return;
-      clubProfileSheet.classList.remove("open");
-      clubProfileSheet.setAttribute("aria-hidden", "true");
-      activeClubProfile = null;
-      if (!fromPop && history.state && history.state.overlay === "clubprofile") {
-        try { history.back(); } catch {}
-      }
+      popOverlay("clubprofile", fromPop);
     }
 
     function renderClubProfileUI(club, bundle) {
@@ -3047,7 +3581,7 @@
       if (alertsBtn) alertsBtn.addEventListener("click", () => openClubNotifSheet(club));
       document.getElementById("cpNewsBtn").addEventListener("click", () => {
         selectActiveClub(club);
-        closeClubProfile(false);
+        closeAllOverlays();
         switchView("feed");
       });
 
@@ -3627,12 +4161,8 @@
       activePlayerProfile = playerInput;
       activePlayerTab = "profile";
       playerProfileTitle.textContent = playerInput.name || "Player Profile";
-      playerProfileSheet.classList.add("open");
-      playerProfileSheet.setAttribute("aria-hidden", "false");
       playerProfileBody.scrollTop = 0;
-      if (!(history.state && history.state.overlay === "playerprofile")) {
-        try { history.pushState({ overlay: "playerprofile" }, ""); } catch {}
-      }
+      pushOverlay("playerprofile", playerProfileSheet);
 
       playerProfileBody.innerHTML = `<div class="skel-card" style="height:170px"></div><div class="skel-card"></div><div class="skel-card"></div>`;
 
@@ -3642,13 +4172,7 @@
     }
 
     function closePlayerProfile(fromPop = false) {
-      if (!playerProfileSheet.classList.contains("open")) return;
-      playerProfileSheet.classList.remove("open");
-      playerProfileSheet.setAttribute("aria-hidden", "true");
-      activePlayerProfile = null;
-      if (!fromPop && history.state && history.state.overlay === "playerprofile") {
-        try { history.back(); } catch {}
-      }
+      popOverlay("playerprofile", fromPop);
     }
 
     function renderPlayerProfileUI(player, bundle) {
@@ -3720,7 +4244,6 @@
       const clubLink = document.getElementById("ppClubLink");
       if (clubLink && teamId) {
         clubLink.addEventListener("click", () => {
-          closePlayerProfile(false);
           openClubProfile({ name: teamName, short: teamName, espnId: teamId, league: player.league, logo: teamLogo });
         });
       }
@@ -3944,23 +4467,13 @@
        ============================================= */
     function openGlobalSearch() {
       haptic(8);
-      globalSearchSheet.classList.add("open");
-      globalSearchSheet.setAttribute("aria-hidden", "false");
-      if (!(history.state && history.state.overlay === "globalsearch")) {
-        try { history.pushState({ overlay: "globalsearch" }, ""); } catch {}
-      }
-      setTimeout(() => globalSearchInput.focus(), 180);
+      pushOverlay("globalsearch", globalSearchSheet);
+      setTimeout(() => globalSearchInput.focus(), 220);
       runGlobalSearch(globalSearchInput.value.trim());
     }
 
     function closeGlobalSearch(fromPop = false) {
-      if (!globalSearchSheet.classList.contains("open")) return;
-      globalSearchInput.blur();
-      globalSearchSheet.classList.remove("open");
-      globalSearchSheet.setAttribute("aria-hidden", "true");
-      if (!fromPop && history.state && history.state.overlay === "globalsearch") {
-        try { history.back(); } catch {}
-      }
+      popOverlay("globalsearch", fromPop);
     }
 
     async function fetchEspnGlobalSearch(q) {
@@ -4027,7 +4540,7 @@
         globalSearchResults.querySelectorAll("[data-gs-club]").forEach((row) => {
           row.addEventListener("click", () => {
             const c = followedClubs.find(x => x.name === row.dataset.gsClub);
-            if (c) { closeGlobalSearch(false); openClubProfile(c); }
+            if (c) { openClubProfile(c); }
           });
         });
         return;
@@ -4125,7 +4638,6 @@
             </div>
             <span class="gs-badge team">Team</span>`;
           row.addEventListener("click", () => {
-            closeGlobalSearch(false);
             openClubProfile(t);
           });
           globalSearchResults.appendChild(row);
@@ -4177,7 +4689,6 @@
         const tr = document.createElement("tr"); if (isHi) tr.className = "my-club-row";
         tr.innerHTML = `<td class="rank-cell">${noteColor ? `<span class="zone-bar" style="background:${escapeHtml(noteColor)}"></span>` : ""}${escapeHtml(rank)}</td><td><div class="team-cell">${logo ? `<img src="${escapeHtml(logo)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}<span>${escapeHtml(team.shortDisplayName || team.displayName || "Team")}</span></div></td><td class="num">${escapeHtml(gp)}</td><td class="num">${escapeHtml(gd)}</td><td class="num pts-cell">${escapeHtml(pts)}</td>`;
         tr.addEventListener("click", () => {
-          closeMatchSheet(false);
           openClubProfile({
             name: team.displayName || team.shortDisplayName || "Club",
             short: team.shortDisplayName || team.displayName || "Club",
@@ -4200,15 +4711,11 @@
     }
 
     function openMatchSheetOverlay() {
-      matchSheet.classList.add("open"); matchSheet.setAttribute("aria-hidden", "false"); matchSheetBody.scrollTop = 0;
-      if (!(history.state && history.state.overlay === "matchsheet")) { try { history.pushState({ overlay: "matchsheet" }, ""); } catch {} }
+      matchSheetBody.scrollTop = 0;
+      pushOverlay("matchsheet", matchSheet);
     }
     function closeMatchSheet(fromPop = false) {
-      if (!matchSheet.classList.contains("open")) return;
-      clearInterval(activeMatchCenterPoll);
-      activeMatchCenterEvent = null;
-      matchSheet.classList.remove("open"); matchSheet.setAttribute("aria-hidden", "true");
-      if (!fromPop && history.state && history.state.overlay === "matchsheet") { try { history.back(); } catch {} }
+      popOverlay("matchsheet", fromPop);
     }
 
     /* DRAGGABLE GLASS PREVIEW */
@@ -4489,9 +4996,8 @@
     async function openReader(story) {
       haptic(8); stopSpeech(); activeReaderStory = story;
       readIds.add(story.id); freshStoryIds.delete(story.id); saveJSON("cp3_read", Array.from(readIds).slice(-250)); renderFeed();
-      readerOverlay.classList.add("open"); readerOverlay.setAttribute("aria-hidden", "false"); applyReaderTheme();
       readerScroll.scrollTop = 0; readerProgress.style.width = "0%";
-      if (!(history.state && history.state.overlay === "reader")) { try { history.pushState({ overlay: "reader" }, ""); } catch {} }
+      pushOverlay("reader", readerOverlay); applyReaderTheme();
       if (story.image) { readerImg.src = story.image; readerImg.style.display = "block"; readerImg.onerror = () => { readerImg.style.display = "none"; }; } else readerImg.style.display = "none";
       readerKicker.innerHTML = `<span class="pill-tag pill-club">${escapeHtml(story.clubTag || activeClub.short || activeClub.name)}</span><span class="pill-tag pill-glass">${escapeHtml(story.source)}</span>`;
       readerTitle.textContent = story.title;
@@ -4510,22 +5016,29 @@
     }
 
     function closeReader(fromPop = false) {
-      if (!readerOverlay.classList.contains("open")) return;
-      stopSpeech(); readerOverlay.classList.remove("open"); readerOverlay.setAttribute("aria-hidden", "true"); activeReaderStory = null; syncStatusBarDefault();
-      if (!fromPop && history.state && history.state.overlay === "reader") { try { history.back(); } catch {} }
+      popOverlay("reader", fromPop);
     }
-    function openSettings() { haptic(10); syncSettingsUI(); settingsOverlay.classList.add("open"); settingsOverlay.setAttribute("aria-hidden", "false"); if (!(history.state && history.state.overlay === "settings")) { try { history.pushState({ overlay: "settings" }, ""); } catch {} } }
-    function closeSettings(fromPop = false) { if (!settingsOverlay.classList.contains("open")) return; settingsOverlay.classList.remove("open"); settingsOverlay.setAttribute("aria-hidden", "true"); if (!fromPop && history.state && history.state.overlay === "settings") { try { history.back(); } catch {} } }
+    function openSettings() { haptic(10); syncSettingsUI(); pushOverlay("settings", settingsOverlay); }
+    function closeSettings(fromPop = false) { popOverlay("settings", fromPop); }
 
     window.addEventListener("popstate", () => {
-      if (readerOverlay.classList.contains("open")) closeReader(true);
-      else if (playerProfileSheet.classList.contains("open")) closePlayerProfile(true);
-      else if (clubNotifSheet.classList.contains("open")) closeClubNotifSheet(true);
-      else if (globalSearchSheet.classList.contains("open")) closeGlobalSearch(true);
-      else if (matchSheet.classList.contains("open")) closeMatchSheet(true);
-      else if (clubProfileSheet.classList.contains("open")) closeClubProfile(true);
-      else if (settingsOverlay.classList.contains("open")) closeSettings(true);
+      if (ignorePopCount > 0) {
+        ignorePopCount--;
+        return;
+      }
+      if (overlayStack.length > 0) {
+        popOverlay(null, true);
+      }
     });
+
+    // Attach iOS left-edge swipe-back gesture to all sheets
+    attachEdgeSwipeBack(matchSheet, "matchsheet");
+    attachEdgeSwipeBack(clubProfileSheet, "clubprofile");
+    attachEdgeSwipeBack(playerProfileSheet, "playerprofile");
+    attachEdgeSwipeBack(globalSearchSheet, "globalsearch");
+    attachEdgeSwipeBack(clubNotifSheet, "clubnotif");
+    attachEdgeSwipeBack(readerOverlay, "reader");
+    attachEdgeSwipeBack(settingsOverlay, "settings");
 
     // Automatic refresh whenever returning to the app on Android
     const handleAutoResumeSync = () => {
@@ -4544,9 +5057,7 @@
     document.addEventListener("visibilitychange", handleAutoResumeSync);
     window.addEventListener("focus", handleAutoResumeSync);
     readerScroll.addEventListener("scroll", () => { const max = readerScroll.scrollHeight - readerScroll.clientHeight; readerProgress.style.width = (max > 0 ? Math.min(100, (readerScroll.scrollTop / max) * 100) : 0) + "%"; });
-    let swipeStartX = 0, swipeStartY = 0;
-    readerOverlay.addEventListener("touchstart", (e) => { swipeStartX = e.touches[0].clientX; swipeStartY = e.touches[0].clientY; }, { passive: true });
-    readerOverlay.addEventListener("touchend", (e) => { if (swipeStartX > 48) return; const dx = e.changedTouches[0].clientX - swipeStartX, dy = Math.abs(e.changedTouches[0].clientY - swipeStartY); if (dx > 85 && dy < 70) { haptic(8); closeReader(false); } }, { passive: true });
+    // Universal iOS left-edge swipe-back handles readerOverlay and all sheets
 
     /* =============================================
        REVAMPED CLUBS ENGINE (Full Leagues + Smooth Toggle + No Cross-League Contamination)
@@ -4958,6 +5469,39 @@
     bindChoices("dockChoices", "dock", "dockStyle"); bindChoices("densityChoices", "density", "density", false, () => { if (newsLoadedOnce) renderFeed(); });
     bindChoices("refreshChoices", "min", "refreshMin", true, () => showToast(settings.refreshMin ? `Auto-refresh every ${settings.refreshMin}m` : "Auto-refresh off"));
     bindChoices("baseBgChoices", "base", "baseBg"); bindChoices("readerThemeChoices", "rtheme", "readerTheme"); bindChoices("accentSwatches", "accent", "accent");
+    bindChoices("animStyleChoices", "astyle", "animStyle", false, () => playMotionPreview());
+    bindChoices("animFeelChoices", "afeel", "animFeel", false, () => playMotionPreview());
+    bindToggle("optAnimEnabled", "animEnabled", () => showToast(settings.animEnabled ? "iOS Animations ON" : "Animations OFF"));
+    bindToggle("optAnimParallax", "animParallax", () => playMotionPreview());
+    bindToggle("optAnimBounce", "animBounce");
+    bindToggle("optAnimCards", "animCards");
+    bindToggle("optAnimSwipe", "animSwipe");
+    document.getElementById("optAnimSpeed").addEventListener("input", (e) => {
+      settings.animSpeed = Number(e.target.value);
+      applyAllSettings();
+      syncSettingsUI();
+    });
+    document.getElementById("optAnimSpeed").addEventListener("change", () => playMotionPreview());
+
+    let msPreviewTimer = null;
+    function playMotionPreview() {
+      const home = document.getElementById("msHome"), det = document.getElementById("msDetail");
+      if (!home || !det) return;
+      clearTimeout(msPreviewTimer);
+      const st = settings.animStyle || "push";
+      det.className = "ms-screen ms-detail hidden-" + st;
+      home.className = "ms-screen ms-home";
+      void det.offsetWidth;
+      det.classList.add("shown");
+      if (settings.animEnabled && settings.animParallax && st !== "fade") {
+        home.classList.add("behind-" + st);
+      }
+      msPreviewTimer = setTimeout(() => {
+        det.classList.remove("shown");
+        home.className = "ms-screen ms-home";
+      }, Math.max(850, Math.round(1150 * (Number(settings.animSpeed) || 1.0))));
+    }
+    document.getElementById("msPlayBtn").addEventListener("click", () => { haptic(8); playMotionPreview(); });
 
     document.getElementById("customAccentPicker").addEventListener("input", (e) => { settings.accent = e.target.value; applyAllSettings(); syncSettingsUI(); });
     document.getElementById("optTtsRate").addEventListener("input", (e) => { settings.ttsRate = Number(e.target.value); document.getElementById("valTtsRate").textContent = settings.ttsRate.toFixed(1) + "x"; saveJSON("cp5_settings", settings); });
