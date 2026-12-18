@@ -79,7 +79,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(8, 11, 18, 0.82);
+      background: rgba(8, 11, 18, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -725,7 +725,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(11, 16, 28, 0.92);
+      background: rgba(11, 16, 28, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
@@ -812,7 +812,7 @@
       align-items: center;
       justify-content: space-between;
       padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      background: rgba(8, 11, 18, 0.92);
+      background: rgba(8, 11, 18, 0.94);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
@@ -876,4 +876,1397 @@
 
     .reader-hero-img {
       width: 100%;
-      max-height: 320px
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface);
+    }
+
+    .reader-article {
+      padding: 20px 18px 28px;
+    }
+
+    .reader-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .reader-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .reader-standfirst {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .reader-byline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 0;
+      margin-bottom: 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .reader-body {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: var(--reader-size);
+      line-height: 1.75;
+      color: #e6edf7;
+    }
+
+    .reader-body p {
+      margin-bottom: 1.15em;
+    }
+
+    .reader-body h2, .reader-body h3, .reader-body h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fff;
+      font-weight: 800;
+      margin: 1.4em 0 0.6em;
+      line-height: 1.3;
+    }
+
+    .reader-body blockquote {
+      border-left: 3px solid var(--club);
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 1.3em 0;
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
+    .reader-body ul, .reader-body ol {
+      margin: 0 0 1.2em 1.3em;
+    }
+
+    .reader-body li {
+      margin-bottom: 0.45em;
+    }
+
+    .reader-body figure {
+      margin: 1.4em 0;
+    }
+
+    .reader-body img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      margin: 0.8em 0;
+    }
+
+    .reader-body figcaption {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .reader-loading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      background: var(--surface);
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-top-color: var(--club);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .reader-footer-card {
+      margin-top: 28px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reader-footer-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .ext-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #fff;
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="stadium-glow"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="club-identity" id="headerClubBtn" title="Switch or follow clubs">
+          <div class="club-crest-wrap" id="headerCrest"></div>
+          <div class="club-meta">
+            <div class="club-name-row">
+              <h1 id="headerClubName">Arsenal</h1>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="club-sub">
+              <span class="live-dot"></span>
+              <span id="headerStatus">Live club feed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="circle-btn" id="notifyBtn" title="Toggle breaking news alerts" aria-label="Alerts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button class="circle-btn" id="refreshBtn" title="Refresh news" aria-label="Refresh">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Followed Clubs Quick Bar -->
+    <div class="followed-strip" id="followedStrip"></div>
+
+    <!-- VIEW 1: FEED -->
+    <section class="view active" id="view-feed">
+      <!-- Live Matchday Strip -->
+      <div class="match-card" id="matchCard"></div>
+
+      <!-- Category Filter -->
+      <div class="cats" id="categoryBar">
+        <button class="cat-btn active" data-cat="all">Latest</button>
+        <button class="cat-btn" data-cat="transfers">Transfers</button>
+        <button class="cat-btn" data-cat="matches">Matches</button>
+        <button class="cat-btn" data-cat="injuries">Injuries</button>
+      </div>
+
+      <!-- Stories Container -->
+      <div id="feedContainer"></div>
+    </section>
+
+    <!-- VIEW 2: SAVED -->
+    <section class="view" id="view-saved">
+      <h2 class="section-title">Saved Stories</h2>
+      <p class="section-sub">Full articles saved on your device for reading anytime.</p>
+      <div id="savedContainer"></div>
+    </section>
+
+    <!-- VIEW 3: FOLLOW CLUBS -->
+    <section class="view" id="view-clubs">
+      <h2 class="section-title">Follow Your Club</h2>
+      <p class="section-sub">Tap any team to follow &amp; switch your feed, or type any club worldwide.</p>
+
+      <form class="search-box" id="customClubForm">
+        <input id="customClubInput" type="text" placeholder="Search or add any club (e.g. Kerala Blasters)..." autocomplete="off" />
+        <button type="submit" class="primary-btn">Follow</button>
+      </form>
+
+      <div class="league-tabs" id="leagueTabs"></div>
+      <div class="club-grid" id="clubGrid"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-view="feed">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        <span>Feed</span>
+      </button>
+      <button class="nav-item" data-view="saved">
+        <span class="nav-badge" id="savedBadge">0</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span>Saved</span>
+      </button>
+      <button class="nav-item" data-view="clubs">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Clubs</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- In-App Full Article Reader -->
+  <div class="reader-overlay" id="readerOverlay" aria-hidden="true">
+    <div class="reader-progress" id="readerProgress"></div>
+    <div class="reader-header">
+      <button class="reader-back" id="readerCloseBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back
+      </button>
+      <div class="reader-tools">
+        <button class="tool-btn" id="fontDownBtn" title="Smaller text">A-</button>
+        <button class="tool-btn" id="fontUpBtn" title="Larger text">A+</button>
+        <button class="tool-btn" id="readerSaveBtn" title="Save story">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        </button>
+        <button class="tool-btn" id="readerShareBtn" title="Share">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reader-scroll" id="readerScroll">
+      <div class="reader-inner">
+        <img class="reader-hero-img" id="readerImg" alt="" style="display:none;" />
+        <article class="reader-article">
+          <div class="reader-kicker" id="readerKicker"></div>
+          <h1 class="reader-title" id="readerTitle"></h1>
+          <p class="reader-standfirst" id="readerStandfirst"></p>
+          <div class="reader-byline" id="readerByline"></div>
+          <div class="reader-body" id="readerBody"></div>
+          <div class="reader-footer-card" id="readerFooter"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LEAGUES = [
+      { id: "eng.1", name: "Premier League" },
+      { id: "esp.1", name: "La Liga" },
+      { id: "ita.1", name: "Serie A" },
+      { id: "ger.1", name: "Bundesliga" },
+      { id: "fra.1", name: "Ligue 1" },
+      { id: "ind.1", name: "ISL (India)" },
+      { id: "usa.1", name: "MLS" },
+      { id: "ksa.1", name: "Saudi Pro" }
+    ];
+
+    const FALLBACK_CLUBS = [
+      { name: "Arsenal", short: "Arsenal", league: "eng.1", espnId: "359", color: "#EF0107", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/359.png" },
+      { name: "Liverpool", short: "Liverpool", league: "eng.1", espnId: "364", color: "#C8102E", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/364.png" },
+      { name: "Manchester City", short: "Man City", league: "eng.1", espnId: "382", color: "#6CABDD", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/382.png" },
+      { name: "Manchester United", short: "Man Utd", league: "eng.1", espnId: "360", color: "#DA291C", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/360.png" },
+      { name: "Chelsea", short: "Chelsea", league: "eng.1", espnId: "363", color: "#2563EB", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/363.png" },
+      { name: "Real Madrid", short: "Real Madrid", league: "esp.1", espnId: "86", color: "#F59E0B", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/86.png" },
+      { name: "Barcelona", short: "Barcelona", league: "esp.1", espnId: "83", color: "#A50044", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/83.png" },
+      { name: "Bayern Munich", short: "Bayern", league: "ger.1", espnId: "132", color: "#DC052D", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/132.png" },
+      { name: "Paris Saint-Germain", short: "PSG", league: "fra.1", espnId: "160", color: "#3B82F6", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/160.png" },
+      { name: "Inter Miami CF", short: "Inter Miami", league: "usa.1", espnId: "20232", color: "#F472B6", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png" }
+    ];
+
+    const CATEGORY_TERMS = {
+      all: { guardian: "", rss: "football news", regex: null },
+      transfers: { guardian: "transfer OR signing OR bid OR deal", rss: "transfer news OR signing", regex: /transfer|sign|bid|loan|contract|target|deal|window|move|join/i },
+      matches: { guardian: "match OR goal OR score OR fixture OR preview", rss: "match result OR preview OR goals", regex: /match|win|beat|draw|defeat|goal|fixture|preview|highlights|score|clash|vs/i },
+      injuries: { guardian: "injury OR injured OR fitness OR squad OR return", rss: "injury update OR team news", regex: /injur|fit|fitness|return|sidelined|blow|knock|scan|team news|doubt|suspend/i }
+    };
+
+    function getLS(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function setLS(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
+    function loadJSON(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    async function fetchWithTimeout(url, options = {}, ms = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // State
+    let followedClubs = loadJSON("cp2_followed", [FALLBACK_CLUBS[0]]);
+    if (!Array.isArray(followedClubs) || followedClubs.length === 0) followedClubs = [FALLBACK_CLUBS[0]];
+    let activeClub = loadJSON("cp2_active_club", followedClubs[0]);
+    if (!activeClub || !activeClub.name) activeClub = followedClubs[0];
+    let savedStories = loadJSON("cp2_saved", []);
+    if (!Array.isArray(savedStories)) savedStories = [];
+    let seenIds = new Set(loadJSON("cp2_seen", []));
+    let notificationsOn = getLS("cp2_notify", "false") === "true";
+    let readerFontSize = Number(getLS("cp2_font", "18")) || 18;
+    let activeCategory = "all";
+    let activeLeague = "eng.1";
+    let leagueCache = {};
+    let currentStories = [];
+    let activeReaderStory = null;
+
+    // DOM refs
+    const headerCrest = document.getElementById("headerCrest");
+    const headerClubName = document.getElementById("headerClubName");
+    const headerStatus = document.getElementById("headerStatus");
+    const followedStrip = document.getElementById("followedStrip");
+    const matchCard = document.getElementById("matchCard");
+    const feedContainer = document.getElementById("feedContainer");
+    const savedContainer = document.getElementById("savedContainer");
+    const savedBadge = document.getElementById("savedBadge");
+    const leagueTabs = document.getElementById("leagueTabs");
+    const clubGrid = document.getElementById("clubGrid");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const notifyBtn = document.getElementById("notifyBtn");
+    const toastEl = document.getElementById("toast");
+
+    // Reader DOM
+    const readerOverlay = document.getElementById("readerOverlay");
+    const readerScroll = document.getElementById("readerScroll");
+    const readerProgress = document.getElementById("readerProgress");
+    const readerImg = document.getElementById("readerImg");
+    const readerKicker = document.getElementById("readerKicker");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerStandfirst = document.getElementById("readerStandfirst");
+    const readerByline = document.getElementById("readerByline");
+    const readerBody = document.getElementById("readerBody");
+    const readerFooter = document.getElementById("readerFooter");
+    const readerSaveBtn = document.getElementById("readerSaveBtn");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function httpsUrl(url) {
+      if (!url) return "";
+      return String(url).replace(/^http:\/\//i, "https://");
+    }
+
+    function stripHtml(html) {
+      const div = document.createElement("div");
+      div.innerHTML = html || "";
+      return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    function getInitials(name) {
+      return (name || "FC").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    }
+
+    // Universally supported HSL + HSLA palette builder (no color-mix dependency)
+    function buildClubPalette(hex) {
+      let c = (hex || "").replace("#", "").trim();
+      if (!/^[0-9a-f]{6}$/i.test(c)) {
+        return { main: "hsl(0, 84%, 60%)", soft: "hsla(0, 84%, 60%, 0.18)", glow: "hsla(0, 84%, 60%, 0.30)" };
+      }
+      let r = parseInt(c.slice(0, 2), 16) / 255;
+      let g = parseInt(c.slice(2, 4), 16) / 255;
+      let b = parseInt(c.slice(4, 6), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      if (s < 0.25) {
+        return { main: "hsl(199, 89%, 60%)", soft: "hsla(199, 89%, 60%, 0.18)", glow: "hsla(199, 89%, 60%, 0.30)" };
+      }
+      const H = Math.round(h * 360);
+      const S = Math.round(Math.max(s, 0.65) * 100);
+      const L = Math.round(Math.min(Math.max(l, 0.52), 0.64) * 100);
+      return {
+        main: `hsl(${H}, ${S}%, ${L}%)`,
+        soft: `hsla(${H}, ${S}%, ${L}%, 0.18)`,
+        glow: `hsla(${H}, ${S}%, ${L}%, 0.30)`
+      };
+    }
+
+    function applyClubTheme(club) {
+      const pal = buildClubPalette(club.color);
+      document.documentElement.style.setProperty("--club", pal.main);
+      document.documentElement.style.setProperty("--club-soft", pal.soft);
+      document.documentElement.style.setProperty("--club-glow", pal.glow);
+
+      headerClubName.textContent = club.name;
+      headerCrest.innerHTML = "";
+      if (club.logo) {
+        const img = document.createElement("img");
+        img.src = httpsUrl(club.logo);
+        img.alt = club.name;
+        img.onerror = () => {
+          headerCrest.innerHTML = `<div class="crest-fallback">${escapeHtml(getInitials(club.name))}</div>`;
+        };
+        headerCrest.appendChild(img);
+      } else {
+        headerCrest.innerHTML = `<div class="crest-fallback">${escapeHtml(getInitials(club.name))}</div>`;
+      }
+    }
+
+    function timeAgo(dateInput) {
+      const d = new Date(dateInput);
+      if (isNaN(d.getTime())) return "Recent";
+      const sec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+      if (sec < 60) return "Just now";
+      const mins = Math.floor(sec / 60);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
+    }
+
+    function estimateReadTime(text) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean).length;
+      if (words < 80) return "Quick read";
+      return `${Math.max(1, Math.round(words / 210))} min read`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* ========================
+       DATA FETCHING ENGINES
+       ======================== */
+
+    // 1. The Guardian Content API via JSONP (CORS-free + Full Article Body)
+    function fetchGuardian(clubName, category) {
+      return new Promise((resolve) => {
+        const cbName = "__cp_g_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        let done = false;
+
+        const finish = (items) => {
+          if (done) return;
+          done = true;
+          try { delete window[cbName]; } catch { window[cbName] = undefined; }
+          script.remove();
+          resolve(items);
+        };
+
+        const timer = setTimeout(() => finish([]), 7000);
+
+        window[cbName] = (data) => {
+          clearTimeout(timer);
+          try {
+            const results = (data && data.response && data.response.results) ? data.response.results : [];
+            const mapped = results.map((r) => {
+              const f = r.fields || {};
+              const plain = stripHtml(f.body || f.trailText || "");
+              return {
+                id: "g_" + r.id,
+                title: f.headline || r.webTitle,
+                excerpt: stripHtml(f.trailText || plain.slice(0, 180)),
+                image: httpsUrl(f.thumbnail || ""),
+                source: "The Guardian",
+                byline: f.byline || "Guardian Football",
+                publishedAt: r.webPublicationDate,
+                url: r.webUrl,
+                bodyHtml: f.body || "",
+                fullReady: Boolean(f.body && f.body.length > 200),
+                readTime: estimateReadTime(plain),
+                provider: "guardian"
+              };
+            });
+            finish(mapped);
+          } catch {
+            finish([]);
+          }
+        };
+
+        const extra = CATEGORY_TERMS[category] ? CATEGORY_TERMS[category].guardian : "";
+        const q = extra ? `"${clubName}" AND (${extra})` : `"${clubName}"`;
+        const url = `https://content.guardianapis.com/search?section=football&q=${encodeURIComponent(q)}&show-fields=headline,trailText,body,thumbnail,byline&order-by=newest&page-size=12&api-key=test&callback=${cbName}`;
+        script.src = url;
+        script.onerror = () => { clearTimeout(timer); finish([]); };
+        document.body.appendChild(script);
+      });
+    }
+
+    // 2. ESPN Public Soccer News API (Official Team Filter + Full Story Fetch on Tap)
+    async function fetchESPNNews(club, category) {
+      if (!club.league || !club.espnId) return [];
+      try {
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${club.league}/news?team=${club.espnId}&limit=16`, {}, 7500);
+        if (!res.ok) return [];
+        const data = await res.json();
+        let articles = data.articles || [];
+
+        const regex = CATEGORY_TERMS[category] ? CATEGORY_TERMS[category].regex : null;
+        if (regex) {
+          const filtered = articles.filter(a => regex.test(`${a.headline || ""} ${a.description || ""}`));
+          if (filtered.length > 0) articles = filtered;
+        }
+
+        return articles.map((a) => {
+          const img = (a.images && a.images[0] && a.images[0].url) ? a.images[0].url : "";
+          const apiHref = httpsUrl((a.links && a.links.api && a.links.api.news && a.links.api.news.href) ? a.links.api.news.href : "");
+          const webHref = httpsUrl((a.links && a.links.web && a.links.web.href) ? a.links.web.href : "");
+          return {
+            id: "espn_" + (a.id || webHref),
+            title: a.headline || "Football Update",
+            excerpt: stripHtml(a.description || ""),
+            image: httpsUrl(img),
+            source: "ESPN FC",
+            byline: a.byline || "ESPN Football",
+            publishedAt: a.published || a.lastModified,
+            url: webHref,
+            espnApiUrl: apiHref,
+            espnStoryId: a.id || null,
+            bodyHtml: "",
+            fullReady: Boolean(apiHref || a.id),
+            readTime: "Full story",
+            provider: "espn"
+          };
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    // 3. Google News RSS Fallback (for smaller/custom clubs or extra breaking coverage)
+    async function fetchWireRSS(clubName, category) {
+      try {
+        const kw = (CATEGORY_TERMS[category] && CATEGORY_TERMS[category].rss) ? CATEGORY_TERMS[category].rss : "football news";
+        const q = `"${clubName}" ${kw} when:4d`;
+        const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en&gl=GB&ceid=GB:en`;
+        const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, {}, 7500);
+        const data = await res.json();
+        if (data.status !== "ok" || !Array.isArray(data.items)) return [];
+
+        return data.items.slice(0, 10).map((item) => {
+          const raw = item.title || "";
+          const sep = raw.lastIndexOf(" - ");
+          const title = sep > -1 ? raw.slice(0, sep).trim() : raw;
+          const source = sep > -1 ? raw.slice(sep + 3).trim() : "Football Wire";
+          const pub = item.pubDate ? item.pubDate.replace(" ", "T") + "Z" : new Date().toISOString();
+          return {
+            id: "rss_" + item.link,
+            title,
+            excerpt: stripHtml(item.description || "").slice(0, 180),
+            image: httpsUrl(item.thumbnail || (item.enclosure && item.enclosure.link) || ""),
+            source,
+            byline: source,
+            publishedAt: pub,
+            url: item.link,
+            bodyHtml: "",
+            fullReady: false,
+            readTime: "Wire report",
+            provider: "wire"
+          };
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    // Live / Next Matchday Card from ESPN Team Endpoint
+    async function fetchClubMatchday(club) {
+      matchCard.classList.remove("visible");
+      if (!club.league || !club.espnId) return;
+      try {
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${club.league}/teams/${club.espnId}`, {}, 7000);
+        if (!res.ok) return;
+        const data = await res.json();
+        const ev = data && data.team && data.team.nextEvent && data.team.nextEvent[0];
+        if (!ev) return;
+
+        const comp = ev.competitions && ev.competitions[0];
+        const comps = (comp && comp.competitors) || [];
+        if (comps.length < 2) return;
+
+        const home = comps.find(c => c.homeAway === "home") || comps[0];
+        const away = comps.find(c => c.homeAway === "away") || comps[1];
+        const status = (comp && comp.status && comp.status.type) || {};
+        const isLive = status.state === "in";
+        const isDone = status.state === "post";
+
+        let centerText = "VS";
+        if (isLive || isDone) {
+          const hs = (home.score && home.score.displayValue != null) ? home.score.displayValue : (home.score != null ? home.score : "0");
+          const as = (away.score && away.score.displayValue != null) ? away.score.displayValue : (away.score != null ? away.score : "0");
+          centerText = `${hs} - ${as}`;
+        } else if (ev.date) {
+          const dt = new Date(ev.date);
+          centerText = dt.toLocaleDateString([], { month: "short", day: "numeric" }) + " · " +
+            dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        const badge = isLive ? `LIVE ${status.shortDetail || ""}` : (isDone ? "FT" : (status.shortDetail || "NEXT MATCH"));
+        const leagueTitle = (ev.seasonType && ev.seasonType.name) || (comp && comp.notes && comp.notes[0] && comp.notes[0].headline) || (data.team && data.team.standingSummary) || "Matchday";
+
+        matchCard.innerHTML = "";
+        const head = document.createElement("div");
+        head.className = "match-head";
+        head.innerHTML = `<span>${escapeHtml(leagueTitle)}</span><span class="match-badge">${escapeHtml(badge)}</span>`;
+
+        const row = document.createElement("div");
+        row.className = "match-row";
+        row.appendChild(buildMatchTeamEl(home.team, false));
+
+        const scoreEl = document.createElement("div");
+        scoreEl.className = "match-score";
+        scoreEl.textContent = centerText;
+        row.appendChild(scoreEl);
+
+        row.appendChild(buildMatchTeamEl(away.team, true));
+
+        matchCard.appendChild(head);
+        matchCard.appendChild(row);
+        matchCard.classList.add("visible");
+      } catch {}
+    }
+
+    function buildMatchTeamEl(team, isAway) {
+      const wrap = document.createElement("div");
+      wrap.className = "match-team" + (isAway ? " away" : "");
+      const logoUrl = httpsUrl((team && team.logos && team.logos[0] && team.logos[0].href) || "");
+      if (logoUrl) {
+        const img = document.createElement("img");
+        img.src = logoUrl;
+        img.alt = "";
+        wrap.appendChild(img);
+      }
+      const span = document.createElement("span");
+      span.textContent = (team && (team.shortDisplayName || team.displayName)) || "Team";
+      wrap.appendChild(span);
+      return wrap;
+    }
+
+    /* ========================
+       FEED ORCHESTRATION
+       ======================== */
+    function renderSkeletons() {
+      feedContainer.innerHTML = `<div class="skel-hero"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>`;
+    }
+
+    async function loadClubFeed(silent = false) {
+      if (!silent) {
+        renderSkeletons();
+        refreshBtn.classList.add("spinning");
+        headerStatus.textContent = "Updating...";
+      }
+
+      const [guardianItems, espnItems] = await Promise.all([
+        fetchGuardian(activeClub.name, activeCategory),
+        fetchESPNNews(activeClub, activeCategory)
+      ]);
+
+      let combined = [...guardianItems, ...espnItems];
+
+      if (combined.length < 6) {
+        const wireItems = await fetchWireRSS(activeClub.name, activeCategory);
+        combined = [...combined, ...wireItems];
+      }
+
+      const seenTitles = new Set();
+      const deduped = [];
+      for (const item of combined) {
+        const key = (item.title || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 48);
+        if (!key || seenTitles.has(key)) continue;
+        seenTitles.add(key);
+        deduped.push(item);
+      }
+
+      deduped.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+
+      const fresh = deduped.filter(s => !seenIds.has(s.id));
+      if (silent && fresh.length > 0 && seenIds.size > 0) {
+        showToast(`${fresh.length} new ${activeClub.short || activeClub.name} story!`);
+        if (notificationsOn && "Notification" in window && Notification.permission === "granted") {
+          new Notification(`${activeClub.name} Update`, { body: fresh[0].title });
+        }
+      }
+
+      deduped.forEach(s => seenIds.add(s.id));
+      saveJSON("cp2_seen", Array.from(seenIds).slice(-200));
+
+      currentStories = deduped;
+      renderFeed();
+      refreshBtn.classList.remove("spinning");
+      headerStatus.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function isSaved(id) {
+      return savedStories.some(s => s.id === id);
+    }
+
+    function toggleSaveStory(story, event) {
+      if (event) event.stopPropagation();
+      const idx = savedStories.findIndex(s => s.id === story.id);
+      if (idx > -1) {
+        savedStories.splice(idx, 1);
+        showToast("Removed from Saved");
+      } else {
+        savedStories.unshift({ ...story, savedClub: activeClub.name });
+        showToast("Saved for offline reading");
+      }
+      saveJSON("cp2_saved", savedStories.slice(0, 60));
+      updateSavedBadge();
+      renderFeed();
+      renderSaved();
+      if (activeReaderStory && activeReaderStory.id === story.id) {
+        readerSaveBtn.classList.toggle("active", isSaved(story.id));
+      }
+    }
+
+    function updateSavedBadge() {
+      savedBadge.textContent = savedStories.length;
+      savedBadge.classList.toggle("show", savedStories.length > 0);
+    }
+
+    function renderFeed() {
+      feedContainer.innerHTML = "";
+      if (currentStories.length === 0) {
+        feedContainer.innerHTML = `
+          <div class="empty-box">
+            <h3>No stories found right now</h3>
+            <p>We couldn't find recent ${escapeHtml(activeCategory)} news for <strong>${escapeHtml(activeClub.name)}</strong>. Try switching to Latest or tap Refresh.</p>
+          </div>`;
+        return;
+      }
+
+      let heroIndex = currentStories.findIndex(s => s.image && s.fullReady);
+      if (heroIndex === -1) heroIndex = currentStories.findIndex(s => s.image);
+      if (heroIndex === -1) heroIndex = 0;
+
+      const hero = currentStories[heroIndex];
+      feedContainer.appendChild(createHeroCard(hero));
+
+      const list = document.createElement("div");
+      list.className = "story-list";
+      currentStories.forEach((story, idx) => {
+        if (idx === heroIndex) return;
+        list.appendChild(createStoryCard(story));
+      });
+      feedContainer.appendChild(list);
+    }
+
+    function createHeroCard(story) {
+      const card = document.createElement("div");
+      card.className = "hero-card";
+      card.addEventListener("click", () => openReader(story));
+
+      if (story.image) {
+        const img = document.createElement("img");
+        img.className = "hero-img";
+        img.src = story.image;
+        img.alt = "";
+        img.loading = "eager";
+        img.onerror = () => img.remove();
+        card.appendChild(img);
+      }
+
+      const scrim = document.createElement("div");
+      scrim.className = "hero-scrim";
+      card.appendChild(scrim);
+
+      const content = document.createElement("div");
+      content.className = "hero-content";
+      content.innerHTML = `
+        <div class="hero-badges">
+          <span class="pill-tag pill-club">Top Story</span>
+          <span class="pill-tag pill-glass">${escapeHtml(story.source)}</span>
+          ${story.fullReady ? '<span class="pill-tag pill-glass">Full Article</span>' : ''}
+        </div>
+        <h2 class="hero-title">${escapeHtml(story.title)}</h2>
+        ${story.excerpt ? `<p class="hero-excerpt">${escapeHtml(story.excerpt)}</p>` : ''}
+        <div class="hero-foot">
+          <span>${timeAgo(story.publishedAt)} · ${escapeHtml(story.readTime)}</span>
+          <span>Tap to read inside app →</span>
+        </div>
+      `;
+      card.appendChild(content);
+      return card;
+    }
+
+    function createStoryCard(story) {
+      const card = document.createElement("div");
+      card.className = "story-card" + (story.image ? "" : " no-img");
+      card.addEventListener("click", () => openReader(story));
+
+      const left = document.createElement("div");
+      const saved = isSaved(story.id);
+      left.innerHTML = `
+        <div class="story-meta">
+          <span class="src-chip">${escapeHtml(story.source)}</span>
+          <span>·</span>
+          <span>${timeAgo(story.publishedAt)}</span>
+          ${story.fullReady ? '<span class="full-dot">Full</span>' : ''}
+        </div>
+        <h3 class="story-title">${escapeHtml(story.title)}</h3>
+      `;
+
+      const bottom = document.createElement("div");
+      bottom.className = "story-bottom";
+      const rt = document.createElement("span");
+      rt.textContent = story.readTime;
+
+      const bm = document.createElement("button");
+      bm.className = "bookmark-mini" + (saved ? " saved" : "");
+      bm.title = saved ? "Remove bookmark" : "Save article";
+      bm.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
+      bm.addEventListener("click", (e) => toggleSaveStory(story, e));
+
+      bottom.appendChild(rt);
+      bottom.appendChild(bm);
+      left.appendChild(bottom);
+      card.appendChild(left);
+
+      if (story.image) {
+        const img = document.createElement("img");
+        img.className = "story-thumb";
+        img.src = story.image;
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.remove();
+          card.classList.add("no-img");
+        };
+        card.appendChild(img);
+      }
+
+      return card;
+    }
+
+    function renderSaved() {
+      savedContainer.innerHTML = "";
+      if (savedStories.length === 0) {
+        savedContainer.innerHTML = `
+          <div class="empty-box">
+            <h3>No saved articles yet</h3>
+            <p>Tap the bookmark icon on any story—or inside the reader—to keep full articles saved right here.</p>
+          </div>`;
+        return;
+      }
+      const list = document.createElement("div");
+      list.className = "story-list";
+      savedStories.forEach(s => list.appendChild(createStoryCard(s)));
+      savedContainer.appendChild(list);
+    }
+
+    /* ========================
+       IN-APP FULL READER
+       ======================== */
+    function sanitizeArticleHtml(rawHtml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawHtml || "", "text/html");
+
+      doc.querySelectorAll("script, style, iframe, form, button, aside, svg, .element-interactive, .element-embed, .element-tweet, .element-video").forEach(el => el.remove());
+
+      const allowed = new Set(["P", "H2", "H3", "H4", "BLOCKQUOTE", "UL", "OL", "LI", "STRONG", "B", "EM", "I", "BR", "FIGURE", "FIGCAPTION", "IMG"]);
+
+      function cleanNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return document.createTextNode(node.textContent);
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+        const tag = node.tagName;
+        if (tag === "IMG") {
+          const src = httpsUrl(node.getAttribute("src") || "");
+          if (!/^https:\/\//i.test(src)) return null;
+          const img = document.createElement("img");
+          img.src = src;
+          img.loading = "lazy";
+          img.alt = node.getAttribute("alt") || "";
+          img.onerror = () => img.remove();
+          return img;
+        }
+
+        const targetTag = allowed.has(tag) ? tag : (tag === "DIV" ? "P" : "SPAN");
+        const el = document.createElement(targetTag);
+
+        for (const child of node.childNodes) {
+          const cleaned = cleanNode(child);
+          if (cleaned) el.appendChild(cleaned);
+        }
+
+        const txt = el.textContent.trim();
+        if (targetTag === "P" && !txt && !el.querySelector("img")) return null;
+        if (/sign up to football daily|get our free football newsletter/i.test(txt)) return null;
+
+        return el;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const child of doc.body.childNodes) {
+        const cleaned = cleanNode(child);
+        if (cleaned) frag.appendChild(cleaned);
+      }
+      return frag;
+    }
+
+    async function loadESPNFullBody(story) {
+      const candidates = [];
+      if (story.espnApiUrl) candidates.push(httpsUrl(story.espnApiUrl));
+      if (story.espnStoryId) candidates.push(`https://now.core.api.espn.com/v1/sports/news/${story.espnStoryId}`);
+
+      for (const endpoint of candidates) {
+        try {
+          const res = await fetchWithTimeout(endpoint, {}, 7500);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const row = (data && data.headlines && data.headlines[0]) || data;
+          if (row && row.story && row.story.length > 100) {
+            return {
+              html: row.story,
+              byline: row.byline || story.byline
+            };
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    async function loadWireFullText(url) {
+      try {
+        const res = await fetchWithTimeout(`https://r.jina.ai/${url}`, {
+          headers: { "Accept": "text/plain" }
+        }, 8500);
+        if (!res.ok) return null;
+        const text = await res.text();
+        if (!text || text.length < 250) return null;
+
+        const marker = text.indexOf("Markdown Content:");
+        const body = marker > -1 ? text.slice(marker + 17) : text;
+        const paragraphs = body
+          .split(/\n{2,}/)
+          .map(p => p.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^[#>*\s]+/, "").trim())
+          .filter(p => p.length > 55 && !/cookie|subscribe|sign in|privacy policy|advertisement/i.test(p))
+          .slice(0, 18);
+
+        if (paragraphs.length < 2) return null;
+        return paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+      } catch {
+        return null;
+      }
+    }
+
+    async function openReader(story) {
+      activeReaderStory = story;
+      document.body.classList.add("reader-open");
+      readerOverlay.classList.add("open");
+      readerOverlay.setAttribute("aria-hidden", "false");
+      readerScroll.scrollTop = 0;
+      readerProgress.style.width = "0%";
+
+      if (!(history.state && history.state.reader === true)) {
+        try { history.pushState({ reader: true }, ""); } catch {}
+      }
+
+      readerSaveBtn.classList.toggle("active", isSaved(story.id));
+
+      if (story.image) {
+        readerImg.src = story.image;
+        readerImg.style.display = "block";
+        readerImg.onerror = () => { readerImg.style.display = "none"; };
+      } else {
+        readerImg.style.display = "none";
+      }
+
+      readerKicker.innerHTML = `
+        <span class="pill-tag pill-club">${escapeHtml(activeClub.short || activeClub.name)}</span>
+        <span class="pill-tag pill-glass">${escapeHtml(story.source)}</span>
+      `;
+      readerTitle.textContent = story.title;
+      readerStandfirst.textContent = story.excerpt || "";
+      readerStandfirst.style.display = story.excerpt ? "block" : "none";
+
+      const dateStr = story.publishedAt ? new Date(story.publishedAt).toLocaleString([], {
+        month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+      }) : "";
+      readerByline.innerHTML = `<span>By <strong>${escapeHtml(story.byline || story.source)}</strong></span><span>${escapeHtml(dateStr)}</span>`;
+
+      readerFooter.innerHTML = `
+        <span>Original report via ${escapeHtml(story.source)}</span>
+        ${story.url ? `<a class="ext-link-btn" href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>` : ''}
+      `;
+
+      if (story.bodyHtml && story.bodyHtml.length > 140) {
+        readerBody.innerHTML = "";
+        readerBody.appendChild(sanitizeArticleHtml(story.bodyHtml));
+        return;
+      }
+
+      readerBody.innerHTML = `<div class="reader-loading"><div class="spinner"></div><span>Loading full article inside ClubPulse...</span></div>`;
+
+      let fetchedHtml = null;
+      if (story.provider === "espn") {
+        const espnFull = await loadESPNFullBody(story);
+        if (espnFull && espnFull.html) {
+          fetchedHtml = espnFull.html;
+          story.byline = espnFull.byline;
+        }
+      } else if (story.url) {
+        fetchedHtml = await loadWireFullText(story.url);
+      }
+
+      if (!activeReaderStory || activeReaderStory.id !== story.id) return;
+
+      if (fetchedHtml) {
+        story.bodyHtml = fetchedHtml;
+        story.fullReady = true;
+        readerBody.innerHTML = "";
+        readerBody.appendChild(sanitizeArticleHtml(fetchedHtml));
+
+        const savedIdx = savedStories.findIndex(s => s.id === story.id);
+        if (savedIdx > -1) {
+          savedStories[savedIdx].bodyHtml = fetchedHtml;
+          saveJSON("cp2_saved", savedStories);
+        }
+      } else {
+        readerBody.innerHTML = `
+          <p>${escapeHtml(story.excerpt || "This publisher restricts automated in-app reading for this report.")}</p>
+          <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.86rem;color:var(--muted);">
+            This publisher blocked full-text extraction. You can tap <strong>Open source ↗</strong> below to view their page directly.
+          </p>
+        `;
+      }
+    }
+
+    function closeReader(fromPopState = false) {
+      if (!readerOverlay.classList.contains("open")) return;
+      readerOverlay.classList.remove("open");
+      readerOverlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("reader-open");
+      activeReaderStory = null;
+      if (!fromPopState && history.state && history.state.reader === true) {
+        try { history.back(); } catch {}
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      if (readerOverlay.classList.contains("open")) {
+        closeReader(true);
+      }
+    });
+
+    readerScroll.addEventListener("scroll", () => {
+      const max = readerScroll.scrollHeight - readerScroll.clientHeight;
+      const pct = max > 0 ? Math.min(100, (readerScroll.scrollTop / max) * 100) : 0;
+      readerProgress.style.width = pct + "%";
+    });
+
+    /* ========================
+       CLUB FOLLOWING & PICKER
+       ======================== */
+    function isFollowed(clubName) {
+      return followedClubs.some(c => c.name.toLowerCase() === clubName.toLowerCase());
+    }
+
+    function followAndSelectClub(club) {
+      if (!isFollowed(club.name)) {
+        followedClubs.unshift(club);
+        if (followedClubs.length > 8) followedClubs = followedClubs.slice(0, 8);
+        saveJSON("cp2_followed", followedClubs);
+        showToast(`Following ${club.name}`);
+      }
+      selectActiveClub(club);
+      switchView("feed");
+    }
+
+    function selectActiveClub(club) {
+      activeClub = club;
+      saveJSON("cp2_active_club", activeClub);
+      applyClubTheme(activeClub);
+      renderFollowedStrip();
+      renderClubGridCurrent();
+      fetchClubMatchday(activeClub);
+      loadClubFeed(false);
+    }
+
+    function renderFollowedStrip() {
+      followedStrip.innerHTML = "";
+      followedClubs.forEach((club) => {
+        const btn = document.createElement("button");
+        btn.className = "club-pill" + (club.name.toLowerCase() === activeClub.name.toLowerCase() ? " active" : "");
+        if (club.logo) {
+          const img = document.createElement("img");
+          img.src = httpsUrl(club.logo);
+          img.alt = "";
+          img.onerror = () => img.remove();
+          btn.appendChild(img);
+        }
+        const label = document.createElement("span");
+        label.textContent = club.short || club.name;
+        btn.appendChild(label);
+        btn.addEventListener("click", () => {
+          selectActiveClub(club);
+          switchView("feed");
+        });
+        followedStrip.appendChild(btn);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.className = "club-pill add-pill";
+      addBtn.textContent = "+ Follow Club";
+      addBtn.addEventListener("click", () => switchView("clubs"));
+      followedStrip.appendChild(addBtn);
+    }
+
+    function renderLeagueTabs() {
+      leagueTabs.innerHTML = "";
+      LEAGUES.forEach((lg) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (lg.id === activeLeague ? " active" : "");
+        btn.textContent = lg.name;
+        btn.addEventListener("click", () => {
+          activeLeague = lg.id;
+          renderLeagueTabs();
+          loadLeagueClubs(lg.id);
+        });
+        leagueTabs.appendChild(btn);
+      });
+    }
+
+    async function loadLeagueClubs(leagueId) {
+      if (leagueCache[leagueId]) {
+        renderClubGrid(leagueCache[leagueId]);
+        return;
+      }
+      clubGrid.innerHTML = `<div class="skel-card" style="height:64px"></div><div class="skel-card" style="height:64px"></div><div class="skel-card" style="height:64px"></div><div class="skel-card" style="height:64px"></div>`;
+      try {
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueId}/teams`, {}, 7500);
+        const data = await res.json();
+        const rawTeams = (data && data.sports && data.sports[0] && data.sports[0].leagues && data.sports[0].leagues[0] && data.sports[0].leagues[0].teams) || [];
+        const clubs = rawTeams.map(({ team }) => ({
+          name: team.displayName,
+          short: team.shortDisplayName || team.displayName,
+          league: leagueId,
+          espnId: String(team.id),
+          color: team.color ? "#" + team.color.replace("#", "") : "#3b82f6",
+          logo: httpsUrl((team.logos && team.logos[0] && team.logos[0].href) || "")
+        })).sort((a, b) => a.name.localeCompare(b.name));
+
+        leagueCache[leagueId] = clubs.length ? clubs : FALLBACK_CLUBS;
+      } catch {
+        leagueCache[leagueId] = FALLBACK_CLUBS;
+      }
+      renderClubGrid(leagueCache[leagueId]);
+    }
+
+    function renderClubGridCurrent() {
+      if (leagueCache[activeLeague]) renderClubGrid(leagueCache[activeLeague]);
+    }
+
+    function renderClubGrid(clubs) {
+      clubGrid.innerHTML = "";
+      clubs.forEach((club) => {
+        const followed = isFollowed(club.name);
+        const isCurrent = club.name.toLowerCase() === activeClub.name.toLowerCase();
+        const tile = document.createElement("button");
+        tile.className = "club-tile" + (isCurrent ? " followed" : "");
+
+        if (club.logo) {
+          const img = document.createElement("img");
+          img.src = club.logo;
+          img.alt = "";
+          img.loading = "lazy";
+          img.onerror = () => img.remove();
+          tile.appendChild(img);
+        }
+
+        const info = document.createElement("div");
+        info.className = "club-tile-info";
+        info.innerHTML = `
+          <div class="club-tile-name">${escapeHtml(club.short || club.name)}</div>
+          <div class="club-tile-status">${isCurrent ? "Active Club" : (followed ? "Following" : "Tap to follow")}</div>
+        `;
+        tile.appendChild(info);
+        tile.addEventListener("click", () => followAndSelectClub(club));
+        clubGrid.appendChild(tile);
+      });
+    }
+
+    /* ========================
+       NAVIGATION & CONTROLS
+       ======================== */
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.view === viewName));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (viewName === "clubs" && !leagueCache[activeLeague]) {
+        loadLeagueClubs(activeLeague);
+      }
+      if (viewName === "saved") renderSaved();
+    }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("headerClubBtn").addEventListener("click", () => switchView("clubs"));
+
+    document.getElementById("categoryBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll("#categoryBar .cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      loadClubFeed(false);
+    });
+
+    document.getElementById("customClubForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("customClubInput");
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = "";
+
+      const allLoaded = Object.values(leagueCache).flat().concat(FALLBACK_CLUBS);
+      const match = allLoaded.find(c => c.name.toLowerCase().includes(val.toLowerCase()) || c.short.toLowerCase() === val.toLowerCase());
+      if (match) {
+        followAndSelectClub(match);
+      } else {
+        followAndSelectClub({ name: val, short: val, league: null, espnId: null, color: "#10b981", logo: "" });
+      }
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      fetchClubMatchday(activeClub);
+      loadClubFeed(false);
+    });
+
+    function syncNotifyBtn() {
+      const ok = notificationsOn && "Notification" in window && Notification.permission === "granted";
+      notifyBtn.classList.toggle("active", ok);
+    }
+
+    notifyBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast("Alerts not supported in this browser");
+      if (Notification.permission === "default") {
+        const perm = await Notification.requestPermission();
+        notificationsOn = perm === "granted";
+        setLS("cp2_notify", String(notificationsOn));
+        showToast(notificationsOn ? "Breaking alerts enabled!" : "Permission denied");
+      } else if (Notification.permission === "granted") {
+        notificationsOn = !notificationsOn;
+        setLS("cp2_notify", String(notificationsOn));
+        showToast(notificationsOn ? "Alerts turned on" : "Alerts paused");
+      } else {
+        showToast("Enable notifications in Chrome settings");
+      }
+      syncNotifyBtn();
+    });
+
+    // Reader controls
+    document.getElementById("readerCloseBtn").addEventListener("click", () => closeReader(false));
+    readerSaveBtn.addEventListener("click", () => {
+      if (activeReaderStory) toggleSaveStory(activeReaderStory);
+    });
+    document.getElementById("readerShareBtn").addEventListener("click", async () => {
+      if (!activeReaderStory) return;
+      if (navigator.share) {
+        try { await navigator.share({ title: activeReaderStory.title, url: activeReaderStory.url }); } catch {}
+      } else if (navigator.clipboard && activeReaderStory.url) {
+        await navigator.clipboard.writeText(activeReaderStory.url);
+        showToast("Story link copied");
+      }
+    });
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty("--reader-size", readerFontSize + "px");
+      setLS("cp2_font", String(readerFontSize));
+    }
+
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      readerFontSize = Math.max(15, readerFontSize - 1.5);
+      applyFontSize();
+    });
+
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      readerFontSize = Math.min(24, readerFontSize + 1.5);
+      applyFontSize();
+    });
+
+    // Boot
+    applyFontSize();
+    applyClubTheme(activeClub);
+    renderFollowedStrip();
+    renderLeagueTabs();
+    updateSavedBadge();
+    syncNotifyBtn();
+    fetchClubMatchday(activeClub);
+    loadClubFeed(false);
+
+    // Background poll every 2 minutes
+    setInterval(() => loadClubFeed(true), 120000);
+  </script>
+</body>
+</html>
