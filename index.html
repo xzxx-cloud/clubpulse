@@ -493,6 +493,105 @@
 
     .toast { position: fixed; bottom: calc(90px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(16px) scale(0.95); background: rgba(20, 28, 48, 0.86); backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 32px rgba(0, 0, 0, 0.55); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); z-index: 220; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  
+    /* =============================================
+       CLUBS TAB v7: CLEAN FOLLOW CARDS & PER-CLUB ALERTS
+       ============================================= */
+    .followed-cards { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+    .fc-row {
+      border-radius: var(--lg-radius); padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      overflow: hidden; transition: border-color 0.2s, transform 0.14s;
+    }
+    .fc-row > * { position: relative; z-index: 2; }
+    .fc-row.is-primary { border-color: var(--club); background: linear-gradient(135deg, var(--club-soft), rgba(var(--lg-tint-rgb), var(--lg-card-alpha))); }
+    .fc-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
+    .fc-crest { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
+    .fc-crest-fb { width: 34px; height: 34px; border-radius: 10px; background: var(--club); color: #fff; font-size: 0.72rem; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .fc-info { min-width: 0; }
+    .fc-name-row { display: flex; align-items: center; gap: 6px; }
+    .fc-name { font-size: 0.86rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fc-primary-tag { font-size: 0.61rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: var(--club); color: #fff; padding: 2px 6px; border-radius: 999px; flex-shrink: 0; }
+    .fc-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .alert-chip-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-soft); font-family: inherit; font-size: 0.71rem; font-weight: 800;
+      cursor: pointer; transition: all 0.16s;
+    }
+    .alert-chip-btn:active { transform: scale(0.92); }
+    .alert-chip-btn.has-alerts { background: var(--club-soft); border-color: var(--club); color: #fff; }
+    .alert-chip-btn.muted { opacity: 0.65; }
+
+    .fc-remove-btn {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted); font-size: 1rem; font-weight: 700;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .fc-remove-btn:active { background: rgba(239, 68, 68, 0.25); color: #fca5a5; transform: scale(0.92); }
+
+    /* Revamped League Club Tiles (No jarring page jump on follow!) */
+    .club-tile {
+      border-radius: var(--lg-radius); padding: 11px 11px 10px; display: flex; flex-direction: column;
+      gap: 9px; cursor: pointer; transition: transform 0.16s, border-color 0.18s;
+      text-align: left; color: var(--text); font-family: inherit; overflow: hidden;
+    }
+    .club-tile-top { display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; }
+    .club-tile-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .tile-follow-pill {
+      font-size: 0.69rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text-soft); transition: all 0.16s;
+    }
+    .club-tile.followed .tile-follow-pill {
+      background: var(--club); border-color: rgba(255, 255, 255, 0.35); color: #fff;
+    }
+    .tile-bell-btn {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+    .tile-bell-btn:active { transform: scale(0.88); }
+
+    .clubs-section-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .clubs-count-pill { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+
+    /* Per-Club Notification Customizer Sheet */
+    .cn-club-banner {
+      display: flex; align-items: center; gap: 12px;
+      border-radius: var(--lg-radius); padding: 13px 14px; margin-bottom: 13px; overflow: hidden;
+    }
+    .cn-club-banner > * { position: relative; z-index: 2; }
+    .cn-club-banner img { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
+    .cn-club-title { font-size: 1rem; font-weight: 800; color: #fff; }
+    .cn-club-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+    .perm-banner {
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 13px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.38);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .perm-banner-txt { font-size: 0.76rem; color: #fde68a; line-height: 1.35; font-weight: 600; }
+    .perm-enable-btn {
+      background: #f59e0b; color: #080b12; border: none; border-radius: 10px;
+      padding: 7px 12px; font-family: inherit; font-size: 0.74rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* Interactive Toast with optional action button */
+    .toast { display: inline-flex; align-items: center; gap: 10px; pointer-events: none; }
+    .toast.show.has-action { pointer-events: auto; }
+    .toast-action-btn {
+      background: var(--club); color: #fff; border: none; border-radius: 999px;
+      padding: 4px 10px; font-family: inherit; font-size: 0.73rem; font-weight: 800; cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -589,12 +688,23 @@
 
       <!-- VIEW 3: CLUBS -->
       <section class="view" id="view-clubs">
-        <h2 class="section-title">Your Clubs</h2>
-        <p class="section-sub">Followed clubs pin to the top of Matches &amp; power your News feed.</p>
-        <div class="followed-manage" id="followedManage"></div>
+        <div class="clubs-section-bar">
+          <div>
+            <h2 class="section-title">Following</h2>
+            <p class="section-sub" style="margin-bottom:0;">Tap the bell on any club to customize its alerts.</p>
+          </div>
+          <span class="clubs-count-pill" id="followedCountPill">1 club</span>
+        </div>
+        <div class="followed-cards" id="followedManage"></div>
+
+        <div class="clubs-section-bar" style="margin-top:6px;">
+          <h3 style="font-size:0.96rem; font-weight:800;">Browse Clubs</h3>
+          <span class="clubs-count-pill" id="leagueCountPill">20 clubs</span>
+        </div>
+
         <form class="search-box" id="customClubForm">
-          <input id="customClubInput" type="text" placeholder="Filter league or add any club worldwide..." autocomplete="off" />
-          <button type="submit" class="primary-btn">Follow</button>
+          <input id="customClubInput" type="search" placeholder="Search all leagues or add a custom club..." autocomplete="off" />
+          <button type="submit" class="primary-btn">Add</button>
         </form>
         <div class="league-tabs" id="leagueTabs"></div>
         <div class="club-grid" id="clubGrid"></div>
@@ -632,6 +742,19 @@
       <div style="width:62px;"></div>
     </div>
     <div class="sheet-scroll" id="matchSheetBody"></div>
+  </div>
+
+  <!-- PER-CLUB NOTIFICATION CUSTOMIZER SHEET -->
+  <div class="sheet-overlay" id="clubNotifSheet" aria-hidden="true" style="z-index:97;">
+    <div class="sheet-header">
+      <button class="reader-back" id="clubNotifCloseBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back
+      </button>
+      <div class="sheet-title">Club Alerts</div>
+      <div style="width:62px;"></div>
+    </div>
+    <div class="sheet-scroll" id="clubNotifBody"></div>
   </div>
 
   <!-- SETTINGS & LIQUID GLASS STUDIO -->
@@ -799,9 +922,9 @@
       { id: "uefa.europa", name: "Europa League", country: "UEFA", flag: "🌍" },
       { id: "eng.1", name: "Premier League", country: "England", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
       { id: "esp.1", name: "La Liga", country: "Spain", flag: "🇪🇸" },
-      { id: "ita.1", name: "Serie A", country: "Italy", flag: "🇮🇹" },
       { id: "ger.1", name: "Bundesliga", country: "Germany", flag: "🇩🇪" },
       { id: "fra.1", name: "Ligue 1", country: "France", flag: "🇫🇷" },
+      { id: "ita.1", name: "Serie A", country: "Italy", flag: "🇮🇹" },
       { id: "ind.1", name: "Indian Super League", country: "India", flag: "🇮🇳" },
       { id: "usa.1", name: "MLS", country: "USA", flag: "🇺🇸" },
       { id: "ksa.1", name: "Saudi Pro League", country: "Saudi Arabia", flag: "🇸🇦" },
@@ -810,18 +933,8 @@
     ];
     const CLUB_LEAGUES = SCOREBOARD_LEAGUES.filter(l => !l.id.startsWith("uefa."));
 
-    const FALLBACK_CLUBS = [
-      { name: "Arsenal", short: "Arsenal", league: "eng.1", espnId: "359", color: "#EF0107", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/359.png" },
-      { name: "Liverpool", short: "Liverpool", league: "eng.1", espnId: "364", color: "#C8102E", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/364.png" },
-      { name: "Manchester City", short: "Man City", league: "eng.1", espnId: "382", color: "#6CABDD", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/382.png" },
-      { name: "Manchester United", short: "Man Utd", league: "eng.1", espnId: "360", color: "#DA291C", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/360.png" },
-      { name: "Chelsea", short: "Chelsea", league: "eng.1", espnId: "363", color: "#2563EB", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/363.png" },
-      { name: "Real Madrid", short: "Real Madrid", league: "esp.1", espnId: "86", color: "#F59E0B", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/86.png" },
-      { name: "Barcelona", short: "Barcelona", league: "esp.1", espnId: "83", color: "#A50044", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/83.png" },
-      { name: "Bayern Munich", short: "Bayern", league: "ger.1", espnId: "132", color: "#DC052D", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/132.png" },
-      { name: "Paris Saint-Germain", short: "PSG", league: "fra.1", espnId: "160", color: "#3B82F6", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/160.png" },
-      { name: "Inter Miami CF", short: "Inter Miami", league: "usa.1", espnId: "20232", color: "#F472B6", logo: "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png" }
-    ];
+    // Complete built-in 2026-27 rosters for Premier League (20), La Liga (20), Bundesliga (18), Ligue 1 (18)
+    const BUILTIN_ROSTERS = {"eng.1": [{"name": "Arsenal", "short": "Arsenal", "league": "eng.1", "espnId": "359", "color": "#EF0107", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png"}, {"name": "Aston Villa", "short": "Aston Villa", "league": "eng.1", "espnId": "362", "color": "#670E36", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png"}, {"name": "AFC Bournemouth", "short": "Bournemouth", "league": "eng.1", "espnId": "349", "color": "#DA291C", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/IcOt-hrK04B-RlRwI3R0yA_500x500.png"}, {"name": "Brentford", "short": "Brentford", "league": "eng.1", "espnId": "337", "color": "#E30613", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/QOUce0WQBYqnkSmN6_TxGA_500x500.png"}, {"name": "Brighton & Hove Albion", "short": "Brighton", "league": "eng.1", "espnId": "331", "color": "#0057B8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/EKIe0e-ZIphOcfQAwsuEEQ_500x500.png"}, {"name": "Chelsea", "short": "Chelsea", "league": "eng.1", "espnId": "363", "color": "#034694", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png"}, {"name": "Coventry City", "short": "Coventry", "league": "eng.1", "espnId": "388", "color": "#0099DC", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/KHpmY4tIwqiutl8Cfl0MAw_500x500.png"}, {"name": "Crystal Palace", "short": "Crystal Palace", "league": "eng.1", "espnId": "384", "color": "#1B458F", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/8piQOzndGmApKYTcvyN9vA_500x500.png"}, {"name": "Everton", "short": "Everton", "league": "eng.1", "espnId": "368", "color": "#003399", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/C3J47ea36cMBc4XPbp9aaA_500x500.png"}, {"name": "Fulham", "short": "Fulham", "league": "eng.1", "espnId": "370", "color": "#CC0000", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Gh7_5p3n364p4vxeM8FhNg_500x500.png"}, {"name": "Hull City", "short": "Hull City", "league": "eng.1", "espnId": "306", "color": "#F59E0B", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/riiyZbb1JHuFQgZ3831jUQ_500x500.png"}, {"name": "Ipswich Town", "short": "Ipswich", "league": "eng.1", "espnId": "373", "color": "#2563EB", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png"}, {"name": "Leeds United", "short": "Leeds", "league": "eng.1", "espnId": "357", "color": "#FACC15", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/5dqfOKpjjW6EwTAx_FysKQ_500x500.png"}, {"name": "Liverpool", "short": "Liverpool", "league": "eng.1", "espnId": "364", "color": "#C8102E", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/nGfV05dipbAc7zzojivKew_500x500.png"}, {"name": "Manchester City", "short": "Man City", "league": "eng.1", "espnId": "382", "color": "#6CABDD", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/z44l-a0W1v5FmgPnemV6Xw_500x500.png"}, {"name": "Manchester United", "short": "Man Utd", "league": "eng.1", "espnId": "360", "color": "#DA291C", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/udQ6ns69PctCv143h-GeYw_500x500.png"}, {"name": "Newcastle United", "short": "Newcastle", "league": "eng.1", "espnId": "361", "color": "#38BDF8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/96CcNNQ0AYDAbssP0V9LuQ_500x500.png"}, {"name": "Nottingham Forest", "short": "Nottm Forest", "league": "eng.1", "espnId": "393", "color": "#DD0000", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Zr6FbE-8pDH7UBpWCO8U9A_500x500.png"}, {"name": "Sunderland", "short": "Sunderland", "league": "eng.1", "espnId": "366", "color": "#EB172B", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png"}, {"name": "Tottenham Hotspur", "short": "Tottenham", "league": "eng.1", "espnId": "367", "color": "#3B82F6", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/k3Q_mKE98Dnohrcea0JFgQ_500x500.png"}], "esp.1": [{"name": "Athletic Club", "short": "Athletic Club", "league": "esp.1", "espnId": "93", "color": "#EE2523", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/WnwStUjLyaWfqWoT2gpX-w_500x500.png"}, {"name": "Atlético Madrid", "short": "Atlético", "league": "esp.1", "espnId": "1068", "color": "#CB3524", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/pEqmA7CL-VRo4Llq3rwIPA_500x500.png"}, {"name": "CA Osasuna", "short": "Osasuna", "league": "esp.1", "espnId": "97", "color": "#D91A21", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/pk-hNCNpGM_JDoHHvLVF-Q_500x500.png"}, {"name": "Deportivo Alavés", "short": "Alavés", "league": "esp.1", "espnId": "96", "color": "#0055A4", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/RUcTOeFcBc7q7uku1nR_iQ_500x500.png"}, {"name": "Elche CF", "short": "Elche", "league": "esp.1", "espnId": "3751", "color": "#16A34A", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyyqqxLIYT_lQIXRyMI_RA_500x500.png"}, {"name": "FC Barcelona", "short": "Barcelona", "league": "esp.1", "espnId": "83", "color": "#A50044", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/paYnEE8hcrP96neHRNofhQ_500x500.png"}, {"name": "Getafe CF", "short": "Getafe", "league": "esp.1", "espnId": "2922", "color": "#005999", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/1UDHZMdKZD15W5gus7dJyg_500x500.png"}, {"name": "Levante UD", "short": "Levante", "league": "esp.1", "espnId": "1538", "color": "#991B1B", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/SQB-jlVosxVV1Ce79FhbOA_500x500.png"}, {"name": "Málaga CF", "short": "Málaga", "league": "esp.1", "espnId": "99", "color": "#0EA5E9", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/cPQnNrl3qcM5x70V14TuYA_500x500.png"}, {"name": "Rayo Vallecano", "short": "Rayo Vallecano", "league": "esp.1", "espnId": "101", "color": "#E51937", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/WVBerNAwvOewUNzDJKnuww_500x500.png"}, {"name": "RC Celta de Vigo", "short": "Celta Vigo", "league": "esp.1", "espnId": "85", "color": "#8AC3EE", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/wpdhixHP_sloegfP0UlwAw_500x500.png"}, {"name": "RCD Espanyol", "short": "Espanyol", "league": "esp.1", "espnId": "88", "color": "#007FC8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/TKitIqelDyN6M-kYt4Uc0g_500x500.png"}, {"name": "Real Betis", "short": "Real Betis", "league": "esp.1", "espnId": "244", "color": "#0BB363", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XDClkrMKtkm3UTP2YKN6oQ_500x500.png"}, {"name": "Deportivo La Coruña", "short": "Deportivo", "league": "esp.1", "espnId": "90", "color": "#1D4ED8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/24AIbS9gqrkm2oS_PKqKEw_500x500.png"}, {"name": "Real Madrid", "short": "Real Madrid", "league": "esp.1", "espnId": "86", "color": "#F59E0B", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Th4fAVAZeCJWRcKoLW7koA_500x500.png"}, {"name": "Real Racing Club", "short": "Racing Santander", "league": "esp.1", "espnId": "87", "color": "#15803D", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/2qlWr1sH_7xAfbRZDRoK3A_500x500.png"}, {"name": "Real Sociedad", "short": "Real Sociedad", "league": "esp.1", "espnId": "89", "color": "#0067B1", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/w8tb1aeBfVZIj9tZXf7eZg_500x500.png"}, {"name": "Sevilla FC", "short": "Sevilla", "league": "esp.1", "espnId": "243", "color": "#D40026", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/hCTs5EX3WjCMC5Jl3QE4Rw_500x500.png"}, {"name": "Valencia CF", "short": "Valencia", "league": "esp.1", "espnId": "94", "color": "#F97316", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/QPbjvDwI_0Wuu4tCS2O6uw_500x500.png"}, {"name": "Villarreal CF", "short": "Villarreal", "league": "esp.1", "espnId": "102", "color": "#FACC15", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/WKH7Ak5cYD6Qm1EEqXzmVw_500x500.png"}], "ger.1": [{"name": "1. FC Köln", "short": "FC Köln", "league": "ger.1", "espnId": "122", "color": "#ED1C24", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/W94hx-q1SdXOZBrW6RSSVg_500x500.png"}, {"name": "1. FC Union Berlin", "short": "Union Berlin", "league": "ger.1", "espnId": "598", "color": "#EB1923", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/GwTUpL7hUPuzZD7Ac2ZSug_500x500.png"}, {"name": "1. FSV Mainz 05", "short": "Mainz 05", "league": "ger.1", "espnId": "2950", "color": "#C3141E", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/6yQg2A2yNHWLcuPiCKwNgg_500x500.png"}, {"name": "Bayer 04 Leverkusen", "short": "Leverkusen", "league": "ger.1", "espnId": "131", "color": "#E32221", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/0zIcXiwD_JGY482DFC28Lw_500x500.png"}, {"name": "Borussia Dortmund", "short": "Dortmund", "league": "ger.1", "espnId": "124", "color": "#FDE100", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/FZnTSH2rbHFos4BnlWAItw_500x500.png"}, {"name": "Borussia Mönchengladbach", "short": "M'gladbach", "league": "ger.1", "espnId": "268", "color": "#10B981", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/HFg_gp-vbuL7z1Othoa0ZA_500x500.png"}, {"name": "Eintracht Frankfurt", "short": "Frankfurt", "league": "ger.1", "espnId": "125", "color": "#E1000F", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/VOizBJPDHnvnSaU3XPVGAw_500x500.png"}, {"name": "FC Augsburg", "short": "Augsburg", "league": "ger.1", "espnId": "3841", "color": "#BA3733", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/gjz1Ml0qpVQuY3leN4z8mQ_500x500.png"}, {"name": "FC Bayern Munich", "short": "Bayern Munich", "league": "ger.1", "espnId": "132", "color": "#DC052D", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/-_cmntP5q_pHL7g5LfkRiw_500x500.png"}, {"name": "FC Schalke 04", "short": "Schalke 04", "league": "ger.1", "espnId": "133", "color": "#004D9D", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/3CjFxnIvrHJ1-pJq6B5ZQw_500x500.png"}, {"name": "Hamburger SV", "short": "Hamburg", "league": "ger.1", "espnId": "127", "color": "#0A5CA8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/rXMk0PE2dKMpL6sVX9sTQQ_500x500.png"}, {"name": "RB Leipzig", "short": "RB Leipzig", "league": "ger.1", "espnId": "11420", "color": "#DD0741", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/R7-Lqc_SDxd97uWgoeUQ-g_500x500.png"}, {"name": "SC Freiburg", "short": "Freiburg", "league": "ger.1", "espnId": "126", "color": "#E30613", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/s0YO0sK9qrioMnzJuFGKuw_500x500.png"}, {"name": "SC Paderborn 07", "short": "Paderborn", "league": "ger.1", "espnId": "3307", "color": "#005CA9", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/3l_PPHbYMzjYiLFICHzI0g_500x500.png"}, {"name": "SV Elversberg", "short": "Elversberg", "league": "ger.1", "espnId": "4424", "color": "#38BDF8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/23mYCieJHbCn0bq8zzLk0Q_500x500.png"}, {"name": "SV Werder Bremen", "short": "Werder Bremen", "league": "ger.1", "espnId": "137", "color": "#1D9053", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/v4G9srMr-9IWDhCXiPhAIw_500x500.png"}, {"name": "TSG 1899 Hoffenheim", "short": "Hoffenheim", "league": "ger.1", "espnId": "7911", "color": "#1961B5", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/zlO6wgTW2QB30eOypHGxDg_500x500.png"}, {"name": "VfB Stuttgart", "short": "Stuttgart", "league": "ger.1", "espnId": "134", "color": "#E32219", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Mb7ftPNxpqXK9QE8744byg_500x500.png"}], "fra.1": [{"name": "AJ Auxerre", "short": "Auxerre", "league": "fra.1", "espnId": "172", "color": "#005CA9", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/jX0oM3wnm6cWOGKoUR3AyA_500x500.png"}, {"name": "Angers SCO", "short": "Angers", "league": "fra.1", "espnId": "7868", "color": "#38BDF8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Be-wAQaZCDYKCGls1191zg_500x500.png"}, {"name": "AS Monaco", "short": "Monaco", "league": "fra.1", "espnId": "174", "color": "#E51B22", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/RX0XTi5Dtg4joMtuHNmYKg_500x500.png"}, {"name": "ES Troyes AC", "short": "Troyes", "league": "fra.1", "espnId": "170", "color": "#0055A4", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/BUjNnbc4kDTOc5I0IzOQog_500x500.png"}, {"name": "FC Lorient", "short": "Lorient", "league": "fra.1", "espnId": "273", "color": "#F97316", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/bbYkAWWtD6lpK5KyGfr1vA_500x500.png"}, {"name": "Le Havre AC", "short": "Le Havre", "league": "fra.1", "espnId": "3236", "color": "#38BDF8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/BRitaBE1_mjMJguk6xzTRw_500x500.png"}, {"name": "Le Mans FC", "short": "Le Mans", "league": "fra.1", "espnId": "2937", "color": "#DC2626", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/d_680kHAdTDWexQw3BemxQ_500x500.png"}, {"name": "LOSC Lille", "short": "Lille", "league": "fra.1", "espnId": "166", "color": "#E01E13", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/D2AQe8qoyPIP4K8MzLvwuA_500x500.png"}, {"name": "OGC Nice", "short": "Nice", "league": "fra.1", "espnId": "2502", "color": "#D40026", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Llrxrqsc3Tw4JzE6xM7GWw_500x500.png"}, {"name": "Olympique de Marseille", "short": "Marseille", "league": "fra.1", "espnId": "176", "color": "#2FAEE0", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/WnFwNAD9wIdfewRHSq79WQ_500x500.png"}, {"name": "Olympique Lyonnais", "short": "Lyon", "league": "fra.1", "espnId": "167", "color": "#1D4ED8", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/SrKK55dUkCxe4mJsyshfCg_500x500.png"}, {"name": "Paris FC", "short": "Paris FC", "league": "fra.1", "espnId": "6851", "color": "#1E40AF", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/6L0HPrdS4FdFbafBX80QuQ_500x500.png"}, {"name": "Paris Saint-Germain", "short": "PSG", "league": "fra.1", "espnId": "160", "color": "#004170", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/mcpMspef1hwHwi9qrfp4YQ_500x500.png"}, {"name": "RC Lens", "short": "Lens", "league": "fra.1", "espnId": "175", "color": "#EF4444", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/TUvwItKazVFpgThEhhlN1Q_500x500.png"}, {"name": "RC Strasbourg Alsace", "short": "Strasbourg", "league": "fra.1", "espnId": "180", "color": "#009FE3", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/v6GgBg6M2dRR22ChbBEvWA_500x500.png"}, {"name": "Stade Brestois 29", "short": "Brest", "league": "fra.1", "espnId": "6997", "color": "#E30613", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/HNqZwlu71GHXo60XjYrPxg_500x500.png"}, {"name": "Stade Rennais", "short": "Rennes", "league": "fra.1", "espnId": "169", "color": "#E11D48", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/guI8eg4hoTyIp6rO1opjxA_500x500.png"}, {"name": "Toulouse FC", "short": "Toulouse", "league": "fra.1", "espnId": "179", "color": "#7C3AED", "logo": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/DrzFcMWJgtG1nDSdfN0dBA_500x500.png"}]};
 
     const CATEGORY_TERMS = {
       all: { guardian: "", rss: "football news", regex: null },
@@ -829,6 +942,18 @@
       matches: { guardian: "match OR goal OR score OR fixture OR preview", rss: "match result OR preview OR goals", regex: /match|win|beat|draw|defeat|goal|fixture|preview|highlights|score|clash|vs/i },
       injuries: { guardian: "injury OR injured OR fitness OR squad OR return", rss: "injury update OR team news", regex: /injur|fit|fitness|return|sidelined|blow|knock|scan|team news|doubt|suspend/i }
     };
+
+    const DEFAULT_CLUB_ALERTS = {
+      enabled: true,
+      kickoff: true,
+      goals: true,
+      fulltime: true,
+      news: true,
+      transfers: true,
+      injuries: true
+    };
+
+    const ALERT_KEYS = ["kickoff", "goals", "fulltime", "news", "transfers", "injuries"];
 
     const GLASS_PRESETS = {
       liquid: { refract: 20, bezel: 22, blur: 18, alpha: 36, sat: 200, rim: 44, angle: 145, prism: false, grain: false, tint: "navy", orbs: true, orbIntensity: 62, orbMotion: true, radius: 22 },
@@ -864,10 +989,12 @@
       finally { clearTimeout(timer); }
     }
 
-    let followedClubs = loadJSON("cp2_followed", [FALLBACK_CLUBS[0]]);
-    if (!Array.isArray(followedClubs) || followedClubs.length === 0) followedClubs = [FALLBACK_CLUBS[0]];
+    // State
+    let followedClubs = loadJSON("cp2_followed", [BUILTIN_ROSTERS["eng.1"][0]]);
+    if (!Array.isArray(followedClubs) || followedClubs.length === 0) followedClubs = [BUILTIN_ROSTERS["eng.1"][0]];
     let activeClub = loadJSON("cp2_active_club", followedClubs[0]);
     if (!activeClub || !activeClub.name) activeClub = followedClubs[0];
+    let clubAlertsMap = loadJSON("cp7_club_alerts", {});
     let feedMode = getLS("cp3_feed_mode", "single");
     let readIds = new Set(loadJSON("cp3_read", []));
     let seenIds = new Set(loadJSON("cp2_seen", []));
@@ -879,21 +1006,31 @@
     let liveOnlyFilter = false;
     let collapsedLeagues = new Set();
     let dayMatchesCache = {};
+    let liveMatchSnapshot = {}; // Tracks live match state/score changes for real goal/kickoff/FT notifications
     let standingsCache = {};
-    let leagueCache = {};
+    // Pre-seed leagueCache immediately with all 4 complete built-in rosters!
+    let leagueCache = {
+      "eng.1": BUILTIN_ROSTERS["eng.1"].slice(),
+      "esp.1": BUILTIN_ROSTERS["esp.1"].slice(),
+      "ger.1": BUILTIN_ROSTERS["ger.1"].slice(),
+      "fra.1": BUILTIN_ROSTERS["fra.1"].slice()
+    };
+    let leagueSyncedFromApi = new Set();
     let currentDayGroups = [];
     let currentStories = [];
     let freshStoryIds = new Set();
     let activeCategory = "all";
     let activeSearchQuery = "";
-    let activeLeague = activeClub.league || "eng.1";
+    let activeLeague = (activeClub.league && CLUB_LEAGUES.some(l => l.id === activeClub.league)) ? activeClub.league : "eng.1";
     let activeReaderStory = null;
+    let activeNotifClubName = null;
     let newsLoadedOnce = false;
     let pollTimer = null;
     let liveScoresTimer = null;
     let isSpeaking = false;
     let lastBezelMapKey = "";
 
+    // DOM Refs
     const appScroll = document.getElementById("appScroll");
     const ptrIndicator = document.getElementById("ptrIndicator");
     const ptrSpinner = document.getElementById("ptrSpinner");
@@ -909,6 +1046,8 @@
     const matchesContainer = document.getElementById("matchesContainer");
     const followedStrip = document.getElementById("followedStrip");
     const followedManage = document.getElementById("followedManage");
+    const followedCountPill = document.getElementById("followedCountPill");
+    const leagueCountPill = document.getElementById("leagueCountPill");
     const feedContainer = document.getElementById("feedContainer");
     const leagueTabs = document.getElementById("leagueTabs");
     const clubGrid = document.getElementById("clubGrid");
@@ -921,6 +1060,8 @@
     const matchSheet = document.getElementById("matchSheet");
     const matchSheetTitle = document.getElementById("matchSheetTitle");
     const matchSheetBody = document.getElementById("matchSheetBody");
+    const clubNotifSheet = document.getElementById("clubNotifSheet");
+    const clubNotifBody = document.getElementById("clubNotifBody");
     const settingsOverlay = document.getElementById("settingsOverlay");
     const glassControlsWrap = document.getElementById("glassControlsWrap");
     const stageLens = document.getElementById("stageLens");
@@ -937,23 +1078,272 @@
     const readerFooter = document.getElementById("readerFooter");
     const listenBtn = document.getElementById("listenBtn");
 
-    function showToast(msg) {
-      toastEl.textContent = msg; toastEl.classList.add("show");
-      clearTimeout(showToast._t); showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2500);
+    function showToast(msg, actionLabel = "", actionFn = null) {
+      toastEl.innerHTML = "";
+      toastEl.classList.remove("has-action");
+      const sp = document.createElement("span");
+      sp.textContent = msg;
+      toastEl.appendChild(sp);
+      if (actionLabel && typeof actionFn === "function") {
+        toastEl.classList.add("has-action");
+        const btn = document.createElement("button");
+        btn.className = "toast-action-btn";
+        btn.textContent = actionLabel;
+        btn.addEventListener("click", () => {
+          toastEl.classList.remove("show");
+          actionFn();
+        });
+        toastEl.appendChild(btn);
+      }
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), actionLabel ? 4200 : 2500);
     }
+
     function httpsUrl(url) { return url ? String(url).replace(/^http:\/\//i, "https://") : ""; }
     function stripHtml(html) { const div = document.createElement("div"); div.innerHTML = html || ""; return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim(); }
     function escapeHtml(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function getInitials(name) { return (name || "FC").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase(); }
+    function normKey(name) { return String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, ""); }
+
+    /* =============================================
+       PER-CLUB NOTIFICATION CONFIG & DISPATCH ENGINE
+       ============================================= */
+    function getClubAlerts(clubName) {
+      const k = normKey(clubName);
+      return { ...DEFAULT_CLUB_ALERTS, ...(clubAlertsMap[k] || {}) };
+    }
+
+    function setClubAlerts(clubName, patch) {
+      const k = normKey(clubName);
+      clubAlertsMap[k] = { ...getClubAlerts(clubName), ...patch };
+      saveJSON("cp7_club_alerts", clubAlertsMap);
+    }
+
+    function countActiveAlerts(clubName) {
+      const cfg = getClubAlerts(clubName);
+      if (!cfg.enabled) return 0;
+      return ALERT_KEYS.reduce((acc, key) => acc + (cfg[key] ? 1 : 0), 0);
+    }
+
+    function describeAlerts(clubName) {
+      const cfg = getClubAlerts(clubName);
+      const n = countActiveAlerts(clubName);
+      if (!cfg.enabled || n === 0) return "Alerts muted";
+      if (n === ALERT_KEYS.length) return "All match & news alerts on";
+      const labels = [];
+      if (cfg.kickoff) labels.push("Kickoff");
+      if (cfg.goals) labels.push("Goals");
+      if (cfg.fulltime) labels.push("FT");
+      if (cfg.news) labels.push("News");
+      if (cfg.transfers) labels.push("Transfers");
+      if (cfg.injuries) labels.push("Injuries");
+      return labels.slice(0, 3).join(" · ") + (labels.length > 3 ? ` +${labels.length - 3}` : "");
+    }
+
+    async function sendAppNotification(title, body, iconUrl = "icon-192.png") {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === "function") {
+            await reg.showNotification(title, {
+              body,
+              icon: iconUrl || "icon-192.png",
+              badge: "icon-192.png",
+              vibrate: [120, 60, 120]
+            });
+            return true;
+          }
+        }
+        new Notification(title, { body, icon: iconUrl || "icon-192.png" });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function requestNotifPermission() {
+      if (!("Notification" in window)) {
+        showToast("Notifications not supported on this browser");
+        return false;
+      }
+      if (Notification.permission === "granted") {
+        notificationsOn = true;
+        setLS("cp2_notify", "true");
+        return true;
+      }
+      if (Notification.permission === "denied") {
+        showToast("Blocked — enable in Android App Settings");
+        return false;
+      }
+      const perm = await Notification.requestPermission();
+      notificationsOn = perm === "granted";
+      setLS("cp2_notify", String(notificationsOn));
+      syncSettingsUI();
+      return notificationsOn;
+    }
+
+    function openClubNotifSheet(club) {
+      haptic(10);
+      activeNotifClubName = club.name;
+      renderClubNotifSheet(club);
+      clubNotifSheet.classList.add("open");
+      clubNotifSheet.setAttribute("aria-hidden", "false");
+      clubNotifBody.scrollTop = 0;
+      if (!(history.state && history.state.overlay === "clubnotif")) {
+        try { history.pushState({ overlay: "clubnotif" }, ""); } catch {}
+      }
+    }
+
+    function closeClubNotifSheet(fromPop = false) {
+      if (!clubNotifSheet.classList.contains("open")) return;
+      clubNotifSheet.classList.remove("open");
+      clubNotifSheet.setAttribute("aria-hidden", "true");
+      activeNotifClubName = null;
+      renderFollowedManage();
+      renderClubGridCurrent(document.getElementById("customClubInput").value || "");
+      if (!fromPop && history.state && history.state.overlay === "clubnotif") {
+        try { history.back(); } catch {}
+      }
+    }
+
+    function renderClubNotifSheet(club) {
+      const cfg = getClubAlerts(club.name);
+      const activeCount = countActiveAlerts(club.name);
+      const hasPerm = ("Notification" in window) && Notification.permission === "granted";
+      const leagueObj = CLUB_LEAGUES.find(l => l.id === club.league);
+
+      const permBannerHtml = !hasPerm ? `
+        <div class="perm-banner">
+          <div class="perm-banner-txt">Allow Android notifications so ${escapeHtml(club.short || club.name)} alerts can pop up on your phone.</div>
+          <button class="perm-enable-btn" id="cnEnablePermBtn">Allow</button>
+        </div>` : "";
+
+      const presetState = !cfg.enabled || activeCount === 0 ? "mute"
+        : (activeCount === 6 ? "all"
+        : (cfg.kickoff && cfg.goals && cfg.fulltime && !cfg.news && !cfg.transfers && !cfg.injuries ? "matchday"
+        : (!cfg.kickoff && !cfg.goals && !cfg.fulltime && cfg.news && cfg.transfers && cfg.injuries ? "news" : "custom")));
+
+      clubNotifBody.innerHTML = `
+        <div class="cn-club-banner liquid-glass">
+          ${club.logo ? `<img src="${escapeHtml(httpsUrl(club.logo))}" alt="" onerror="this.remove()" />` : `<div class="fc-crest-fb">${escapeHtml(getInitials(club.name))}</div>`}
+          <div style="flex:1; min-width:0;">
+            <div class="cn-club-title">${escapeHtml(club.name)}</div>
+            <div class="cn-club-sub">${escapeHtml(leagueObj ? leagueObj.name : "Custom Club")} · ${escapeHtml(describeAlerts(club.name))}</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="cnMasterToggle" ${cfg.enabled ? "checked" : ""} />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        ${permBannerHtml}
+
+        <div class="st-group-title">Quick Alert Presets</div>
+        <div class="choice-row" id="cnPresetRow" style="margin-bottom:14px;">
+          <button class="choice-chip ${presetState === "all" ? "active" : ""}" data-cnpreset="all">All Updates</button>
+          <button class="choice-chip ${presetState === "matchday" ? "active" : ""}" data-cnpreset="matchday">Matchday</button>
+          <button class="choice-chip ${presetState === "news" ? "active" : ""}" data-cnpreset="news">News Only</button>
+          <button class="choice-chip ${presetState === "mute" ? "active" : ""}" data-cnpreset="mute">Mute</button>
+        </div>
+
+        <div class="glass-controls-wrap ${cfg.enabled ? "" : "disabled-block"}" id="cnTogglesWrap">
+          <div class="st-group-title">Matchday Alerts</div>
+          <div class="st-group">
+            <div class="st-row">
+              <div><div class="st-label">Kickoff &amp; Match Start</div><div class="st-desc">Alert when ${escapeHtml(club.short || club.name)} kicks off</div></div>
+              <label class="toggle"><input type="checkbox" data-cnkey="kickoff" ${cfg.kickoff ? "checked" : ""} /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">Goals &amp; Live Score Changes</div><div class="st-desc">Instant score updates whenever a goal goes in</div></div>
+              <label class="toggle"><input type="checkbox" data-cnkey="goals" ${cfg.goals ? "checked" : ""} /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">Full-Time Result</div><div class="st-desc">Final score summary at the full-time whistle</div></div>
+              <label class="toggle"><input type="checkbox" data-cnkey="fulltime" ${cfg.fulltime ? "checked" : ""} /><span class="toggle-track"></span></label>
+            </div>
+          </div>
+
+          <div class="st-group-title">Club News Alerts</div>
+          <div class="st-group">
+            <div class="st-row">
+              <div><div class="st-label">Breaking Club News</div><div class="st-desc">Major headlines, manager quotes &amp; club statements</div></div>
+              <label class="toggle"><input type="checkbox" data-cnkey="news" ${cfg.news ? "checked" : ""} /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">Transfers &amp; Signings</div><div class="st-desc">Transfer rumors, bids, loans &amp; confirmed signings</div></div>
+              <label class="toggle"><input type="checkbox" data-cnkey="transfers" ${cfg.transfers ? "checked" : ""} /><span class="toggle-track"></span></label>
+            </div>
+            <div class="st-row">
+              <div><div class="st-label">Injuries &amp; Team News</div><div class="st-desc">Injury updates, fitness doubts &amp; squad returns</div></div>
+              <label class="toggle"><input type="checkbox" data-cnkey="injuries" ${cfg.injuries ? "checked" : ""} /><span class="toggle-track"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <button class="subtle-btn" id="cnTestBtn" style="margin-top:8px;">Send Test Notification for ${escapeHtml(club.short || club.name)}</button>
+      `;
+
+      const enablePermBtn = document.getElementById("cnEnablePermBtn");
+      if (enablePermBtn) {
+        enablePermBtn.addEventListener("click", async () => {
+          haptic(10);
+          const ok = await requestNotifPermission();
+          if (ok) showToast("Notifications enabled!");
+          renderClubNotifSheet(club);
+        });
+      }
+
+      document.getElementById("cnMasterToggle").addEventListener("change", async (e) => {
+        haptic(10);
+        const on = e.target.checked;
+        if (on) await requestNotifPermission();
+        setClubAlerts(club.name, { enabled: on });
+        renderClubNotifSheet(club);
+      });
+
+      document.getElementById("cnPresetRow").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-cnpreset]");
+        if (!btn) return;
+        haptic(8);
+        const p = btn.dataset.cnpreset;
+        if (p !== "mute") await requestNotifPermission();
+        if (p === "all") setClubAlerts(club.name, { enabled: true, kickoff: true, goals: true, fulltime: true, news: true, transfers: true, injuries: true });
+        else if (p === "matchday") setClubAlerts(club.name, { enabled: true, kickoff: true, goals: true, fulltime: true, news: false, transfers: false, injuries: false });
+        else if (p === "news") setClubAlerts(club.name, { enabled: true, kickoff: false, goals: false, fulltime: false, news: true, transfers: true, injuries: true });
+        else setClubAlerts(club.name, { enabled: false });
+        renderClubNotifSheet(club);
+      });
+
+      clubNotifBody.querySelectorAll("[data-cnkey]").forEach((chk) => {
+        chk.addEventListener("change", async (e) => {
+          haptic(8);
+          if (e.target.checked) await requestNotifPermission();
+          setClubAlerts(club.name, { [e.target.dataset.cnkey]: e.target.checked });
+          renderClubNotifSheet(club);
+        });
+      });
+
+      document.getElementById("cnTestBtn").addEventListener("click", async () => {
+        haptic(12);
+        const ok = await requestNotifPermission();
+        if (!ok) return;
+        const sent = await sendAppNotification(
+          `${club.name} Alerts Active`,
+          `Custom updates enabled: ${describeAlerts(club.name)}`,
+          httpsUrl(club.logo) || "icon-192.png"
+        );
+        showToast(sent ? "Test notification sent!" : "Check Android notification settings");
+      });
+    }
 
     /* Seamless Android Notification Bar Sync */
     function setStatusBarColor(hex) {
       const m = document.getElementById("metaThemeColor") || document.querySelector('meta[name="theme-color"]');
       if (m) m.setAttribute("content", hex);
     }
-    function syncStatusBarDefault() {
-      setStatusBarColor(settings.baseBg === "amoled" ? "#000000" : "#080b12");
-    }
+    function syncStatusBarDefault() { setStatusBarColor(settings.baseBg === "amoled" ? "#000000" : "#080b12"); }
 
     /* Optical SVG Refraction Map */
     function updateRefractionMap(bezelPct, scaleVal) {
@@ -962,7 +1352,6 @@
       dispEl.setAttribute("scale", String(scaleVal));
       if (String(bezelPct) === lastBezelMapKey) return;
       lastBezelMapKey = String(bezelPct);
-
       const w = 160, h = 80, canvas = document.createElement("canvas");
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d"), imgData = ctx.createImageData(w, h), data = imgData.data;
@@ -975,15 +1364,12 @@
           if (y < bezelY) dy = -(1 - Math.pow(y / bezelY, 3));
           else if (y > h - 1 - bezelY) dy = (1 - Math.pow((h - 1 - y) / bezelY, 3));
           const idx = (y * w + x) * 4;
-          data[idx] = Math.round(128 + dx * 127);
-          data[idx + 1] = Math.round(128 + dy * 127);
-          data[idx + 2] = 128; data[idx + 3] = 255;
+          data[idx] = Math.round(128 + dx * 127); data[idx + 1] = Math.round(128 + dy * 127); data[idx + 2] = 128; data[idx + 3] = 255;
         }
       }
       ctx.putImageData(imgData, 0, 0);
       const url = canvas.toDataURL("image/png");
-      mapEl.setAttribute("href", url);
-      mapEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", url);
+      mapEl.setAttribute("href", url); mapEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", url);
     }
 
     function hexToRgbTuple(hex) {
@@ -1089,7 +1475,7 @@
     function scheduleAutoRefresh() {
       clearInterval(pollTimer); clearInterval(liveScoresTimer);
       if (settings.refreshMin > 0) pollTimer = setInterval(() => { if (newsLoadedOnce) loadClubFeed(true); }, settings.refreshMin * 60000);
-      liveScoresTimer = setInterval(() => { if (currentView === "matches" && selectedDateOffset === 0) loadMatchesForOffset(0, true); }, 45000);
+      liveScoresTimer = setInterval(() => { if (selectedDateOffset === 0) loadMatchesForOffset(0, true); }, 45000);
     }
 
     function syncSettingsUI() {
@@ -1142,7 +1528,9 @@
       return words < 80 ? "Quick read" : `${Math.max(1, Math.round(words / 210))} min read`;
     }
 
-    /* MATCHES ENGINE */
+    /* =============================================
+       MATCHES ENGINE + LIVE PER-CLUB ALERTS
+       ============================================= */
     function getOffsetDate(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d; }
     function formatYYYYMMDD(d) { return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; }
 
@@ -1167,12 +1555,59 @@
       if (activeChip) activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     }
 
-    function isMatchForFollowedClub(ev) {
+    function findFollowedClubsInEvent(ev) {
       const comp = ev.competitions && ev.competitions[0], comps = (comp && comp.competitors) || [];
-      return comps.some(c => {
-        const tid = String(c.id || (c.team && c.team.id) || "");
-        const tname = ((c.team && (c.team.displayName || c.team.shortDisplayName)) || "").toLowerCase();
-        return followedClubs.some(fc => (fc.espnId && String(fc.espnId) === tid) || (tname && fc.name && (tname.includes(fc.name.toLowerCase()) || fc.name.toLowerCase().includes(tname))));
+      const matched = [];
+      followedClubs.forEach((fc) => {
+        const fcNorm = normKey(fc.name);
+        const fcShort = normKey(fc.short || fc.name);
+        const hit = comps.some((c) => {
+          const tid = String(c.id || (c.team && c.team.id) || "");
+          if (fc.espnId && tid && String(fc.espnId) === tid) return true;
+          const t1 = normKey((c.team && c.team.displayName) || "");
+          const t2 = normKey((c.team && c.team.shortDisplayName) || "");
+          return (t1 && (t1 === fcNorm || t1.includes(fcShort) || fcNorm.includes(t1))) || (t2 && (t2 === fcShort || t2 === fcNorm));
+        });
+        if (hit) matched.push(fc);
+      });
+      return matched;
+    }
+
+    function isMatchForFollowedClub(ev) { return findFollowedClubsInEvent(ev).length > 0; }
+
+    function checkLiveMatchNotifications(groups, isSilentPoll) {
+      groups.forEach((grp) => {
+        grp.events.forEach((ev) => {
+          const comp = ev.competitions && ev.competitions[0];
+          const comps = (comp && comp.competitors) || [];
+          if (comps.length < 2) return;
+          const home = comps.find(c => c.homeAway === "home") || comps[0];
+          const away = comps.find(c => c.homeAway === "away") || comps[1];
+          const st = (comp && comp.status && comp.status.type) || {};
+          const state = st.state || "pre";
+          const scoreStr = `${home.score ?? "0"}-${away.score ?? "0"}`;
+          const prev = liveMatchSnapshot[ev.id];
+          liveMatchSnapshot[ev.id] = { state, scoreStr };
+
+          if (!isSilentPoll || !prev) return;
+          const clubs = findFollowedClubsInEvent(ev);
+          if (clubs.length === 0) return;
+
+          const hName = (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Home";
+          const aName = (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Away";
+
+          clubs.forEach((fc) => {
+            const cfg = getClubAlerts(fc.name);
+            if (!cfg.enabled) return;
+            if (prev.state === "pre" && state === "in" && cfg.kickoff) {
+              sendAppNotification(`Kickoff · ${fc.short || fc.name}`, `${hName} vs ${aName} is underway!`, httpsUrl(fc.logo));
+            } else if (state === "in" && prev.scoreStr !== scoreStr && cfg.goals) {
+              sendAppNotification(`GOAL! ${hName} ${home.score ?? "0"} - ${away.score ?? "0"} ${aName}`, `${st.shortDetail || "LIVE"} · ${grp.league.name}`, httpsUrl(fc.logo));
+            } else if (prev.state === "in" && state === "post" && cfg.fulltime) {
+              sendAppNotification(`Full Time · ${hName} ${home.score ?? "0"} - ${away.score ?? "0"} ${aName}`, grp.league.name, httpsUrl(fc.logo));
+            }
+          });
+        });
       });
     }
 
@@ -1198,10 +1633,12 @@
 
       const nonEmpty = results.filter(r => r.events.length > 0);
       dayMatchesCache[ymd] = nonEmpty;
+      if (offset === 0) checkLiveMatchNotifications(nonEmpty, silent);
+
       if (offset === selectedDateOffset) {
         currentDayGroups = nonEmpty; renderMatchesList();
         refreshBtn.classList.remove("spinning");
-        headerStatus.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (currentView === "matches") headerStatus.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       }
     }
 
@@ -1499,13 +1936,14 @@
         ptrIndicator.style.opacity = ""; ptrIndicator.style.transform = ""; ptrIndicator.classList.add("refreshing");
         standingsCache = {};
         if (currentView === "matches") { delete dayMatchesCache[formatYYYYMMDD(getOffsetDate(selectedDateOffset))]; await loadMatchesForOffset(selectedDateOffset, false); }
-        else await loadClubFeed(false, true);
+        else if (currentView === "feed") await loadClubFeed(false, true);
+        else { leagueSyncedFromApi.delete(activeLeague); await loadLeagueClubs(activeLeague, true); }
         setTimeout(() => { ptrIndicator.classList.remove("refreshing"); ptrRefreshing = false; }, 350);
       } else { ptrIndicator.style.opacity = "0"; ptrIndicator.style.transform = "translate(-50%, -62px) scale(0.85)"; }
       ptrDist = 0;
     });
 
-    /* NEWS ENGINE & READER */
+    /* NEWS ENGINE + PER-CLUB FILTERED ALERTS */
     function fetchGuardian(clubName, category, limit = 12) {
       if (!settings.srcGuardian) return Promise.resolve([]);
       return new Promise((resolve) => {
@@ -1567,6 +2005,19 @@
       } catch { return []; }
     }
 
+    function shouldNotifyNewsStory(story) {
+      const clubObj = followedClubs.find(c => normKey(c.name) === normKey(story.clubTag) || normKey(c.short) === normKey(story.clubTag)) || activeClub;
+      const cfg = getClubAlerts(clubObj.name);
+      if (!cfg.enabled) return null;
+      const text = `${story.title || ""} ${story.excerpt || ""}`;
+      const isTransfer = CATEGORY_TERMS.transfers.regex.test(text);
+      const isInjury = CATEGORY_TERMS.injuries.regex.test(text);
+      if (isTransfer && cfg.transfers) return { club: clubObj, tag: "Transfer Alert" };
+      if (isInjury && cfg.injuries) return { club: clubObj, tag: "Injury Update" };
+      if (cfg.news) return { club: clubObj, tag: "Club News" };
+      return null;
+    }
+
     function getCacheKey() { return `cp5_cache_${feedMode}_${activeClub.name.toLowerCase()}_${activeCategory}`; }
 
     async function loadClubFeed(silent = false, keepExisting = false) {
@@ -1605,7 +2056,13 @@
       const fresh = deduped.filter(s => !seenIds.has(s.id));
       if (silent && fresh.length > 0 && seenIds.size > 0) {
         fresh.forEach(s => freshStoryIds.add(s.id));
-        if (notificationsOn && "Notification" in window && Notification.permission === "granted") new Notification("ClubPulse Update", { body: fresh[0].title });
+        for (const s of fresh) {
+          const match = shouldNotifyNewsStory(s);
+          if (match) {
+            sendAppNotification(`${match.club.short || match.club.name} · ${match.tag}`, s.title, httpsUrl(match.club.logo));
+            break;
+          }
+        }
       }
       deduped.forEach(s => seenIds.add(s.id));
       saveJSON("cp2_seen", Array.from(seenIds).slice(-240));
@@ -1756,6 +2213,7 @@
 
     window.addEventListener("popstate", () => {
       if (readerOverlay.classList.contains("open")) closeReader(true);
+      else if (clubNotifSheet.classList.contains("open")) closeClubNotifSheet(true);
       else if (matchSheet.classList.contains("open")) closeMatchSheet(true);
       else if (settingsOverlay.classList.contains("open")) closeSettings(true);
     });
@@ -1764,32 +2222,88 @@
     readerOverlay.addEventListener("touchstart", (e) => { swipeStartX = e.touches[0].clientX; swipeStartY = e.touches[0].clientY; }, { passive: true });
     readerOverlay.addEventListener("touchend", (e) => { if (swipeStartX > 48) return; const dx = e.changedTouches[0].clientX - swipeStartX, dy = Math.abs(e.changedTouches[0].clientY - swipeStartY); if (dx > 85 && dy < 70) { haptic(8); closeReader(false); } }, { passive: true });
 
-    /* CLUBS */
-    function isFollowed(name) { return followedClubs.some(c => c.name.toLowerCase() === name.toLowerCase()); }
-    function followAndSelectClub(club) {
+    /* =============================================
+       REVAMPED CLUBS ENGINE (Full Leagues + Smooth Toggle + No Cross-League Contamination)
+       ============================================= */
+    function isFollowed(name) {
+      const k = normKey(name);
+      return followedClubs.some(c => normKey(c.name) === k);
+    }
+
+    function toggleFollowClub(club) {
       haptic(12);
-      if (!isFollowed(club.name)) { followedClubs.unshift(club); if (followedClubs.length > 8) followedClubs = followedClubs.slice(0, 8); saveJSON("cp2_followed", followedClubs); showToast(`Following ${club.name}`); }
-      feedMode = "single"; setLS("cp3_feed_mode", "single"); selectActiveClub(club); renderMatchesList();
+      if (isFollowed(club.name)) {
+        if (followedClubs.length <= 1) {
+          showToast("Keep at least one club followed");
+          return;
+        }
+        unfollowClub(club.name);
+        return;
+      }
+      followedClubs.push(club);
+      if (followedClubs.length > 12) followedClubs = followedClubs.slice(-12);
+      saveJSON("cp2_followed", followedClubs);
+      if (!clubAlertsMap[normKey(club.name)]) {
+        clubAlertsMap[normKey(club.name)] = { ...DEFAULT_CLUB_ALERTS };
+        saveJSON("cp7_club_alerts", clubAlertsMap);
+      }
+      renderFollowedManage();
+      renderFollowedStrip();
+      renderClubGridCurrent(document.getElementById("customClubInput").value || "");
+      renderMatchesList();
+      showToast(`Following ${club.short || club.name}`, "Alerts ⚙", () => openClubNotifSheet(club));
     }
+
     function unfollowClub(clubName) {
-      haptic(10); if (followedClubs.length <= 1) return showToast("Keep at least one club followed");
-      followedClubs = followedClubs.filter(c => c.name.toLowerCase() !== clubName.toLowerCase()); saveJSON("cp2_followed", followedClubs);
-      if (activeClub.name.toLowerCase() === clubName.toLowerCase()) { activeClub = followedClubs[0]; saveJSON("cp2_active_club", activeClub); applyClubTheme(activeClub); if (newsLoadedOnce) loadClubFeed(false); }
+      haptic(10);
+      if (followedClubs.length <= 1) return showToast("Keep at least one club followed");
+      const k = normKey(clubName);
+      followedClubs = followedClubs.filter(c => normKey(c.name) !== k);
+      saveJSON("cp2_followed", followedClubs);
+      if (normKey(activeClub.name) === k) {
+        activeClub = followedClubs[0];
+        saveJSON("cp2_active_club", activeClub);
+        applyClubTheme(activeClub);
+        if (newsLoadedOnce) loadClubFeed(false);
+      }
       if (followedClubs.length <= 1 && feedMode === "all") { feedMode = "single"; setLS("cp3_feed_mode", "single"); }
-      renderFollowedStrip(); renderFollowedManage(); renderClubGridCurrent(); renderMatchesList(); showToast(`Unfollowed ${clubName}`);
+      renderFollowedStrip();
+      renderFollowedManage();
+      renderClubGridCurrent(document.getElementById("customClubInput").value || "");
+      renderMatchesList();
+      showToast(`Unfollowed ${clubName}`);
     }
+
+    function setPrimaryClub(club) {
+      haptic(8);
+      feedMode = "single"; setLS("cp3_feed_mode", "single");
+      activeClub = club; saveJSON("cp2_active_club", activeClub);
+      applyClubTheme(activeClub);
+      renderFollowedStrip();
+      renderFollowedManage();
+      if (currentView === "feed" || newsLoadedOnce) loadClubFeed(false);
+      showToast(`${club.short || club.name} set as primary theme`);
+    }
+
     function selectActiveClub(club) {
       haptic(8); feedMode = "single"; setLS("cp3_feed_mode", "single"); activeClub = club; saveJSON("cp2_active_club", activeClub);
-      applyClubTheme(activeClub); renderFollowedStrip(); renderFollowedManage(); renderClubGridCurrent();
+      applyClubTheme(activeClub); renderFollowedStrip(); renderFollowedManage();
       if (currentView === "feed" || newsLoadedOnce) loadClubFeed(false);
     }
+
     function selectAllFollowedMode() { haptic(10); feedMode = "all"; setLS("cp3_feed_mode", "all"); applyClubTheme(activeClub); renderFollowedStrip(); loadClubFeed(false); }
 
     function renderFollowedStrip() {
       followedStrip.innerHTML = "";
-      if (followedClubs.length > 1) { const allBtn = document.createElement("button"); allBtn.className = "club-pill no-icon" + (feedMode === "all" ? " active" : ""); allBtn.textContent = "⚡ All Followed"; allBtn.addEventListener("click", selectAllFollowedMode); followedStrip.appendChild(allBtn); }
+      if (followedClubs.length > 1) {
+        const allBtn = document.createElement("button");
+        allBtn.className = "club-pill no-icon" + (feedMode === "all" ? " active" : "");
+        allBtn.textContent = "⚡ All Followed";
+        allBtn.addEventListener("click", selectAllFollowedMode);
+        followedStrip.appendChild(allBtn);
+      }
       followedClubs.forEach((club) => {
-        const btn = document.createElement("button"), isCurrent = feedMode === "single" && club.name.toLowerCase() === activeClub.name.toLowerCase();
+        const btn = document.createElement("button"), isCurrent = feedMode === "single" && normKey(club.name) === normKey(activeClub.name);
         btn.className = "club-pill" + (isCurrent ? " active" : "") + (club.logo ? "" : " no-icon");
         if (club.logo) { const img = document.createElement("img"); img.src = httpsUrl(club.logo); img.alt = ""; img.onerror = () => img.remove(); btn.appendChild(img); }
         const label = document.createElement("span"); label.textContent = club.short || club.name; btn.appendChild(label);
@@ -1800,12 +2314,51 @@
 
     function renderFollowedManage() {
       followedManage.innerHTML = "";
+      if (followedCountPill) followedCountPill.textContent = `${followedClubs.length} club${followedClubs.length === 1 ? "" : "s"}`;
       followedClubs.forEach((club) => {
-        const chip = document.createElement("div"); chip.className = "manage-chip liquid-glass-subtle";
-        if (club.logo) { const img = document.createElement("img"); img.src = httpsUrl(club.logo); img.alt = ""; img.onerror = () => img.remove(); chip.appendChild(img); }
-        const sp = document.createElement("span"); sp.textContent = club.short || club.name; chip.appendChild(sp);
-        if (followedClubs.length > 1) { const x = document.createElement("button"); x.className = "unfollow-x"; x.textContent = "×"; x.addEventListener("click", () => unfollowClub(club.name)); chip.appendChild(x); }
-        followedManage.appendChild(chip);
+        const isPrimary = normKey(club.name) === normKey(activeClub.name);
+        const alertCount = countActiveAlerts(club.name);
+        const row = document.createElement("div");
+        row.className = "fc-row liquid-glass-subtle" + (isPrimary ? " is-primary" : "");
+
+        const left = document.createElement("div");
+        left.className = "fc-left";
+        left.title = "Tap to set as primary club theme";
+        left.innerHTML = `
+          ${club.logo ? `<img class="fc-crest" src="${escapeHtml(httpsUrl(club.logo))}" alt="" onerror="this.remove()" />` : `<div class="fc-crest-fb">${escapeHtml(getInitials(club.name))}</div>`}
+          <div class="fc-info">
+            <div class="fc-name-row">
+              <span class="fc-name">${escapeHtml(club.name)}</span>
+              ${isPrimary ? '<span class="fc-primary-tag">Primary</span>' : ''}
+            </div>
+            <div class="fc-sub">${escapeHtml(describeAlerts(club.name))}</div>
+          </div>`;
+        left.addEventListener("click", () => setPrimaryClub(club));
+
+        const actions = document.createElement("div");
+        actions.className = "fc-actions";
+
+        const bellBtn = document.createElement("button");
+        bellBtn.className = "alert-chip-btn " + (alertCount > 0 ? "has-alerts" : "muted");
+        bellBtn.title = "Customize notifications for " + club.name;
+        bellBtn.innerHTML = `
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>${alertCount > 0 ? `${alertCount}/6` : "Off"}</span>`;
+        bellBtn.addEventListener("click", (e) => { e.stopPropagation(); openClubNotifSheet(club); });
+        actions.appendChild(bellBtn);
+
+        if (followedClubs.length > 1) {
+          const remBtn = document.createElement("button");
+          remBtn.className = "fc-remove-btn";
+          remBtn.textContent = "×";
+          remBtn.title = "Unfollow " + club.name;
+          remBtn.addEventListener("click", (e) => { e.stopPropagation(); unfollowClub(club.name); });
+          actions.appendChild(remBtn);
+        }
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        followedManage.appendChild(row);
       });
     }
 
@@ -1813,40 +2366,166 @@
       leagueTabs.innerHTML = "";
       CLUB_LEAGUES.forEach((lg) => {
         const btn = document.createElement("button"); btn.className = "cat-btn" + (lg.id === activeLeague ? " active" : ""); btn.textContent = lg.name;
-        btn.addEventListener("click", () => { haptic(8); activeLeague = lg.id; renderLeagueTabs(); loadLeagueClubs(lg.id); });
+        btn.addEventListener("click", () => {
+          haptic(8); activeLeague = lg.id;
+          document.getElementById("customClubInput").value = "";
+          renderLeagueTabs();
+          loadLeagueClubs(lg.id, false);
+        });
         leagueTabs.appendChild(btn);
       });
     }
 
-    async function loadLeagueClubs(leagueId) {
-      if (leagueCache[leagueId]) { renderClubGrid(leagueCache[leagueId]); return; }
-      clubGrid.innerHTML = `<div class="skel-card" style="height:62px"></div><div class="skel-card" style="height:62px"></div><div class="skel-card" style="height:62px"></div><div class="skel-card" style="height:62px"></div>`;
+    async function loadLeagueClubs(leagueId, forceRefresh = false) {
+      const hasBuiltIn = Boolean(BUILTIN_ROSTERS[leagueId]);
+
+      // Immediately render built-in full roster with zero delay (PL, La Liga, Bundesliga, Ligue 1)
+      if (hasBuiltIn && leagueCache[leagueId]) {
+        renderClubGrid(leagueCache[leagueId]);
+        if (leagueSyncedFromApi.has(leagueId) && !forceRefresh) return;
+      } else if (leagueCache[leagueId] && !forceRefresh) {
+        renderClubGrid(leagueCache[leagueId]);
+        return;
+      } else {
+        clubGrid.innerHTML = `<div class="skel-card" style="height:82px"></div><div class="skel-card" style="height:82px"></div><div class="skel-card" style="height:82px"></div><div class="skel-card" style="height:82px"></div>`;
+        if (leagueCountPill) leagueCountPill.textContent = "Loading...";
+      }
+
       try {
-        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueId}/teams`, {}, 7500);
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueId}/teams?limit=50`, {}, 8000);
+        if (!res.ok) throw new Error("API error");
         const data = await res.json();
         const rawTeams = (data && data.sports && data.sports[0] && data.sports[0].leagues && data.sports[0].leagues[0] && data.sports[0].leagues[0].teams) || [];
-        const clubs = rawTeams.map(({ team }) => ({ name: team.displayName, short: team.shortDisplayName || team.displayName, league: leagueId, espnId: String(team.id), color: team.color ? "#" + team.color.replace("#", "") : "#3b82f6", logo: httpsUrl((team.logos && team.logos[0] && team.logos[0].href) || "") })).sort((a, b) => a.name.localeCompare(b.name));
-        leagueCache[leagueId] = clubs.length ? clubs : FALLBACK_CLUBS;
-      } catch { leagueCache[leagueId] = FALLBACK_CLUBS; }
-      renderClubGrid(leagueCache[leagueId]);
+        const apiClubs = rawTeams.map(({ team }) => ({
+          name: team.displayName,
+          short: team.shortDisplayName || team.displayName,
+          league: leagueId,
+          espnId: String(team.id),
+          color: team.color ? "#" + team.color.replace("#", "") : "#3b82f6",
+          logo: httpsUrl((team.logos && team.logos[0] && team.logos[0].href) || "")
+        })).sort((a, b) => a.name.localeCompare(b.name));
+
+        if (apiClubs.length > 0) {
+          if (hasBuiltIn) {
+            // Keep our curated high-res built-in list & silently sync exact ESPN IDs from live API
+            const enriched = BUILTIN_ROSTERS[leagueId].map((bc) => {
+              const bk = normKey(bc.name), bs = normKey(bc.short);
+              const match = apiClubs.find(ac => {
+                const ak = normKey(ac.name), as = normKey(ac.short);
+                return ak === bk || as === bs || ak.includes(bs) || bk.includes(as);
+              });
+              return match ? { ...bc, espnId: match.espnId } : bc;
+            });
+            leagueCache[leagueId] = enriched;
+          } else {
+            leagueCache[leagueId] = apiClubs;
+          }
+          leagueSyncedFromApi.add(leagueId);
+        }
+      } catch {
+        // NEVER dump other leagues' clubs here! Built-in leagues keep their own full roster; others show a clean retry box.
+      }
+
+      if (activeLeague === leagueId) {
+        if (leagueCache[leagueId] && leagueCache[leagueId].length > 0) {
+          renderClubGridCurrent(document.getElementById("customClubInput").value || "");
+        } else {
+          if (leagueCountPill) leagueCountPill.textContent = "Unavailable";
+          clubGrid.innerHTML = `
+            <div class="empty-box liquid-glass-subtle" style="grid-column:1/-1">
+              <h3>Couldn't load this league list</h3>
+              <p style="margin-bottom:12px;">Tap retry below or type any club name in the box above to add it.</p>
+              <button class="primary-btn" style="padding:9px 16px;" id="retryLeagueBtn">Retry</button>
+            </div>`;
+          const rb = document.getElementById("retryLeagueBtn");
+          if (rb) rb.addEventListener("click", () => loadLeagueClubs(leagueId, true));
+        }
+      }
+    }
+
+    function getAllKnownClubs() {
+      const seen = new Set(), out = [];
+      Object.values(leagueCache).forEach((arr) => {
+        (arr || []).forEach((c) => {
+          const k = normKey(c.name);
+          if (!seen.has(k)) { seen.add(k); out.push(c); }
+        });
+      });
+      return out;
     }
 
     function renderClubGridCurrent(filterText = "") {
-      const list = leagueCache[activeLeague]; if (!list) return;
       const q = filterText.trim().toLowerCase();
-      renderClubGrid(q ? list.filter(c => c.name.toLowerCase().includes(q) || c.short.toLowerCase().includes(q)) : list);
+      if (q) {
+        // Cross-league instant search across ALL loaded/built-in clubs!
+        const all = getAllKnownClubs();
+        const matches = all.filter(c => c.name.toLowerCase().includes(q) || (c.short || "").toLowerCase().includes(q));
+        renderClubGrid(matches, true);
+        return;
+      }
+      const list = leagueCache[activeLeague];
+      if (!list) return;
+      renderClubGrid(list, false);
     }
 
-    function renderClubGrid(clubs) {
+    function renderClubGrid(clubs, isSearch = false) {
       clubGrid.innerHTML = "";
-      if (clubs.length === 0) { clubGrid.innerHTML = `<div class="empty-box liquid-glass-subtle" style="grid-column:1/-1"><p>Not in this league—tap <strong>Follow</strong> above to add as a custom club.</p></div>`; return; }
+      if (leagueCountPill) {
+        leagueCountPill.textContent = isSearch
+          ? `${clubs.length} match${clubs.length === 1 ? "" : "es"}`
+          : `${clubs.length} club${clubs.length === 1 ? "" : "s"}`;
+      }
+      if (clubs.length === 0) {
+        clubGrid.innerHTML = `<div class="empty-box liquid-glass-subtle" style="grid-column:1/-1"><p>No matching club found—tap <strong>Add</strong> above to follow it as a custom club.</p></div>`;
+        return;
+      }
       clubs.forEach((club) => {
-        const followed = isFollowed(club.name), isCurrent = club.name.toLowerCase() === activeClub.name.toLowerCase();
-        const tile = document.createElement("button"); tile.className = "club-tile liquid-glass-subtle" + (followed ? " followed" : "");
-        if (club.logo) { const img = document.createElement("img"); img.src = club.logo; img.alt = ""; img.loading = "lazy"; img.onerror = () => img.remove(); tile.appendChild(img); }
-        const info = document.createElement("div"); info.className = "club-tile-info";
-        info.innerHTML = `<div class="club-tile-name">${escapeHtml(club.short || club.name)}</div><div class="club-tile-status">${isCurrent ? "Primary Club" : (followed ? "Following" : "Tap to follow")}</div>`;
-        tile.appendChild(info); tile.addEventListener("click", () => { followAndSelectClub(club); switchView("matches"); });
+        const followed = isFollowed(club.name);
+        const tile = document.createElement("div");
+        tile.className = "club-tile liquid-glass-subtle" + (followed ? " followed" : "");
+        tile.setAttribute("role", "button");
+        tile.setAttribute("tabindex", "0");
+
+        const top = document.createElement("div");
+        top.className = "club-tile-top";
+        if (club.logo) {
+          const img = document.createElement("img");
+          img.src = httpsUrl(club.logo); img.alt = ""; img.loading = "lazy";
+          img.onerror = () => img.remove();
+          top.appendChild(img);
+        } else {
+          const fb = document.createElement("div");
+          fb.className = "fc-crest-fb"; fb.textContent = getInitials(club.name);
+          top.appendChild(fb);
+        }
+        const info = document.createElement("div");
+        info.className = "club-tile-info";
+        info.innerHTML = `<div class="club-tile-name">${escapeHtml(club.short || club.name)}</div>`;
+        top.appendChild(info);
+
+        const bottom = document.createElement("div");
+        bottom.className = "club-tile-bottom";
+        const pill = document.createElement("span");
+        pill.className = "tile-follow-pill";
+        pill.textContent = followed ? "✓ Following" : "+ Follow";
+        bottom.appendChild(pill);
+
+        if (followed) {
+          const bell = document.createElement("button");
+          bell.type = "button";
+          bell.className = "tile-bell-btn";
+          bell.title = "Customize notifications";
+          bell.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+          bell.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openClubNotifSheet(club);
+          });
+          bottom.appendChild(bell);
+        }
+
+        tile.appendChild(top);
+        tile.appendChild(bottom);
+        tile.addEventListener("click", () => toggleFollowClub(club));
         clubGrid.appendChild(tile);
       });
     }
@@ -1862,7 +2541,11 @@
       applyClubTheme(activeClub);
       if (viewName === "matches") { headerStatus.textContent = "Live scores & fixtures"; renderMatchesList(); }
       else if (viewName === "feed") { renderFollowedStrip(); if (!newsLoadedOnce) loadClubFeed(false); else renderFeed(); }
-      else if (viewName === "clubs") { headerStatus.textContent = "Manage followed clubs"; renderFollowedManage(); if (!leagueCache[activeLeague]) loadLeagueClubs(activeLeague); }
+      else if (viewName === "clubs") {
+        headerStatus.textContent = "Manage clubs & alerts";
+        renderFollowedManage();
+        loadLeagueClubs(activeLeague, false);
+      }
     }
 
     document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
@@ -1870,6 +2553,7 @@
     document.getElementById("settingsBtn").addEventListener("click", openSettings);
     document.getElementById("settingsCloseBtn").addEventListener("click", () => { haptic(8); closeSettings(false); });
     document.getElementById("matchSheetCloseBtn").addEventListener("click", () => { haptic(8); closeMatchSheet(false); });
+    document.getElementById("clubNotifCloseBtn").addEventListener("click", () => { haptic(8); closeClubNotifSheet(false); });
 
     liveFilterBtn.addEventListener("click", () => {
       haptic(8); liveOnlyFilter = !liveOnlyFilter; liveFilterBtn.classList.toggle("active", liveOnlyFilter);
@@ -1935,13 +2619,10 @@
     document.getElementById("customAccentPicker").addEventListener("input", (e) => { settings.accent = e.target.value; applyAllSettings(); syncSettingsUI(); });
     document.getElementById("optTtsRate").addEventListener("input", (e) => { settings.ttsRate = Number(e.target.value); document.getElementById("valTtsRate").textContent = settings.ttsRate.toFixed(1) + "x"; saveJSON("cp5_settings", settings); });
     document.getElementById("optNotify").addEventListener("change", async (e) => {
-      haptic(10); if (!("Notification" in window)) { e.target.checked = false; return showToast("Alerts not supported here"); }
-      if (e.target.checked) {
-        if (Notification.permission === "default") notificationsOn = (await Notification.requestPermission()) === "granted";
-        else if (Notification.permission === "granted") notificationsOn = true;
-        else { notificationsOn = false; showToast("Enable notifications in Android Settings"); }
-      } else notificationsOn = false;
-      setLS("cp2_notify", String(notificationsOn)); syncSettingsUI();
+      haptic(10);
+      if (e.target.checked) { await requestNotifPermission(); }
+      else { notificationsOn = false; setLS("cp2_notify", "false"); }
+      syncSettingsUI();
     });
     document.getElementById("clearReadBtn").addEventListener("click", () => { haptic(10); readIds = new Set(); saveJSON("cp3_read", []); if (newsLoadedOnce) renderFeed(); showToast("Read history cleared"); });
     document.getElementById("clearCacheBtn").addEventListener("click", () => {
@@ -1966,16 +2647,21 @@
     const customClubInput = document.getElementById("customClubInput");
     customClubInput.addEventListener("input", () => renderClubGridCurrent(customClubInput.value));
     document.getElementById("customClubForm").addEventListener("submit", (e) => {
-      e.preventDefault(); const val = customClubInput.value.trim(); if (!val) return; customClubInput.value = "";
-      const allLoaded = Object.values(leagueCache).flat().concat(FALLBACK_CLUBS);
-      const match = allLoaded.find(c => c.name.toLowerCase().includes(val.toLowerCase()) || c.short.toLowerCase() === val.toLowerCase());
-      followAndSelectClub(match || { name: val, short: val, league: null, espnId: null, color: "#10b981", logo: "" }); switchView("matches");
+      e.preventDefault(); const val = customClubInput.value.trim(); if (!val) return;
+      const all = getAllKnownClubs();
+      const match = all.find(c => normKey(c.name) === normKey(val) || normKey(c.short) === normKey(val) || c.name.toLowerCase().includes(val.toLowerCase()));
+      const clubToAdd = match || { name: val, short: val, league: null, espnId: null, color: "#10b981", logo: "" };
+      customClubInput.value = "";
+      if (!isFollowed(clubToAdd.name)) toggleFollowClub(clubToAdd);
+      else showToast(`Already following ${clubToAdd.short || clubToAdd.name}`);
+      renderClubGridCurrent("");
     });
 
     refreshBtn.addEventListener("click", () => {
       haptic(12); standingsCache = {};
       if (currentView === "matches") { delete dayMatchesCache[formatYYYYMMDD(getOffsetDate(selectedDateOffset))]; loadMatchesForOffset(selectedDateOffset, false); }
-      else loadClubFeed(false, true);
+      else if (currentView === "feed") loadClubFeed(false, true);
+      else { leagueSyncedFromApi.delete(activeLeague); loadLeagueClubs(activeLeague, true); }
     });
 
     document.getElementById("readerCloseBtn").addEventListener("click", () => { haptic(8); closeReader(false); });
@@ -2013,6 +2699,7 @@
     syncSettingsUI();
     renderDateStrip();
     renderFollowedStrip();
+    renderFollowedManage();
     renderLeagueTabs();
     loadMatchesForOffset(0, false);
   </script>
