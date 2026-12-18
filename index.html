@@ -739,6 +739,147 @@
     }
     .last-xi-btn:active { transform: scale(0.92); }
 
+  
+    /* =============================================
+       CLUBPULSE 9.0: PLAYER PORTRAITS & CLUB PROFILE HUB
+       ============================================= */
+    .pp-jersey { overflow: visible; }
+    .pp-photo-clip {
+      position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .pp-photo {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: none; background: #0f172a;
+    }
+    .pp-photo.loaded { display: block; }
+    .pp-jersey.has-photo .pp-num-fallback { display: none; }
+    .pp-num-mini {
+      position: absolute; bottom: -5px; left: -6px; z-index: 3;
+      min-width: 16px; height: 16px; padding: 0 3px; border-radius: 999px;
+      background: #080b12; border: 1.5px solid rgba(255,255,255,0.85);
+      color: #fff; font-size: 0.56rem; font-weight: 800;
+      display: none; place-items: center; line-height: 1;
+    }
+    .pp-jersey.has-photo .pp-num-mini { display: grid; }
+    .pp-jersey { width: 38px; height: 38px; }
+
+    /* Player Avatar in Lineup / Bench / Squad Rows */
+    .lu-avatar {
+      position: relative; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.18);
+      display: grid; place-items: center; flex-shrink: 0; overflow: visible;
+    }
+    .lu-avatar-clip {
+      position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .lu-avatar-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: none; background: #0f172a;
+    }
+    .lu-avatar-img.loaded { display: block; }
+    .lu-avatar.has-photo .lu-num-txt { display: none; }
+    .lu-num-txt { font-size: 0.76rem; font-weight: 800; color: #fff; }
+    .lu-jersey-pill {
+      position: absolute; bottom: -3px; right: -4px; z-index: 3;
+      min-width: 16px; height: 16px; padding: 0 3px; border-radius: 999px;
+      background: var(--bg); border: 1px solid rgba(255,255,255,0.35);
+      color: #fff; font-size: 0.56rem; font-weight: 800;
+      display: none; place-items: center;
+    }
+    .lu-avatar.has-photo .lu-jersey-pill { display: grid; }
+
+    /* Tappable Team Affordances */
+    .mc-club.tappable {
+      cursor: pointer; padding: 6px 8px; border-radius: 14px;
+      transition: background 0.16s, transform 0.14s;
+    }
+    .mc-club.tappable:active { background: rgba(255,255,255,0.09); transform: scale(0.95); }
+    .mc-club-tap-hint { font-size: 0.61rem; color: var(--muted); font-weight: 700; margin-top: -3px; }
+    .standings-table tbody tr { cursor: pointer; transition: background 0.14s; }
+    .standings-table tbody tr:active { background: rgba(255,255,255,0.08); }
+
+    /* Club Profile Hub */
+    .cp-hero {
+      border-radius: var(--lg-radius); padding: 16px; margin-bottom: 13px; overflow: hidden;
+    }
+    .cp-hero > * { position: relative; z-index: 2; }
+    .cp-top { display: flex; align-items: center; gap: 13px; margin-bottom: 13px; }
+    .cp-crest {
+      width: 56px; height: 56px; object-fit: contain; flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+    }
+    .cp-title { font-size: 1.18rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .cp-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
+    .cp-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cp-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+      color: #fff; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .cp-btn.active { background: var(--club); border-color: rgba(255,255,255,0.35); box-shadow: 0 4px 14px var(--club-soft); }
+    .cp-btn:active { transform: scale(0.94); }
+
+    .cp-form-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .form-dots { display: flex; gap: 5px; }
+    .form-dot {
+      width: 24px; height: 24px; border-radius: 7px; font-size: 0.69rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .form-W { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .form-D { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .form-L { background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    /* KPI Stat Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box {
+      border-radius: 16px; padding: 11px 8px; text-align: center; overflow: hidden;
+    }
+    .kpi-box > * { position: relative; z-index: 2; }
+    .kpi-val { font-size: 1.12rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    .kpi-lbl { font-size: 0.65rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+
+    /* Club Match Filter Chips & Cards */
+    .cp-filter-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+    .cp-filter-row::-webkit-scrollbar { display: none; }
+    .cp-fchip {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted); padding: 6px 12px; border-radius: 999px;
+      font-family: inherit; font-size: 0.74rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .cp-fchip.active { background: var(--club); border-color: var(--club); color: #fff; }
+
+    .cp-match-card {
+      border-radius: 16px; padding: 11px 13px; margin-bottom: 9px; cursor: pointer; overflow: hidden;
+      transition: transform 0.14s;
+    }
+    .cp-match-card > * { position: relative; z-index: 2; }
+    .cp-match-card:active { transform: scale(0.98); }
+    .cp-match-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-bottom: 8px;
+    }
+    .comp-pill {
+      padding: 2px 8px; border-radius: 999px; font-size: 0.64rem; font-weight: 800;
+      background: rgba(255,255,255,0.09); color: var(--text-soft);
+    }
+    .comp-pill.ucl { background: rgba(59, 130, 246, 0.24); border: 1px solid rgba(96, 165, 250, 0.48); color: #93c5fd; }
+    .comp-pill.uel { background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(251, 146, 60, 0.45); color: #fdba74; }
+
+    /* Squad Player Sub-meta */
+    .sq-meta { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .fc-star-btn {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted); font-size: 0.82rem; display: grid; place-items: center; cursor: pointer;
+    }
+    .fc-star-btn.active { background: var(--club-soft); border-color: var(--club); color: #fde047; }
+
   </style>
 </head>
 <body>
@@ -902,6 +1043,19 @@
       <div style="width:62px;"></div>
     </div>
     <div class="sheet-scroll" id="clubNotifBody"></div>
+  </div>
+
+  <!-- IN-DEPTH CLUB PROFILE HUB (Stats, All Matches + UCL, Squad + Photos, Tables) -->
+  <div class="sheet-overlay" id="clubProfileSheet" aria-hidden="true" style="z-index:94;">
+    <div class="sheet-header">
+      <button class="reader-back" id="clubProfileCloseBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back
+      </button>
+      <div class="sheet-title" id="clubProfileTitle">Club Hub</div>
+      <div style="width:62px;"></div>
+    </div>
+    <div class="sheet-scroll" id="clubProfileBody"></div>
   </div>
 
   <!-- SETTINGS & LIQUID GLASS STUDIO -->
@@ -1209,6 +1363,16 @@
     const matchSheetBody = document.getElementById("matchSheetBody");
     const clubNotifSheet = document.getElementById("clubNotifSheet");
     const clubNotifBody = document.getElementById("clubNotifBody");
+    const clubProfileSheet = document.getElementById("clubProfileSheet");
+    const clubProfileTitle = document.getElementById("clubProfileTitle");
+    const clubProfileBody = document.getElementById("clubProfileBody");
+    let activeMatchCenterEvent = null;
+    let activeMatchCenterTab = "lineups";
+    let activeMatchCenterPoll = null;
+    let activeClubProfile = null;
+    let activeClubProfileTab = "stats";
+    let lastAutoSyncTs = Date.now();
+    let clubDataCache = {};
     const settingsOverlay = document.getElementById("settingsOverlay");
     const glassControlsWrap = document.getElementById("glassControlsWrap");
     const stageLens = document.getElementById("stageLens");
@@ -1906,13 +2070,45 @@
       const scoreText = (isLive || isPost) ? `${home.score ?? "0"} - ${away.score ?? "0"}` : (dt ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "VS");
       const statusBadge = isLive ? `<span class="fm-status live">${escapeHtml(st.shortDetail || "LIVE")}</span>` : `<span class="fm-status">${escapeHtml(isPost ? (st.shortDetail || "Full Time") : kickoffStr)}</span>`;
 
+      activeMatchCenterEvent = ev;
+      activeMatchCenterTab = "lineups";
+      clearInterval(activeMatchCenterPoll);
+
+      const hClubObj = resolveClubObject({
+        name: (home.team && home.team.displayName) || hName,
+        short: hName,
+        espnId: String(home.id || (home.team && home.team.id) || ""),
+        league: ev._leagueId,
+        logo: hLogo,
+        color: home.team && home.team.color ? "#" + String(home.team.color).replace("#", "") : ""
+      });
+      const aClubObj = resolveClubObject({
+        name: (away.team && away.team.displayName) || aName,
+        short: aName,
+        espnId: String(away.id || (away.team && away.team.id) || ""),
+        league: ev._leagueId,
+        logo: aLogo,
+        color: away.team && away.team.color ? "#" + String(away.team.color).replace("#", "") : ""
+      });
+
       matchSheetBody.innerHTML = `
         <div class="mc-hero liquid-glass">
           <div class="mc-league-lbl">${escapeHtml(ev._leagueName || "Match Center")}</div>
           <div class="mc-board">
-            <div class="mc-club">${hLogo ? `<img src="${escapeHtml(hLogo)}" alt="" />` : ""}<div class="mc-club-name">${escapeHtml(hName)}</div></div>
-            <div><div class="mc-score-big">${escapeHtml(scoreText)}</div><div style="margin-top:4px;">${statusBadge}</div></div>
-            <div class="mc-club">${aLogo ? `<img src="${escapeHtml(aLogo)}" alt="" />` : ""}<div class="mc-club-name">${escapeHtml(aName)}</div></div>
+            <div class="mc-club tappable" id="mcHomeClubBtn">
+              ${hLogo ? `<img src="${escapeHtml(hLogo)}" alt="" />` : ""}
+              <div class="mc-club-name">${escapeHtml(hName)}</div>
+              <div class="mc-club-tap-hint">Stats ›</div>
+            </div>
+            <div>
+              <div class="mc-score-big" id="mcScoreBig">${escapeHtml(scoreText)}</div>
+              <div style="margin-top:4px;" id="mcStatusBadge">${statusBadge}</div>
+            </div>
+            <div class="mc-club tappable" id="mcAwayClubBtn">
+              ${aLogo ? `<img src="${escapeHtml(aLogo)}" alt="" />` : ""}
+              <div class="mc-club-name">${escapeHtml(aName)}</div>
+              <div class="mc-club-tap-hint">Stats ›</div>
+            </div>
           </div>
           <div class="mc-meta-sub">${escapeHtml((comp && comp.venue && comp.venue.fullName) || kickoffStr)}</div>
         </div>
@@ -1924,20 +2120,40 @@
         </div>
         <div id="mcTabContent"><div class="skel-card"></div><div class="skel-card"></div></div>`;
 
+      document.getElementById("mcHomeClubBtn").addEventListener("click", () => { closeMatchSheet(false); openClubProfile(hClubObj); });
+      document.getElementById("mcAwayClubBtn").addEventListener("click", () => { closeMatchSheet(false); openClubProfile(aClubObj); });
+
       let summaryData = null;
-      try {
-        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${ev._leagueId}/summary?event=${ev.id}`, {}, 8000);
-        if (res.ok) summaryData = await res.json();
-      } catch {}
+      const pullSummary = async () => {
+        try {
+          const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${ev._leagueId}/summary?event=${ev.id}`, {}, 8000);
+          if (res.ok) {
+            summaryData = await res.json();
+            // Live-update header score & clock if changed
+            const hdrComp = summaryData && summaryData.header && summaryData.header.competitions && summaryData.header.competitions[0];
+            if (hdrComp && hdrComp.competitors && hdrComp.competitors.length >= 2) {
+              const hh = hdrComp.competitors.find(c => c.homeAway === "home") || hdrComp.competitors[0];
+              const aa = hdrComp.competitors.find(c => c.homeAway === "away") || hdrComp.competitors[1];
+              const hst = (hdrComp.status && hdrComp.status.type) || {};
+              const scEl = document.getElementById("mcScoreBig");
+              const stEl = document.getElementById("mcStatusBadge");
+              if (scEl && (hst.state === "in" || hst.state === "post")) scEl.textContent = `${hh.score ?? "0"} - ${aa.score ?? "0"}`;
+              if (stEl && hst.state === "in") stEl.innerHTML = `<span class="fm-status live">${escapeHtml(hst.shortDetail || "LIVE")}</span>`;
+              else if (stEl && hst.state === "post") stEl.innerHTML = `<span class="fm-status">${escapeHtml(hst.shortDetail || "Full Time")}</span>`;
+            }
+          }
+        } catch {}
+      };
 
       const tabContent = document.getElementById("mcTabContent");
       const renderMcTab = async (tab) => {
+        activeMatchCenterTab = tab;
         if (!tabContent) return;
         if (tab === "table") {
           tabContent.innerHTML = `<div class="skel-card"></div><div class="skel-card"></div>`;
           const entries = await fetchLeagueStandings(ev._leagueId);
           tabContent.innerHTML = "";
-          tabContent.appendChild(buildStandingsCardEl(entries, [String(home.id || ""), String(away.id || "")]));
+          tabContent.appendChild(buildStandingsCardEl(entries, [String(home.id || ""), String(away.id || "")], ev._leagueId));
         } else if (tab === "lineups") {
           renderMatchLineups(tabContent, summaryData, hName, aName, hLogo, aLogo);
         } else if (tab === "stats") {
@@ -1946,12 +2162,28 @@
           renderMatchEvents(tabContent, summaryData, String(home.id || ""));
         }
       };
+
       document.getElementById("mcTabs").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn"); if (!btn) return;
         haptic(6); document.querySelectorAll("#mcTabs .seg-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active"); renderMcTab(btn.dataset.mctab);
       });
+
+      await pullSummary();
+      if (!activeMatchCenterEvent || activeMatchCenterEvent.id !== ev.id) return;
       renderMcTab("lineups");
+
+      // Automatically poll live match center every 45 seconds!
+      if (isLive || !isPost) {
+        activeMatchCenterPoll = setInterval(async () => {
+          if (!matchSheet.classList.contains("open") || !activeMatchCenterEvent || activeMatchCenterEvent.id !== ev.id) {
+            clearInterval(activeMatchCenterPoll);
+            return;
+          }
+          await pullSummary();
+          if (activeMatchCenterTab !== "table") renderMcTab(activeMatchCenterTab);
+        }, 45000);
+      }
     }
 
     function renderMatchEvents(container, summary, homeId) {
@@ -2003,12 +2235,142 @@
     }
 
     /* =============================================
-       CLUBPULSE 8.0: PITCH LINEUPS, SUB BENCH & MATCH INFO
+       CLUBPULSE 9.0: 3-TIER PLAYER PORTRAIT ENGINE (ESPN + WIKIPEDIA REST v1)
+       ============================================= */
+    const PHOTO_CACHE_KEY = "cp9_player_photos";
+    let playerPhotoCache = loadJSON(PHOTO_CACHE_KEY, {});
+    const wikiPhotoQueue = [];
+    let wikiActiveReqs = 0;
+
+    function savePhotoCache() {
+      const keys = Object.keys(playerPhotoCache);
+      if (keys.length > 350) {
+        keys.slice(0, keys.length - 300).forEach(k => delete playerPhotoCache[k]);
+      }
+      saveJSON(PHOTO_CACHE_KEY, playerPhotoCache);
+    }
+
+    function enqueueWikiPortrait(playerName, onDone) {
+      const k = normKey(playerName);
+      const cached = playerPhotoCache[k];
+      if (cached && cached.ts) {
+        const age = Date.now() - cached.ts;
+        if (cached.url && age < 14 * 86400000) { onDone(cached.url); return; }
+        if (!cached.url && age < 3 * 86400000) { onDone(""); return; }
+      }
+      wikiPhotoQueue.push({ name: playerName, key: k, onDone });
+      pumpWikiQueue();
+    }
+
+    async function fetchWikiSummaryThumb(titleStr) {
+      try {
+        const res = await fetchWithTimeout(
+          `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titleStr.replace(/\s+/g, "_"))}`,
+          {},
+          5500
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || data.type === "disambiguation") return { disambig: true, url: "" };
+        const desc = `${data.description || ""} ${data.extract || ""}`.toLowerCase();
+        const isFootballer = /football|soccer|goalkeeper|defender|midfielder|forward|striker|winger|premier league|la liga|bundesliga|ligue 1|serie a|fc |club|national team/i.test(desc);
+        if (!isFootballer) return { wrongPerson: true, url: "" };
+        const thumb = (data.thumbnail && data.thumbnail.source) || "";
+        return { url: httpsUrl(thumb) };
+      } catch {
+        return null;
+      }
+    }
+
+    function pumpWikiQueue() {
+      while (wikiActiveReqs < 4 && wikiPhotoQueue.length > 0) {
+        const job = wikiPhotoQueue.shift();
+        // Check again in case duplicate player in queue already resolved
+        const c = playerPhotoCache[job.key];
+        if (c && c.ts && (c.url || (Date.now() - c.ts < 3 * 86400000))) {
+          job.onDone(c.url || "");
+          continue;
+        }
+        wikiActiveReqs++;
+        (async () => {
+          let foundUrl = "";
+          try {
+            let r = await fetchWikiSummaryThumb(job.name);
+            if (!r || !r.url) {
+              const r2 = await fetchWikiSummaryThumb(`${job.name} (footballer)`);
+              if (r2 && r2.url) foundUrl = r2.url;
+            } else {
+              foundUrl = r.url;
+            }
+          } catch {}
+          playerPhotoCache[job.key] = { url: foundUrl, ts: Date.now() };
+          savePhotoCache();
+          job.onDone(foundUrl);
+          wikiActiveReqs--;
+          pumpWikiQueue();
+        })();
+      }
+    }
+
+    function hydratePlayerPhotos(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll("img[data-pphoto]").forEach((img) => {
+        const aid = img.dataset.aid || "";
+        const pname = img.dataset.pname || "";
+        const direct = img.dataset.direct || "";
+        const wrap = img.closest(".pp-jersey, .lu-avatar");
+
+        const reveal = (url) => {
+          if (!url || !img.isConnected) return;
+          img.onload = () => {
+            if (img.naturalWidth > 20) {
+              img.classList.add("loaded");
+              if (wrap) wrap.classList.add("has-photo");
+            }
+          };
+          img.onerror = () => {};
+          img.src = url;
+        };
+
+        const tryWiki = () => {
+          if (!pname) return;
+          enqueueWikiPortrait(pname, (wikiUrl) => { if (wikiUrl) reveal(wikiUrl); });
+        };
+
+        // 1. Check cached portrait first (instant!)
+        const k = normKey(pname);
+        const cached = playerPhotoCache[k];
+        if (cached && cached.url) {
+          reveal(cached.url);
+          return;
+        }
+
+        // 2. Try direct ESPN headshot URL or ESPN CDN headshot by ID
+        const espnSrc = direct || (aid ? `https://a.espncdn.com/i/headshots/soccer/players/full/${aid}.png` : "");
+        if (espnSrc) {
+          img.onload = () => {
+            if (img.naturalWidth > 20) {
+              img.classList.add("loaded");
+              if (wrap) wrap.classList.add("has-photo");
+              if (k) { playerPhotoCache[k] = { url: espnSrc, ts: Date.now() }; savePhotoCache(); }
+            } else {
+              tryWiki();
+            }
+          };
+          img.onerror = () => tryWiki();
+          img.src = espnSrc;
+        } else {
+          tryWiki();
+        }
+      });
+    }
+
+    /* =============================================
+       PITCH LINEUPS, SUB BENCH & MATCH INFO (WITH PLAYER PORTRAITS)
        ============================================= */
     function shortPlayerName(fullName) {
       const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
-      if (parts.length <= 1) return fullName || "";
-      return parts[parts.length - 1];
+      return parts.length <= 1 ? (fullName || "") : parts[parts.length - 1];
     }
 
     function getAthleteEventsMap(summary) {
@@ -2017,8 +2379,7 @@
       keyEvents.forEach((ke) => {
         const t = ((ke.type && ke.type.text) || "").toLowerCase();
         const min = (ke.clock && ke.clock.displayValue) || "";
-        const participants = ke.participants || [];
-        participants.forEach((p, idx) => {
+        (ke.participants || []).forEach((p, idx) => {
           const aid = p && p.athlete && p.athlete.id ? String(p.athlete.id) : null;
           if (!aid) return;
           if (!map[aid]) map[aid] = { goals: 0, yellow: 0, red: 0, subIn: "", subOut: "" };
@@ -2044,9 +2405,7 @@
       }
       if (gi.attendance) rows.push(["Attendance", Number(gi.attendance).toLocaleString()]);
       const officials = gi.officials || [];
-      if (officials.length > 0 && officials[0].displayName) {
-        rows.push(["Referee", officials[0].displayName]);
-      }
+      if (officials.length > 0 && officials[0].displayName) rows.push(["Referee", officials[0].displayName]);
       if (rows.length === 0) return "";
       return `
         <div class="lu-section-title">Match Info</div>
@@ -2069,7 +2428,6 @@
       }
       const sum = counts.reduce((a, b) => a + b, 0);
       if (counts.length === 0 || sum !== outfield.length) {
-        // Smart default grouping by position (DF, MF, FW)
         const defs = [], mids = [], fwds = [];
         outfield.forEach((p) => {
           const pos = ((p.position && (p.position.abbreviation || p.position.name)) || "").toUpperCase();
@@ -2084,15 +2442,10 @@
         rows.push([gk]);
         return rows;
       }
-
-      // Slice outfield according to formation (e.g. 4-3-3 -> render FW top, MF mid, DF bottom, GK bottom)
       const lines = [];
       let cursor = 0;
-      counts.forEach((n) => {
-        lines.push(outfield.slice(cursor, cursor + n));
-        cursor += n;
-      });
-      lines.reverse(); // Forwards at the top, defenders closest to GK
+      counts.forEach((n) => { lines.push(outfield.slice(cursor, cursor + n)); cursor += n; });
+      lines.reverse();
       lines.push([gk]);
       return lines;
     }
@@ -2103,7 +2456,7 @@
         container.innerHTML = `
           <div class="empty-box liquid-glass-subtle">
             <h3>Lineups not announced yet</h3>
-            <p>Confirmed Starting XIs, formation, and substitute bench usually appear ~1 hour before kickoff—or check any finished match for full lineups.</p>
+            <p>Confirmed Starting XIs, formation, and substitute bench appear ~1 hour before kickoff—or tap either club at the top to inspect their full squad &amp; last game XI.</p>
           </div>
           ${buildMatchInfoHTML(summary)}`;
         return;
@@ -2126,6 +2479,8 @@
           return `<div class="pitch-row">${line.map((p) => {
             const ath = p.athlete || {};
             const aid = String(ath.id || "");
+            const fullName = ath.displayName || ath.shortName || "";
+            const direct = httpsUrl((ath.headshot && ath.headshot.href) || "");
             const ev = evMap[aid] || {};
             const jersey = p.jersey || ath.jersey || "•";
             let badgeHtml = "";
@@ -2135,8 +2490,15 @@
             else if (ev.subOut) badgeHtml = `<span class="pp-badge sub-out">↓</span>`;
             return `
               <div class="pitch-player">
-                <div class="pp-jersey${isGkRow ? " gk" : (isAway ? " away" : "")}">${escapeHtml(jersey)}${badgeHtml}</div>
-                <div class="pp-name">${escapeHtml(shortPlayerName(ath.displayName || ath.shortName || ""))}</div>
+                <div class="pp-jersey${isGkRow ? " gk" : (isAway ? " away" : "")}">
+                  <div class="pp-photo-clip">
+                    <img class="pp-photo" data-pphoto="1" data-aid="${escapeHtml(aid)}" data-pname="${escapeHtml(fullName)}" data-direct="${escapeHtml(direct)}" alt="" />
+                    <span class="pp-num-fallback">${escapeHtml(jersey)}</span>
+                  </div>
+                  <span class="pp-num-mini">${escapeHtml(jersey)}</span>
+                  ${badgeHtml}
+                </div>
+                <div class="pp-name">${escapeHtml(shortPlayerName(fullName))}</div>
               </div>`;
           }).join("")}</div>`;
         }).join("");
@@ -2144,6 +2506,8 @@
         const renderPlayerRow = (p) => {
           const ath = p.athlete || {};
           const aid = String(ath.id || "");
+          const fullName = ath.displayName || "Player";
+          const direct = httpsUrl((ath.headshot && ath.headshot.href) || "");
           const ev = evMap[aid] || {};
           const jersey = p.jersey || ath.jersey || "-";
           const pos = (p.position && (p.position.abbreviation || p.position.name)) || "";
@@ -2158,9 +2522,15 @@
           return `
             <div class="lu-row liquid-glass-subtle">
               <div class="lu-row-left">
-                <span class="lu-num">${escapeHtml(jersey)}</span>
+                <div class="lu-avatar">
+                  <div class="lu-avatar-clip">
+                    <img class="lu-avatar-img" data-pphoto="1" data-aid="${escapeHtml(aid)}" data-pname="${escapeHtml(fullName)}" data-direct="${escapeHtml(direct)}" alt="" />
+                    <span class="lu-num-txt">${escapeHtml(jersey)}</span>
+                  </div>
+                  <span class="lu-jersey-pill">${escapeHtml(jersey)}</span>
+                </div>
                 <div style="min-width:0;">
-                  <span class="lu-name">${escapeHtml(ath.displayName || "Player")}</span>
+                  <span class="lu-name">${escapeHtml(fullName)}</span>
                   ${pos ? `<span class="lu-pos">${escapeHtml(pos)}</span>` : ""}
                 </div>
               </div>
@@ -2204,11 +2574,10 @@
           ${buildMatchInfoHTML(summary)}
         `;
 
+        hydratePlayerPhotos(container);
         container.querySelectorAll(".lu-sw-btn").forEach((b) => {
           b.addEventListener("click", () => {
-            haptic(6);
-            activeIdx = Number(b.dataset.luidx);
-            drawTeam(activeIdx);
+            haptic(6); activeIdx = Number(b.dataset.luidx); drawTeam(activeIdx);
           });
         });
       };
@@ -2217,32 +2586,550 @@
     }
 
     async function openLastMatchForClub(club) {
-      if (!club.league || !club.espnId) {
-        return showToast("Last XI unavailable for custom clubs");
-      }
+      if (!club.league || !club.espnId) return showToast("Last XI unavailable for custom clubs");
       haptic(10);
       showToast(`Loading ${club.short || club.name}'s last game...`);
       try {
-        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${club.league}/teams/${club.espnId}/schedule`, {}, 8000);
-        if (!res.ok) throw new Error("Schedule error");
-        const data = await res.json();
-        const events = data.events || [];
-        const finished = events.filter((ev) => {
+        const compsToCheck = [club.league, "uefa.champions", "uefa.europa"].filter((v, i, a) => v && a.indexOf(v) === i);
+        const batches = await Promise.all(compsToCheck.map(async (lg) => {
+          try {
+            const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/teams/${club.espnId}/schedule`, {}, 7500);
+            if (!res.ok) return [];
+            const d = await res.json();
+            const lgObj = SCOREBOARD_LEAGUES.find(l => l.id === lg);
+            return (d.events || []).map(e => ({ ...e, _leagueId: lg, _leagueName: lgObj ? lgObj.name : lg }));
+          } catch { return []; }
+        }));
+        const finished = batches.flat().filter((ev) => {
           const st = ev.competitions && ev.competitions[0] && ev.competitions[0].status && ev.competitions[0].status.type;
           return st && st.state === "post";
         }).sort((a, b) => new Date(b.date) - new Date(a.date));
 
-        if (finished.length === 0) {
-          return showToast(`No recent finished match found for ${club.short || club.name}`);
-        }
-        const lastEv = finished[0];
-        const lgObj = SCOREBOARD_LEAGUES.find(l => l.id === club.league);
-        lastEv._leagueId = club.league;
-        lastEv._leagueName = lgObj ? lgObj.name : "Last Match";
-        openMatchCenter(lastEv);
+        if (finished.length === 0) return showToast(`No recent finished match found for ${club.short || club.name}`);
+        openMatchCenter(finished[0]);
       } catch {
         showToast("Couldn't load last match right now");
       }
+    }
+
+    /* =============================================
+       CLUBPULSE 9.0: FULL CLUB PROFILE HUB (Stats, League + UCL Matches, Squad + Photos, Tables)
+       ============================================= */
+    function resolveClubObject(partial) {
+      const all = getAllKnownClubs();
+      const hit = all.find(c =>
+        (partial.espnId && c.espnId && String(c.espnId) === String(partial.espnId)) ||
+        (partial.name && normKey(c.name) === normKey(partial.name))
+      );
+      if (hit) {
+        return {
+          ...hit,
+          logo: hit.logo || partial.logo || "",
+          espnId: hit.espnId || partial.espnId || "",
+          league: hit.league || (partial.league && !partial.league.startsWith("uefa.") ? partial.league : null)
+        };
+      }
+      return {
+        name: partial.name || partial.short || "Club",
+        short: partial.short || partial.name || "Club",
+        espnId: partial.espnId || "",
+        league: partial.league && !partial.league.startsWith("uefa.") ? partial.league : (partial.league || null),
+        color: partial.color || "#3b82f6",
+        logo: partial.logo || ""
+      };
+    }
+
+    function getClubOutcome(ev, espnId, clubName) {
+      const comp = ev.competitions && ev.competitions[0];
+      const comps = (comp && comp.competitors) || [];
+      const me = comps.find(c => (espnId && String(c.id || (c.team && c.team.id)) === String(espnId)) || normKey((c.team && c.team.displayName) || "") === normKey(clubName));
+      const opp = comps.find(c => c !== me);
+      if (!me || !opp) return null;
+      const ms = Number(me.score && me.score.value != null ? me.score.value : (me.score && me.score.displayValue != null ? me.score.displayValue : me.score));
+      const os = Number(opp.score && opp.score.value != null ? opp.score.value : (opp.score && opp.score.displayValue != null ? opp.score.displayValue : opp.score));
+      if (isNaN(ms) || isNaN(os)) return null;
+      return { res: ms > os ? "W" : (ms < os ? "L" : "D"), gf: ms, ga: os };
+    }
+
+    async function fetchClubFullBundle(club, forceRefresh = false) {
+      const cacheKey = `${club.league || "any"}_${club.espnId || normKey(club.name)}`;
+      if (!forceRefresh && clubDataCache[cacheKey] && (Date.now() - clubDataCache[cacheKey].ts < 120000)) {
+        return clubDataCache[cacheKey];
+      }
+
+      const domLeague = club.league && !club.league.startsWith("uefa.") ? club.league : null;
+      const schedLeagues = [];
+      if (domLeague) schedLeagues.push(domLeague);
+      schedLeagues.push("uefa.champions", "uefa.europa");
+
+      const fetchSched = async (lg, isFixture) => {
+        if (!club.espnId) return [];
+        try {
+          const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/teams/${club.espnId}/schedule${isFixture ? "?fixture=true" : ""}`;
+          const res = await fetchWithTimeout(url, {}, 8000);
+          if (!res.ok) return [];
+          const data = await res.json();
+          const lgObj = SCOREBOARD_LEAGUES.find(l => l.id === lg);
+          return (data.events || []).map(ev => ({
+            ...ev,
+            _leagueId: lg,
+            _leagueName: lgObj ? lgObj.name : lg,
+            _isUcl: lg === "uefa.champions",
+            _isUel: lg === "uefa.europa"
+          }));
+        } catch { return []; }
+      };
+
+      const fetchTeamInfo = async () => {
+        if (!club.espnId || !domLeague) return null;
+        try {
+          const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${domLeague}/teams/${club.espnId}`, {}, 7500);
+          return res.ok ? await res.json() : null;
+        } catch { return null; }
+      };
+
+      const fetchTeamStats = async () => {
+        if (!club.espnId || !domLeague) return null;
+        try {
+          const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${domLeague}/teams/${club.espnId}/statistics`, {}, 7500);
+          return res.ok ? await res.json() : null;
+        } catch { return null; }
+      };
+
+      const fetchRoster = async () => {
+        const lg = domLeague || "uefa.champions";
+        if (!club.espnId) return [];
+        try {
+          const res = await fetchWithTimeout(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/teams/${club.espnId}/roster`, {}, 8000);
+          if (!res.ok) return [];
+          const data = await res.json();
+          return data.athletes || [];
+        } catch { return []; }
+      };
+
+      const schedPromises = [];
+      schedLeagues.forEach(lg => {
+        schedPromises.push(fetchSched(lg, false));
+        schedPromises.push(fetchSched(lg, true));
+      });
+
+      const [teamInfo, teamStats, roster, domStandings, uclStandings, ...schedArrays] = await Promise.all([
+        fetchTeamInfo(),
+        fetchTeamStats(),
+        fetchRoster(),
+        domLeague ? fetchLeagueStandings(domLeague) : Promise.resolve([]),
+        fetchLeagueStandings("uefa.champions"),
+        ...schedPromises
+      ]);
+
+      // Deduplicate all events across league + UCL + UEL
+      const evMap = new Map();
+      schedArrays.flat().forEach((ev) => {
+        if (!ev || !ev.id) return;
+        const existing = evMap.get(ev.id);
+        if (!existing || (ev._isUcl && !existing._isUcl)) evMap.set(ev.id, ev);
+      });
+      const allEvents = Array.from(evMap.values());
+      const past = allEvents.filter(e => {
+        const st = e.competitions && e.competitions[0] && e.competitions[0].status && e.competitions[0].status.type;
+        return st && st.state === "post";
+      }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      const upcoming = allEvents.filter(e => {
+        const st = e.competitions && e.competitions[0] && e.competitions[0].status && e.competitions[0].status.type;
+        return !st || st.state !== "post";
+      }).sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      const bundle = { ts: Date.now(), teamInfo, teamStats, roster, domStandings, uclStandings, past, upcoming, allEvents };
+      clubDataCache[cacheKey] = bundle;
+      return bundle;
+    }
+
+    async function openClubProfile(clubInput, forceRefresh = false) {
+      const club = resolveClubObject(clubInput);
+      haptic(10);
+      activeClubProfile = club;
+      activeClubProfileTab = "stats";
+      clubProfileTitle.textContent = club.short || club.name;
+      clubProfileSheet.classList.add("open");
+      clubProfileSheet.setAttribute("aria-hidden", "false");
+      clubProfileBody.scrollTop = 0;
+      if (!(history.state && history.state.overlay === "clubprofile")) {
+        try { history.pushState({ overlay: "clubprofile" }, ""); } catch {}
+      }
+
+      if (!club.espnId) {
+        clubProfileBody.innerHTML = `<div class="empty-box liquid-glass-subtle"><h3>Custom Club</h3><p>Live deep statistics, UCL schedule, and squad rosters require a supported league club. You can still follow <strong>${escapeHtml(club.name)}</strong> for instant club news.</p></div>`;
+        return;
+      }
+
+      clubProfileBody.innerHTML = `<div class="skel-card" style="height:148px"></div><div class="skel-card"></div><div class="skel-card"></div>`;
+
+      const bundle = await fetchClubFullBundle(club, forceRefresh);
+      if (!activeClubProfile || normKey(activeClubProfile.name) !== normKey(club.name)) return;
+      renderClubProfileUI(club, bundle);
+    }
+
+    function closeClubProfile(fromPop = false) {
+      if (!clubProfileSheet.classList.contains("open")) return;
+      clubProfileSheet.classList.remove("open");
+      clubProfileSheet.setAttribute("aria-hidden", "true");
+      activeClubProfile = null;
+      if (!fromPop && history.state && history.state.overlay === "clubprofile") {
+        try { history.back(); } catch {}
+      }
+    }
+
+    function renderClubProfileUI(club, bundle) {
+      const domLeagueObj = SCOREBOARD_LEAGUES.find(l => l.id === club.league);
+      const standingEntry = (bundle.domStandings || []).find(e => e.team && String(e.team.id) === String(club.espnId));
+      const uclEntry = (bundle.uclStandings || []).find(e => e.team && String(e.team.id) === String(club.espnId));
+      const standingSummary = (bundle.teamInfo && bundle.teamInfo.team && bundle.teamInfo.team.standingSummary)
+        || (standingEntry ? `#${getStatVal(standingEntry, ["rank"])} in ${domLeagueObj ? domLeagueObj.name : "League"}` : (domLeagueObj ? domLeagueObj.name : "Club Hub"));
+
+      const last5 = bundle.past.slice(0, 5).map(ev => getClubOutcome(ev, club.espnId, club.name)).filter(Boolean);
+      const uclCount = bundle.allEvents.filter(e => e._isUcl).length;
+      const followed = isFollowed(club.name);
+
+      clubProfileBody.innerHTML = `
+        <div class="cp-hero liquid-glass">
+          <div class="cp-top">
+            ${club.logo ? `<img class="cp-crest" src="${escapeHtml(httpsUrl(club.logo))}" alt="" onerror="this.remove()" />` : `<div class="fc-crest-fb" style="width:54px;height:54px;font-size:1rem;">${escapeHtml(getInitials(club.name))}</div>`}
+            <div style="flex:1; min-width:0;">
+              <div class="cp-title">${escapeHtml(club.name)}</div>
+              <div class="cp-sub">${escapeHtml(standingSummary)}${uclEntry ? ` · 🏆 #${escapeHtml(getStatVal(uclEntry, ["rank"]))} UCL` : ""}</div>
+            </div>
+          </div>
+          <div class="cp-actions">
+            <button class="cp-btn${followed ? " active" : ""}" id="cpFollowBtn">${followed ? "✓ Following" : "+ Follow Club"}</button>
+            ${followed ? `<button class="cp-btn" id="cpAlertsBtn">🔔 Alerts (${countActiveAlerts(club.name)}/6)</button>` : ""}
+            <button class="cp-btn" id="cpNewsBtn">📰 Club News</button>
+          </div>
+          ${last5.length > 0 ? `
+            <div class="cp-form-row">
+              <span style="font-size:0.72rem;font-weight:700;color:var(--muted);">Last ${last5.length} (All Comps)</span>
+              <div class="form-dots">${last5.map(o => `<span class="form-dot form-${o.res}">${o.res}</span>`).join("")}</div>
+            </div>` : ""}
+        </div>
+
+        <div class="mc-tabs mc-tabs-4 liquid-glass" id="cpTabs">
+          <button class="seg-btn${activeClubProfileTab === "stats" ? " active" : ""}" data-cptab="stats">Stats</button>
+          <button class="seg-btn${activeClubProfileTab === "matches" ? " active" : ""}" data-cptab="matches">Matches${uclCount > 0 ? " · UCL" : ""}</button>
+          <button class="seg-btn${activeClubProfileTab === "squad" ? " active" : ""}" data-cptab="squad">Squad</button>
+          <button class="seg-btn${activeClubProfileTab === "table" ? " active" : ""}" data-cptab="table">Table</button>
+        </div>
+
+        <div id="cpTabContent"></div>
+      `;
+
+      document.getElementById("cpFollowBtn").addEventListener("click", () => {
+        toggleFollowClub(club);
+        renderClubProfileUI(club, bundle);
+      });
+      const alertsBtn = document.getElementById("cpAlertsBtn");
+      if (alertsBtn) alertsBtn.addEventListener("click", () => openClubNotifSheet(club));
+      document.getElementById("cpNewsBtn").addEventListener("click", () => {
+        selectActiveClub(club);
+        closeClubProfile(false);
+        switchView("feed");
+      });
+
+      const tabBody = document.getElementById("cpTabContent");
+      const drawTab = (tab) => {
+        activeClubProfileTab = tab;
+        if (tab === "stats") renderClubStatsTab(tabBody, club, bundle, standingEntry, uclEntry);
+        else if (tab === "matches") renderClubMatchesTab(tabBody, club, bundle);
+        else if (tab === "squad") renderClubSquadTab(tabBody, club, bundle);
+        else renderClubTablesTab(tabBody, club, bundle, uclEntry);
+      };
+
+      document.getElementById("cpTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
+        haptic(6);
+        document.querySelectorAll("#cpTabs .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        drawTab(btn.dataset.cptab);
+      });
+
+      drawTab(activeClubProfileTab);
+    }
+
+    function renderClubStatsTab(container, club, bundle, standingEntry, uclEntry) {
+      let html = "";
+
+      // Next Match Banner
+      if (bundle.upcoming.length > 0) {
+        const nextEv = bundle.upcoming[0];
+        html += `<div class="lu-section-title">Next Match</div><div id="cpNextMatchHost"></div>`;
+      }
+
+      // League Season KPIs
+      if (standingEntry) {
+        const gp = Number(getStatVal(standingEntry, ["gamesPlayed", "GP"], 0)) || 0;
+        const w = Number(getStatVal(standingEntry, ["wins", "W"], 0)) || 0;
+        const d = Number(getStatVal(standingEntry, ["ties", "D"], 0)) || 0;
+        const l = Number(getStatVal(standingEntry, ["losses", "L"], 0)) || 0;
+        const gf = Number(getStatVal(standingEntry, ["pointsFor", "F"], 0)) || 0;
+        const ga = Number(getStatVal(standingEntry, ["pointsAgainst", "A"], 0)) || 0;
+        const gd = getStatVal(standingEntry, ["pointDifferential", "GD"], "0");
+        const pts = getStatVal(standingEntry, ["points", "P"], "0");
+        const rank = getStatVal(standingEntry, ["rank"], "-");
+        const winPct = gp > 0 ? Math.round((w / gp) * 100) + "%" : "-";
+        const ppg = gp > 0 ? (Number(pts) / gp).toFixed(2) : "-";
+        const gpg = gp > 0 ? (gf / gp).toFixed(2) : "-";
+        const cpg = gp > 0 ? (ga / gp).toFixed(2) : "-";
+
+        html += `
+          <div class="lu-section-title">League Season Stats</div>
+          <div class="kpi-grid">
+            <div class="kpi-box liquid-glass-subtle"><div class="kpi-val">#${escapeHtml(rank)}</div><div class="kpi-lbl">Rank</div></div>
+            <div class="kpi-box liquid-glass-subtle"><div class="kpi-val">${escapeHtml(pts)}</div><div class="kpi-lbl">Points</div></div>
+            <div class="kpi-box liquid-glass-subtle"><div class="kpi-val">${escapeHtml(winPct)}</div><div class="kpi-lbl">Win Rate</div></div>
+            <div class="kpi-box liquid-glass-subtle"><div class="kpi-val">${escapeHtml(gf)}</div><div class="kpi-lbl">Goals For</div></div>
+            <div class="kpi-box liquid-glass-subtle"><div class="kpi-val">${escapeHtml(ga)}</div><div class="kpi-lbl">Conceded</div></div>
+            <div class="kpi-box liquid-glass-subtle"><div class="kpi-val">${escapeHtml(gd)}</div><div class="kpi-lbl">Goal Diff</div></div>
+          </div>
+          <div class="info-card liquid-glass-subtle">
+            <div class="info-row"><span class="info-k">Record (W - D - L)</span><span class="info-v">${w}W · ${d}D · ${l}L (${gp} played)</span></div>
+            <div class="info-row"><span class="info-k">Points Per Game</span><span class="info-v">${ppg}</span></div>
+            <div class="info-row"><span class="info-k">Goals Scored / Game</span><span class="info-v">${gpg}</span></div>
+            <div class="info-row"><span class="info-k">Goals Conceded / Game</span><span class="info-v">${cpg}</span></div>
+          </div>`;
+      }
+
+      // Champions League Season Snapshot (if participating)
+      if (uclEntry) {
+        const ugp = getStatVal(uclEntry, ["gamesPlayed", "GP"]);
+        const uw = getStatVal(uclEntry, ["wins", "W"]);
+        const ud = getStatVal(uclEntry, ["ties", "D"]);
+        const ul = getStatVal(uclEntry, ["losses", "L"]);
+        const ugf = getStatVal(uclEntry, ["pointsFor", "F"]);
+        const uga = getStatVal(uclEntry, ["pointsAgainst", "A"]);
+        const upts = getStatVal(uclEntry, ["points", "P"]);
+        const urank = getStatVal(uclEntry, ["rank"]);
+        html += `
+          <div class="lu-section-title">🏆 Champions League Stats</div>
+          <div class="info-card liquid-glass-subtle">
+            <div class="info-row"><span class="info-k">UCL League Phase Rank</span><span class="info-v">#${escapeHtml(urank)} (${escapeHtml(upts)} pts)</span></div>
+            <div class="info-row"><span class="info-k">UCL Record</span><span class="info-v">${escapeHtml(uw)}W · ${escapeHtml(ud)}D · ${escapeHtml(ul)}L (${escapeHtml(ugp)} played)</span></div>
+            <div class="info-row"><span class="info-k">UCL Goals For / Against</span><span class="info-v">${escapeHtml(ugf)} scored · ${escapeHtml(uga)} conceded</span></div>
+          </div>`;
+      }
+
+      // Recent Form Breakdown (All Competitions)
+      if (bundle.past.length > 0) {
+        const recent = bundle.past.slice(0, 10).map(ev => getClubOutcome(ev, club.espnId, club.name)).filter(Boolean);
+        const cleanSheets = recent.filter(r => r.ga === 0).length;
+        const failedScore = recent.filter(r => r.gf === 0).length;
+        const totalGF = recent.reduce((a, b) => a + b.gf, 0);
+        const totalGA = recent.reduce((a, b) => a + b.ga, 0);
+        html += `
+          <div class="lu-section-title">Last ${recent.length} Matches Breakdown (All Comps)</div>
+          <div class="info-card liquid-glass-subtle">
+            <div class="info-row"><span class="info-k">Goals Scored / Conceded</span><span class="info-v">${totalGF} GF · ${totalGA} GA</span></div>
+            <div class="info-row"><span class="info-k">Clean Sheets</span><span class="info-v">${cleanSheets} / ${recent.length}</span></div>
+            <div class="info-row"><span class="info-k">Scored in Match</span><span class="info-v">${recent.length - failedScore} / ${recent.length}</span></div>
+          </div>`;
+      }
+
+      // Extra ESPN Team Statistics (if API returns categories)
+      const statCats = (bundle.teamStats && bundle.teamStats.results && bundle.teamStats.results.stats && bundle.teamStats.results.stats.categories)
+        || (bundle.teamStats && bundle.teamStats.splits && bundle.teamStats.splits.categories) || [];
+      if (statCats.length > 0) {
+        const extraRows = [];
+        statCats.forEach(cat => {
+          (cat.stats || []).slice(0, 4).forEach(st => {
+            if (st.displayName && st.displayValue != null) extraRows.push([st.displayName, st.displayValue]);
+          });
+        });
+        if (extraRows.length > 0) {
+          html += `
+            <div class="lu-section-title">Advanced Team Metrics</div>
+            <div class="info-card liquid-glass-subtle">
+              ${extraRows.slice(0, 10).map(([k, v]) => `<div class="info-row"><span class="info-k">${escapeHtml(k)}</span><span class="info-v">${escapeHtml(v)}</span></div>`).join("")}
+            </div>`;
+        }
+      }
+
+      if (!html) {
+        html = `<div class="empty-box liquid-glass-subtle"><h3>Season stats unavailable</h3><p>Check the Matches or Squad tab for live fixtures and roster details.</p></div>`;
+      }
+      container.innerHTML = html;
+
+      const nextHost = document.getElementById("cpNextMatchHost");
+      if (nextHost && bundle.upcoming.length > 0) {
+        nextHost.appendChild(buildClubMatchCardEl(bundle.upcoming[0], club));
+      }
+    }
+
+    function buildClubMatchCardEl(ev, club) {
+      const comp = ev.competitions && ev.competitions[0];
+      const comps = (comp && comp.competitors) || [];
+      const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+      const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+      const st = (comp && comp.status && comp.status.type) || {};
+      const isLive = st.state === "in", isPost = st.state === "post";
+      const dt = ev.date ? new Date(ev.date) : null;
+      const dateStr = dt && !isNaN(dt) ? dt.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }) : "";
+
+      const hLogo = httpsUrl((home.team && home.team.logo) || (home.team && home.team.logos && home.team.logos[0] && home.team.logos[0].href) || "");
+      const aLogo = httpsUrl((away.team && away.team.logo) || (away.team && away.team.logos && away.team.logos[0] && away.team.logos[0].href) || "");
+      const hName = (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Home";
+      const aName = (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Away";
+
+      const compClass = ev._isUcl ? " ucl" : (ev._isUel ? " uel" : "");
+      const compLabel = ev._isUcl ? "🏆 Champions League" : (ev._isUel ? "🌍 Europa League" : (ev._leagueName || "League"));
+      const outcome = isPost ? getClubOutcome(ev, club.espnId, club.name) : null;
+
+      let centerHtml = "";
+      if (isLive || isPost) {
+        const hs = (home.score && home.score.displayValue != null) ? home.score.displayValue : (home.score ?? "0");
+        const as = (away.score && away.score.displayValue != null) ? away.score.displayValue : (away.score ?? "0");
+        centerHtml = `<div class="fm-score">${escapeHtml(hs)} - ${escapeHtml(as)}</div><div class="fm-status${isLive ? " live" : ""}">${escapeHtml(st.shortDetail || (isLive ? "LIVE" : "FT"))}</div>`;
+      } else {
+        centerHtml = `<div class="fm-time">${escapeHtml(dt && !isNaN(dt) ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "TBD")}</div>`;
+      }
+
+      const card = document.createElement("div");
+      card.className = "cp-match-card liquid-glass-subtle";
+      card.innerHTML = `
+        <div class="cp-match-top">
+          <span class="comp-pill${compClass}">${escapeHtml(compLabel)}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span>${escapeHtml(dateStr)}</span>
+            ${outcome ? `<span class="form-dot form-${outcome.res}" style="width:20px;height:20px;font-size:0.62rem;">${outcome.res}</span>` : ""}
+          </div>
+        </div>
+        <div class="fm-match-row" style="padding:4px 0; border-bottom:none;">
+          <div class="fm-team home"><span class="fm-team-name">${escapeHtml(hName)}</span>${hLogo ? `<img class="fm-crest" src="${escapeHtml(hLogo)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</div>
+          <div class="fm-center">${centerHtml}</div>
+          <div class="fm-team away">${aLogo ? `<img class="fm-crest" src="${escapeHtml(aLogo)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}<span class="fm-team-name">${escapeHtml(aName)}</span></div>
+        </div>`;
+      card.addEventListener("click", () => {
+        openMatchCenter(ev);
+      });
+      return card;
+    }
+
+    function renderClubMatchesTab(container, club, bundle) {
+      let filter = "all";
+      const uclEvents = bundle.allEvents.filter(e => e._isUcl);
+
+      const draw = () => {
+        let items = [];
+        if (filter === "ucl") items = uclEvents.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+        else if (filter === "league") items = bundle.allEvents.filter(e => !e._isUcl && !e._isUel).sort((a, b) => new Date(b.date) - new Date(a.date));
+        else if (filter === "upcoming") items = bundle.upcoming.slice(0, 18);
+        else if (filter === "results") items = bundle.past.slice(0, 18);
+        else items = [...bundle.upcoming.slice(0, 5), ...bundle.past.slice(0, 14)];
+
+        container.innerHTML = `
+          <div class="cp-filter-row" id="cpMatchFilters">
+            <button class="cp-fchip${filter === "all" ? " active" : ""}" data-mf="all">All</button>
+            <button class="cp-fchip${filter === "ucl" ? " active" : ""}" data-mf="ucl">🏆 UCL (${uclEvents.length})</button>
+            <button class="cp-fchip${filter === "results" ? " active" : ""}" data-mf="results">Last Matches</button>
+            <button class="cp-fchip${filter === "upcoming" ? " active" : ""}" data-mf="upcoming">Upcoming</button>
+            <button class="cp-fchip${filter === "league" ? " active" : ""}" data-mf="league">League</button>
+          </div>
+          <div id="cpMatchListHost"></div>`;
+
+        const host = document.getElementById("cpMatchListHost");
+        if (items.length === 0) {
+          host.innerHTML = `<div class="empty-box liquid-glass-subtle"><h3>No matches in this filter</h3><p>${filter === "ucl" ? `${escapeHtml(club.short || club.name)} has no Champions League fixtures listed this season.` : "Try switching to another filter above."}</p></div>`;
+        } else {
+          items.forEach(ev => host.appendChild(buildClubMatchCardEl(ev, club)));
+        }
+
+        document.getElementById("cpMatchFilters").addEventListener("click", (e) => {
+          const btn = e.target.closest(".cp-fchip"); if (!btn) return;
+          haptic(6); filter = btn.dataset.mf; draw();
+        });
+      };
+
+      draw();
+    }
+
+    function renderClubSquadTab(container, club, bundle) {
+      const roster = bundle.roster || [];
+      if (roster.length === 0) {
+        container.innerHTML = `<div class="empty-box liquid-glass-subtle"><h3>Squad unavailable</h3><p>Roster details couldn't be loaded for ${escapeHtml(club.name)} right now.</p></div>`;
+        return;
+      }
+
+      const groups = { Goalkeepers: [], Defenders: [], Midfielders: [], Forwards: [] };
+      roster.forEach((p) => {
+        const pos = ((p.position && (p.position.name || p.position.abbreviation)) || "").toLowerCase();
+        if (pos.includes("goal") || pos === "g" || pos === "gk") groups.Goalkeepers.push(p);
+        else if (pos.includes("def") || pos.includes("back") || pos === "d") groups.Defenders.push(p);
+        else if (pos.includes("forw") || pos.includes("strik") || pos.includes("wing") || pos === "f") groups.Forwards.push(p);
+        else groups.Midfielders.push(p);
+      });
+
+      let html = "";
+      Object.entries(groups).forEach(([gName, players]) => {
+        if (players.length === 0) return;
+        html += `<div class="lu-section-title">${gName} (${players.length})</div><div class="lu-list">`;
+        players.forEach((p) => {
+          const aid = String(p.id || "");
+          const fullName = p.displayName || p.fullName || "Player";
+          const direct = httpsUrl((p.headshot && p.headshot.href) || "");
+          const jersey = p.jersey || "-";
+          const metaParts = [];
+          if (p.age) metaParts.push(`Age ${p.age}`);
+          if (p.citizenship) metaParts.push(p.citizenship);
+          if (p.displayHeight) metaParts.push(p.displayHeight);
+          html += `
+            <div class="lu-row liquid-glass-subtle">
+              <div class="lu-row-left">
+                <div class="lu-avatar">
+                  <div class="lu-avatar-clip">
+                    <img class="lu-avatar-img" data-pphoto="1" data-aid="${escapeHtml(aid)}" data-pname="${escapeHtml(fullName)}" data-direct="${escapeHtml(direct)}" alt="" />
+                    <span class="lu-num-txt">${escapeHtml(jersey)}</span>
+                  </div>
+                  <span class="lu-jersey-pill">${escapeHtml(jersey)}</span>
+                </div>
+                <div style="min-width:0;">
+                  <div class="lu-name">${escapeHtml(fullName)}</div>
+                  ${metaParts.length ? `<div class="sq-meta">${escapeHtml(metaParts.join(" · "))}</div>` : ""}
+                </div>
+              </div>
+              <span class="lu-tag">${escapeHtml((p.position && p.position.abbreviation) || "")}</span>
+            </div>`;
+        });
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      hydratePlayerPhotos(container);
+    }
+
+    function renderClubTablesTab(container, club, bundle, uclEntry) {
+      let mode = (bundle.domStandings && bundle.domStandings.length > 0) ? "dom" : "ucl";
+      const hasUcl = Boolean(uclEntry) || (bundle.uclStandings && bundle.uclStandings.length > 0 && bundle.allEvents.some(e => e._isUcl));
+
+      const draw = () => {
+        const domObj = SCOREBOARD_LEAGUES.find(l => l.id === club.league);
+        container.innerHTML = `
+          ${hasUcl ? `
+            <div class="cp-filter-row" id="cpTableSwitch">
+              <button class="cp-fchip${mode === "dom" ? " active" : ""}" data-tm="dom">${escapeHtml(domObj ? domObj.name : "League Table")}</button>
+              <button class="cp-fchip${mode === "ucl" ? " active" : ""}" data-tm="ucl">🏆 Champions League</button>
+            </div>` : ""}
+          <div id="cpTableHost"></div>`;
+        const host = document.getElementById("cpTableHost");
+        const entries = mode === "ucl" ? bundle.uclStandings : bundle.domStandings;
+        const lgId = mode === "ucl" ? "uefa.champions" : club.league;
+        host.appendChild(buildStandingsCardEl(entries, [String(club.espnId || "")], lgId));
+
+        const sw = document.getElementById("cpTableSwitch");
+        if (sw) {
+          sw.addEventListener("click", (e) => {
+            const btn = e.target.closest(".cp-fchip"); if (!btn) return;
+            haptic(6); mode = btn.dataset.tm; draw();
+          });
+        }
+      };
+      draw();
     }
 
     async function fetchLeagueStandings(leagueId) {
@@ -2262,7 +3149,7 @@
       return fb;
     }
 
-    function buildStandingsCardEl(entries, highlightIds = []) {
+    function buildStandingsCardEl(entries, highlightIds = [], leagueId = null) {
       if (!entries || entries.length === 0) {
         const div = document.createElement("div"); div.className = "empty-box liquid-glass-subtle";
         div.innerHTML = `<h3>Standings unavailable</h3><p>League table is not available for this competition right now.</p>`; return div;
@@ -2279,6 +3166,17 @@
         const logo = httpsUrl((team.logos && team.logos[0] && team.logos[0].href) || "");
         const tr = document.createElement("tr"); if (isHi) tr.className = "my-club-row";
         tr.innerHTML = `<td class="rank-cell">${noteColor ? `<span class="zone-bar" style="background:${escapeHtml(noteColor)}"></span>` : ""}${escapeHtml(rank)}</td><td><div class="team-cell">${logo ? `<img src="${escapeHtml(logo)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}<span>${escapeHtml(team.shortDisplayName || team.displayName || "Team")}</span></div></td><td class="num">${escapeHtml(gp)}</td><td class="num">${escapeHtml(gd)}</td><td class="num pts-cell">${escapeHtml(pts)}</td>`;
+        tr.addEventListener("click", () => {
+          closeMatchSheet(false);
+          openClubProfile({
+            name: team.displayName || team.shortDisplayName || "Club",
+            short: team.shortDisplayName || team.displayName || "Club",
+            espnId: tid,
+            league: leagueId && !leagueId.startsWith("uefa.") ? leagueId : null,
+            logo,
+            color: team.color ? "#" + String(team.color).replace("#", "") : ""
+          });
+        });
         tbody.appendChild(tr);
       });
       card.appendChild(table); return card;
@@ -2288,7 +3186,7 @@
       haptic(8); matchSheetTitle.textContent = `${leagueName} Table`; openMatchSheetOverlay();
       matchSheetBody.innerHTML = `<div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>`;
       const entries = await fetchLeagueStandings(leagueId);
-      matchSheetBody.innerHTML = ""; matchSheetBody.appendChild(buildStandingsCardEl(entries));
+      matchSheetBody.innerHTML = ""; matchSheetBody.appendChild(buildStandingsCardEl(entries, [], leagueId));
     }
 
     function openMatchSheetOverlay() {
@@ -2297,6 +3195,8 @@
     }
     function closeMatchSheet(fromPop = false) {
       if (!matchSheet.classList.contains("open")) return;
+      clearInterval(activeMatchCenterPoll);
+      activeMatchCenterEvent = null;
       matchSheet.classList.remove("open"); matchSheet.setAttribute("aria-hidden", "true");
       if (!fromPop && history.state && history.state.overlay === "matchsheet") { try { history.back(); } catch {} }
     }
@@ -2611,8 +3511,26 @@
       if (readerOverlay.classList.contains("open")) closeReader(true);
       else if (clubNotifSheet.classList.contains("open")) closeClubNotifSheet(true);
       else if (matchSheet.classList.contains("open")) closeMatchSheet(true);
+      else if (clubProfileSheet.classList.contains("open")) closeClubProfile(true);
       else if (settingsOverlay.classList.contains("open")) closeSettings(true);
     });
+
+    // Automatic refresh whenever returning to the app on Android
+    const handleAutoResumeSync = () => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastAutoSyncTs < 40000) return;
+      lastAutoSyncTs = Date.now();
+      standingsCache = {};
+      if (selectedDateOffset === 0) loadMatchesForOffset(0, true);
+      if (newsLoadedOnce) loadClubFeed(true);
+      if (clubProfileSheet.classList.contains("open") && activeClubProfile) {
+        fetchClubFullBundle(activeClubProfile, true).then(b => {
+          if (clubProfileSheet.classList.contains("open") && activeClubProfile) renderClubProfileUI(activeClubProfile, b);
+        });
+      }
+    };
+    document.addEventListener("visibilitychange", handleAutoResumeSync);
+    window.addEventListener("focus", handleAutoResumeSync);
     readerScroll.addEventListener("scroll", () => { const max = readerScroll.scrollHeight - readerScroll.clientHeight; readerProgress.style.width = (max > 0 ? Math.min(100, (readerScroll.scrollTop / max) * 100) : 0) + "%"; });
     let swipeStartX = 0, swipeStartY = 0;
     readerOverlay.addEventListener("touchstart", (e) => { swipeStartX = e.touches[0].clientX; swipeStartY = e.touches[0].clientY; }, { passive: true });
@@ -2719,7 +3637,7 @@
 
         const left = document.createElement("div");
         left.className = "fc-left";
-        left.title = "Tap to set as primary club theme";
+        left.title = "Tap to open club stats, UCL matches & squad";
         left.innerHTML = `
           ${club.logo ? `<img class="fc-crest" src="${escapeHtml(httpsUrl(club.logo))}" alt="" onerror="this.remove()" />` : `<div class="fc-crest-fb">${escapeHtml(getInitials(club.name))}</div>`}
           <div class="fc-info">
@@ -2727,12 +3645,19 @@
               <span class="fc-name">${escapeHtml(club.name)}</span>
               ${isPrimary ? '<span class="fc-primary-tag">Primary</span>' : ''}
             </div>
-            <div class="fc-sub">${escapeHtml(describeAlerts(club.name))}</div>
+            <div class="fc-sub">Tap for Stats &amp; UCL · ${escapeHtml(describeAlerts(club.name))}</div>
           </div>`;
-        left.addEventListener("click", () => setPrimaryClub(club));
+        left.addEventListener("click", () => openClubProfile(club));
 
         const actions = document.createElement("div");
         actions.className = "fc-actions";
+
+        const starBtn = document.createElement("button");
+        starBtn.className = "fc-star-btn" + (isPrimary ? " active" : "");
+        starBtn.title = "Set as Primary club theme";
+        starBtn.textContent = isPrimary ? "★" : "☆";
+        starBtn.addEventListener("click", (e) => { e.stopPropagation(); setPrimaryClub(club); });
+        actions.appendChild(starBtn);
 
         if (club.league && club.espnId) {
           const xiBtn = document.createElement("button");
@@ -2959,6 +3884,7 @@
     document.getElementById("settingsCloseBtn").addEventListener("click", () => { haptic(8); closeSettings(false); });
     document.getElementById("matchSheetCloseBtn").addEventListener("click", () => { haptic(8); closeMatchSheet(false); });
     document.getElementById("clubNotifCloseBtn").addEventListener("click", () => { haptic(8); closeClubNotifSheet(false); });
+    document.getElementById("clubProfileCloseBtn").addEventListener("click", () => { haptic(8); closeClubProfile(false); });
 
     liveFilterBtn.addEventListener("click", () => {
       haptic(8); liveOnlyFilter = !liveOnlyFilter; liveFilterBtn.classList.toggle("active", liveOnlyFilter);
