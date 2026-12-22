@@ -1727,7 +1727,11 @@
 
         <div class="st-group-title">Notifications, Touch &amp; Reader</div>
         <div class="st-group">
-          <div class="st-row"><div><div class="st-label">Breaking News Alerts</div><div class="st-desc">Alert when new club stories arrive</div></div><label class="toggle"><input type="checkbox" id="optNotify" /><span class="toggle-track"></span></label></div>
+          <div class="st-row"><div><div class="st-label">Club &amp; Match Alerts</div><div class="st-desc">Allow notifications for live scores &amp; club news</div></div><label class="toggle"><input type="checkbox" id="optNotify" /><span class="toggle-track"></span></label></div>
+          <div class="st-row">
+            <div><div class="st-label">Background Worker Sync</div><div class="st-desc" id="bgSyncStatusDesc">Checking Android Periodic Background Sync...</div></div>
+            <button type="button" class="choice-chip" id="testBgNotifBtn" style="flex:0 0 auto;min-width:auto;padding:7px 12px;">Test Icon</button>
+          </div>
           <div class="st-row"><div><div class="st-label">Haptic Vibration</div><div class="st-desc">Subtle tactile feedback on tabs &amp; pulls</div></div><label class="toggle"><input type="checkbox" id="optHaptics" checked /><span class="toggle-track"></span></label></div>
           <div class="st-row col"><div class="st-label">Default Article Reader Theme</div><div class="choice-row" id="readerThemeChoices"><button class="choice-chip" data-rtheme="dark">Dark</button><button class="choice-chip" data-rtheme="amoled">AMOLED</button><button class="choice-chip" data-rtheme="sepia">Warm Sepia</button></div></div>
           <div class="st-row col"><div class="slider-head"><span class="st-label">Audio Listen Speed</span><span class="st-val" id="valTtsRate">1.0x</span></div><input class="st-range" type="range" id="optTtsRate" min="0.8" max="1.4" step="0.1" /></div>
@@ -2001,6 +2005,7 @@
       const k = normKey(clubName);
       clubAlertsMap[k] = { ...getClubAlerts(clubName), ...patch };
       saveJSON("cp7_club_alerts", clubAlertsMap);
+      syncStateToServiceWorker();
     }
 
     function countActiveAlerts(clubName) {
@@ -2032,9 +2037,10 @@
           if (reg && typeof reg.showNotification === "function") {
             await reg.showNotification(title, {
               body,
-              icon: iconUrl || "icon-192.png",
-              badge: "icon-192.png",
-              vibrate: [120, 60, 120]
+              icon: iconUrl || "./icon-192.png",
+              badge: "./badge-96.png",
+              vibrate: [120, 60, 120],
+              data: { url: "./" }
             });
             return true;
           }
@@ -2064,7 +2070,66 @@
       notificationsOn = perm === "granted";
       setLS("cp2_notify", String(notificationsOn));
       syncSettingsUI();
+      if (notificationsOn) {
+        registerPeriodicBgSync();
+        syncStateToServiceWorker();
+      }
       return notificationsOn;
+    }
+
+    async function syncStateToServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const worker = reg.active || navigator.serviceWorker.controller;
+        if (worker) {
+          worker.postMessage({
+            type: "SYNC_STATE",
+            followedClubs,
+            clubAlertsMap,
+            liveMatchSnapshot,
+            seenIds: Array.from(seenIds).slice(-240),
+            notificationsOn: Boolean(notificationsOn && "Notification" in window && Notification.permission === "granted")
+          });
+        }
+      } catch {}
+    }
+
+    async function registerPeriodicBgSync() {
+      const statusEl = document.getElementById("bgSyncStatusDesc");
+      if (!("serviceWorker" in navigator)) {
+        if (statusEl) statusEl.textContent = "Service Worker unavailable on this browser";
+        return false;
+      }
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        if ("periodicSync" in reg) {
+          const permStatus = await navigator.permissions.query({ name: "periodic-background-sync" }).catch(() => ({ state: "prompt" }));
+          if (permStatus.state === "granted") {
+            await reg.periodicSync.register("clubpulse-bg-sync", { minInterval: 15 * 60 * 1000 });
+            if (statusEl) statusEl.textContent = "Active (Android wakes worker periodically when installed)";
+            return true;
+          } else {
+            // Still attempt register in case Chrome allows installed PWA
+            try {
+              await reg.periodicSync.register("clubpulse-bg-sync", { minInterval: 15 * 60 * 1000 });
+              if (statusEl) statusEl.textContent = "Registered (runs while installed as Home Screen app)";
+              return true;
+            } catch {
+              if (statusEl) statusEl.textContent = "Install to Home Screen & set Battery to Unrestricted";
+              return false;
+            }
+          }
+        }
+        if ("sync" in reg) {
+          await reg.sync.register("clubpulse-bg-sync").catch(() => {});
+        }
+        if (statusEl) statusEl.textContent = "Browser limits closed-app polling (install PWA in Chrome)";
+        return false;
+      } catch {
+        if (statusEl) statusEl.textContent = "Background sync blocked — check Android Battery settings";
+        return false;
+      }
     }
 
 
@@ -2704,7 +2769,7 @@
 
       const nonEmpty = results.filter(r => r.events.length > 0);
       dayMatchesCache[ymd] = nonEmpty;
-      if (offset === 0) checkLiveMatchNotifications(nonEmpty, silent);
+      if (offset === 0) { checkLiveMatchNotifications(nonEmpty, silent); syncStateToServiceWorker(); }
 
       if (offset === selectedDateOffset) {
         currentDayGroups = nonEmpty; renderMatchesList();
@@ -4879,6 +4944,7 @@
       }
       deduped.forEach(s => seenIds.add(s.id));
       saveJSON("cp2_seen", Array.from(seenIds).slice(-240));
+      syncStateToServiceWorker();
 
       if (deduped.length > 0) { currentStories = deduped; saveJSON(cacheKey, deduped.slice(0, 18).map(s => ({ ...s, bodyHtml: "" }))); }
       renderFeed(); refreshBtn.classList.remove("spinning");
@@ -5080,6 +5146,7 @@
       followedClubs.push(club);
       if (followedClubs.length > 12) followedClubs = followedClubs.slice(-12);
       saveJSON("cp2_followed", followedClubs);
+      syncStateToServiceWorker();
       if (!clubAlertsMap[normKey(club.name)]) {
         clubAlertsMap[normKey(club.name)] = { ...DEFAULT_CLUB_ALERTS };
         saveJSON("cp7_club_alerts", clubAlertsMap);
@@ -5097,6 +5164,7 @@
       const k = normKey(clubName);
       followedClubs = followedClubs.filter(c => normKey(c.name) !== k);
       saveJSON("cp2_followed", followedClubs);
+      syncStateToServiceWorker();
       if (normKey(activeClub.name) === k) {
         activeClub = followedClubs[0];
         saveJSON("cp2_active_club", activeClub);
@@ -5508,8 +5576,21 @@
     document.getElementById("optNotify").addEventListener("change", async (e) => {
       haptic(10);
       if (e.target.checked) { await requestNotifPermission(); }
-      else { notificationsOn = false; setLS("cp2_notify", "false"); }
+      else { notificationsOn = false; setLS("cp2_notify", "false"); syncStateToServiceWorker(); }
       syncSettingsUI();
+    });
+    document.getElementById("testBgNotifBtn").addEventListener("click", async () => {
+      haptic(10);
+      const ok = await requestNotifPermission();
+      if (!ok) return;
+      await registerPeriodicBgSync();
+      await syncStateToServiceWorker();
+      const sent = await sendAppNotification(
+        `${activeClub.short || activeClub.name} · Alerts Ready`,
+        "Transparent shield-pulse badge & background worker active!",
+        httpsUrl(activeClub.logo) || "./icon-192.png"
+      );
+      showToast(sent ? "Test notification sent!" : "Enable notifications in Android Settings");
     });
     document.getElementById("clearReadBtn").addEventListener("click", () => { haptic(10); readIds = new Set(); saveJSON("cp3_read", []); if (newsLoadedOnce) renderFeed(); showToast("Read history cleared"); });
     document.getElementById("clearCacheBtn").addEventListener("click", () => {
@@ -5584,7 +5665,7 @@
     document.getElementById("fontDownBtn").addEventListener("click", () => { haptic(6); readerFontSize = Math.max(15, readerFontSize - 1.5); applyFontSize(); });
     document.getElementById("fontUpBtn").addEventListener("click", () => { haptic(6); readerFontSize = Math.min(24, readerFontSize + 1.5); applyFontSize(); });
 
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").then(() => { syncStateToServiceWorker(); if (notificationsOn) registerPeriodicBgSync(); }).catch(() => {}); });
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById("installBtn");
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; if (installBtn) installBtn.style.display = "inline-flex"; });
