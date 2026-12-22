@@ -1321,6 +1321,30 @@
     }
     .ms-play-btn:active { transform: scale(0.93); }
 
+  
+    /* =============================================
+       CLUBPULSE 12.0: 24/7 CLOUD PUSH SERVER UI
+       ============================================= */
+    .push-input {
+      width: 100%; background: rgba(6, 9, 17, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px; padding: 10px 12px;
+      color: #fff; font-size: 0.82rem; font-family: inherit; outline: none;
+    }
+    .push-input:focus { border-color: var(--club); }
+    .push-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: var(--muted);
+    }
+    .push-status-pill.connected {
+      background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(74, 222, 128, 0.4); color: #86efac;
+    }
+    .push-status-pill.error {
+      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.4); color: #fca5a5;
+    }
+    .push-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
   </style>
 </head>
 <body>
@@ -1725,6 +1749,23 @@
           </div>
         </div>
 
+        <div class="st-group-title">24/7 Cloud Push (Closed-App Live Goals)</div>
+        <div class="st-group">
+          <div class="st-row col">
+            <div class="slider-head">
+              <span class="st-label">Cloudflare Worker URL</span>
+              <span class="push-status-pill" id="cloudPushPill">Not Connected</span>
+            </div>
+            <input type="url" class="push-input" id="cloudPushUrlInput" placeholder="https://clubpulse-push.yourname.workers.dev" autocomplete="off" spellcheck="false" />
+            <div class="st-desc" id="cloudPushDesc">Paste your free Cloudflare Worker URL to get instant goal &amp; news pushes even when ClubPulse is completely closed.</div>
+            <div class="push-btn-row">
+              <button type="button" class="primary-btn" id="cloudPushConnectBtn" style="padding:10px 12px;font-size:0.78rem;">Connect 24/7 Push</button>
+              <button type="button" class="subtle-btn" id="cloudPushTest5sBtn" style="padding:10px 12px;font-size:0.78rem;">Test Closed (5s)</button>
+            </div>
+            <button type="button" class="danger-btn" id="cloudPushDisconnectBtn" style="display:none;margin-top:2px;padding:9px;font-size:0.76rem;">Disconnect Cloud Push</button>
+          </div>
+        </div>
+
         <div class="st-group-title">Notifications, Touch &amp; Reader</div>
         <div class="st-group">
           <div class="st-row"><div><div class="st-label">Club &amp; Match Alerts</div><div class="st-desc">Allow notifications for live scores &amp; club news</div></div><label class="toggle"><input type="checkbox" id="optNotify" /><span class="toggle-track"></span></label></div>
@@ -1863,6 +1904,8 @@
     let readIds = new Set(loadJSON("cp3_read", []));
     let seenIds = new Set(loadJSON("cp2_seen", []));
     let notificationsOn = getLS("cp2_notify", "false") === "true";
+    let pushWorkerUrl = getLS("cp12_push_url", "");
+    let cloudPushConnected = getLS("cp12_push_connected", "false") === "true";
     let readerFontSize = Number(getLS("cp2_font", "18")) || 18;
 
     let currentView = "matches";
@@ -2077,22 +2120,234 @@
       return notificationsOn;
     }
 
+    let cloudSyncDebounce = null;
     async function syncStateToServiceWorker() {
-      if (!("serviceWorker" in navigator)) return;
+      if ("serviceWorker" in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          const worker = reg.active || navigator.serviceWorker.controller;
+          if (worker) {
+            worker.postMessage({
+              type: "SYNC_STATE",
+              followedClubs,
+              clubAlertsMap,
+              liveMatchSnapshot,
+              seenIds: Array.from(seenIds).slice(-240),
+              notificationsOn: Boolean(notificationsOn && "Notification" in window && Notification.permission === "granted"),
+              pushWorkerUrl: cloudPushConnected ? pushWorkerUrl : ""
+            });
+          }
+        } catch {}
+      }
+      // Also mirror followedClubs & per-club alert toggles to Cloudflare Worker if connected!
+      if (cloudPushConnected && pushWorkerUrl) {
+        clearTimeout(cloudSyncDebounce);
+        cloudSyncDebounce = setTimeout(() => syncClubsToCloudPush(), 600);
+      }
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = atob(base64);
+      const output = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i++) output[i] = rawData.charCodeAt(i);
+      return output;
+    }
+
+    function cleanWorkerUrl(raw) {
+      let u = String(raw || "").trim();
+      if (!u) return "";
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      return u.replace(/\/+$/, "");
+    }
+
+    function updateCloudPushUI(customMsg = "", isErr = false) {
+      const inp = document.getElementById("cloudPushUrlInput");
+      const pill = document.getElementById("cloudPushPill");
+      const desc = document.getElementById("cloudPushDesc");
+      const connBtn = document.getElementById("cloudPushConnectBtn");
+      const discBtn = document.getElementById("cloudPushDisconnectBtn");
+      if (!pill) return;
+      if (inp && document.activeElement !== inp) inp.value = pushWorkerUrl || "";
+      pill.classList.remove("connected", "error");
+      if (isErr) {
+        pill.classList.add("error");
+        pill.textContent = "Error";
+      } else if (cloudPushConnected && pushWorkerUrl) {
+        pill.classList.add("connected");
+        pill.textContent = "24/7 Active";
+      } else {
+        pill.textContent = "Not Connected";
+      }
+      if (connBtn) connBtn.textContent = (cloudPushConnected && pushWorkerUrl) ? "Re-Sync Push" : "Connect 24/7 Push";
+      if (discBtn) discBtn.style.display = (cloudPushConnected && pushWorkerUrl) ? "block" : "none";
+      if (customMsg && desc) {
+        desc.textContent = customMsg;
+      } else if (desc) {
+        desc.textContent = (cloudPushConnected && pushWorkerUrl)
+          ? `Connected! Syncing ${followedClubs.length} club${followedClubs.length === 1 ? "" : "s"} & your custom alert toggles 24/7.`
+          : "Paste your free Cloudflare Worker URL to get instant goal & news pushes even when ClubPulse is completely closed.";
+      }
+    }
+
+    async function syncClubsToCloudPush() {
+      if (!cloudPushConnected || !pushWorkerUrl || !("serviceWorker" in navigator)) return;
       try {
         const reg = await navigator.serviceWorker.ready;
-        const worker = reg.active || navigator.serviceWorker.controller;
-        if (worker) {
-          worker.postMessage({
-            type: "SYNC_STATE",
+        if (!reg.pushManager) return;
+        const sub = await reg.pushManager.getSubscription();
+        if (!sub) return;
+        await fetchWithTimeout(`${pushWorkerUrl}/subscribe`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subscription: sub.toJSON(),
             followedClubs,
-            clubAlertsMap,
-            liveMatchSnapshot,
-            seenIds: Array.from(seenIds).slice(-240),
-            notificationsOn: Boolean(notificationsOn && "Notification" in window && Notification.permission === "granted")
+            clubAlertsMap
+          })
+        }, 8000);
+      } catch {}
+    }
+
+    async function connectCloudPushServer(rawUrl) {
+      const base = cleanWorkerUrl(rawUrl);
+      if (!base) {
+        showToast("Paste your Cloudflare Worker URL first");
+        return false;
+      }
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        updateCloudPushUI("Web Push isn't supported in this browser. Open ClubPulse in Chrome on Android.", true);
+        return false;
+      }
+      const permOk = await requestNotifPermission();
+      if (!permOk) {
+        updateCloudPushUI("Notification permission is required first.", true);
+        return false;
+      }
+
+      pushWorkerUrl = base;
+      setLS("cp12_push_url", pushWorkerUrl);
+      updateCloudPushUI("Connecting to Cloudflare Worker...");
+
+      try {
+        // 1. Fetch auto-generated VAPID public key from Worker
+        const keyRes = await fetchWithTimeout(`${base}/vapid-public-key`, {}, 8500);
+        const keyData = await keyRes.json().catch(() => null);
+        if (!keyRes.ok || !keyData || !keyData.publicKey) {
+          const msg = (keyData && keyData.error) || `Worker returned HTTP ${keyRes.status}. Check URL & CLUBPULSE_KV binding.`;
+          cloudPushConnected = false;
+          setLS("cp12_push_connected", "false");
+          updateCloudPushUI(msg, true);
+          return false;
+        }
+
+        // 2. Subscribe phone via Chrome's PushManager (FCM)
+        const reg = await navigator.serviceWorker.ready;
+        const appServerKey = urlBase64ToUint8Array(keyData.publicKey);
+        let sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          // Check if VAPID key changed; if so, unsubscribe cleanly first
+          const curKey = sub.options && sub.options.applicationServerKey ? new Uint8Array(sub.options.applicationServerKey) : null;
+          let same = curKey && curKey.length === appServerKey.length;
+          if (same) {
+            for (let i = 0; i < curKey.length; i++) if (curKey[i] !== appServerKey[i]) { same = false; break; }
+          }
+          if (!same) {
+            await sub.unsubscribe().catch(() => {});
+            sub = null;
+          }
+        }
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: appServerKey
           });
         }
+
+        // 3. Send subscription + followed clubs + custom alert toggles to Worker
+        const subRes = await fetchWithTimeout(`${base}/subscribe`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subscription: sub.toJSON(),
+            followedClubs,
+            clubAlertsMap
+          })
+        }, 8500);
+        const subData = await subRes.json().catch(() => null);
+        if (!subRes.ok || !subData || !subData.ok) {
+          throw new Error((subData && subData.error) || "Failed to save subscription");
+        }
+
+        cloudPushConnected = true;
+        setLS("cp12_push_connected", "true");
+        syncStateToServiceWorker();
+        updateCloudPushUI();
+        showToast("24/7 Cloud Push Connected!");
+        return true;
+      } catch (err) {
+        cloudPushConnected = false;
+        setLS("cp12_push_connected", "false");
+        updateCloudPushUI(`Connection failed: ${err.message || "Check Worker URL & internet"}`, true);
+        return false;
+      }
+    }
+
+    async function disconnectCloudPushServer() {
+      haptic(10);
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          const sub = reg.pushManager ? await reg.pushManager.getSubscription() : null;
+          if (sub) {
+            if (pushWorkerUrl) {
+              await fetchWithTimeout(`${pushWorkerUrl}/unsubscribe`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ endpoint: sub.endpoint })
+              }, 5000).catch(() => {});
+            }
+            await sub.unsubscribe().catch(() => {});
+          }
+        }
       } catch {}
+      cloudPushConnected = false;
+      setLS("cp12_push_connected", "false");
+      syncStateToServiceWorker();
+      updateCloudPushUI("Disconnected from 24/7 Cloud Push.");
+      showToast("Cloud Push disconnected");
+    }
+
+    async function triggerClosedAppPushTest() {
+      haptic(12);
+      const inp = document.getElementById("cloudPushUrlInput");
+      if (!cloudPushConnected || !pushWorkerUrl) {
+        const ok = await connectCloudPushServer(inp ? inp.value : pushWorkerUrl);
+        if (!ok) return;
+      }
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = reg.pushManager ? await reg.pushManager.getSubscription() : null;
+        if (!sub) {
+          const ok = await connectCloudPushServer(pushWorkerUrl);
+          if (!ok) return;
+        }
+        const activeSub = await reg.pushManager.getSubscription();
+        const res = await fetchWithTimeout(`${pushWorkerUrl}/test`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ endpoint: activeSub ? activeSub.endpoint : "", delaySec: 5 })
+        }, 8500);
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok) {
+          showToast("Swipe ClubPulse CLOSED now! Push arrives in 5s...");
+        } else {
+          showToast((data && data.error) || "Push test failed — tap Re-Sync Push");
+        }
+      } catch {
+        showToast("Couldn't reach Worker — check your URL");
+      }
     }
 
     async function registerPeriodicBgSync() {
@@ -2649,6 +2904,7 @@
         document.querySelectorAll("#animStyleChoices .choice-chip").forEach(b => b.classList.toggle("active", b.dataset.astyle === settings.animStyle));
         document.querySelectorAll("#animFeelChoices .choice-chip").forEach(b => b.classList.toggle("active", b.dataset.afeel === settings.animFeel));
       }
+      updateCloudPushUI();
     }
 
     function timeAgo(dateInput) {
@@ -5591,6 +5847,16 @@
         httpsUrl(activeClub.logo) || "./icon-192.png"
       );
       showToast(sent ? "Test notification sent!" : "Enable notifications in Android Settings");
+    });
+    document.getElementById("cloudPushConnectBtn").addEventListener("click", () => {
+      haptic(10);
+      connectCloudPushServer(document.getElementById("cloudPushUrlInput").value);
+    });
+    document.getElementById("cloudPushTest5sBtn").addEventListener("click", () => {
+      triggerClosedAppPushTest();
+    });
+    document.getElementById("cloudPushDisconnectBtn").addEventListener("click", () => {
+      disconnectCloudPushServer();
     });
     document.getElementById("clearReadBtn").addEventListener("click", () => { haptic(10); readIds = new Set(); saveJSON("cp3_read", []); if (newsLoadedOnce) renderFeed(); showToast("Read history cleared"); });
     document.getElementById("clearCacheBtn").addEventListener("click", () => {

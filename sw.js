@@ -1,4 +1,4 @@
-const CACHE_NAME = "clubpulse-v11";
+const CACHE_NAME = "clubpulse-v12";
 const DB_NAME = "clubpulse_bg_db";
 const STORE_NAME = "kv";
 const TRANSFER_RE = /transfer|sign|bid|loan|contract|target|deal|window|move|join/i;
@@ -133,7 +133,7 @@ self.addEventListener("fetch", (event) => {
 /* =============================================
    NOTIFICATION DISPLAY & TAP-TO-OPEN HANDLER
    ============================================= */
-function showClubNotif(title, body, iconUrl, tag) {
+function showClubNotif(title, body, iconUrl, tag, targetUrl) {
   return self.registration.showNotification(title, {
     body: body || "",
     icon: httpsUrl(iconUrl) || "./icon-192.png",
@@ -141,7 +141,7 @@ function showClubNotif(title, body, iconUrl, tag) {
     tag: tag || undefined,
     renotify: Boolean(tag),
     vibrate: [120, 60, 120],
-    data: { url: "./" }
+    data: { url: targetUrl || "./" }
   });
 }
 
@@ -279,7 +279,7 @@ self.addEventListener("sync", (event) => {
   }
 });
 
-/* Standard Web Push handler (ready if a push backend is connected) */
+/* Real 24/7 Web Push handler (Cloudflare Worker -> FCM -> Android) */
 self.addEventListener("push", (event) => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch {
@@ -290,9 +290,29 @@ self.addEventListener("push", (event) => {
       payload.title || "ClubPulse Update",
       payload.body || "Tap to open ClubPulse",
       payload.icon || "./icon-192.png",
-      payload.tag
+      payload.tag,
+      payload.url || "./"
     )
   );
+});
+
+/* Automatically re-register if Android/Chrome rotates the push subscription */
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil((async () => {
+    const state = await idbGet("app_state");
+    if (!state || !state.pushWorkerUrl || !event.newSubscription) return;
+    try {
+      await fetch(`${String(state.pushWorkerUrl).replace(/\/+$/, "")}/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subscription: event.newSubscription.toJSON(),
+          followedClubs: state.followedClubs || [],
+          clubAlertsMap: state.clubAlertsMap || {}
+        })
+      });
+    } catch {}
+  })());
 });
 
 /* State Sync Messages from index.html */
@@ -308,7 +328,8 @@ self.addEventListener("message", (event) => {
           clubAlertsMap: msg.clubAlertsMap || prev.clubAlertsMap || {},
           liveMatchSnapshot: { ...(prev.liveMatchSnapshot || {}), ...(msg.liveMatchSnapshot || {}) },
           seenIds: Array.from(new Set([...(prev.seenIds || []), ...(msg.seenIds || [])])).slice(-240),
-          notificationsOn: Boolean(msg.notificationsOn)
+          notificationsOn: Boolean(msg.notificationsOn),
+          pushWorkerUrl: msg.pushWorkerUrl !== undefined ? msg.pushWorkerUrl : (prev.pushWorkerUrl || "")
         });
       })()
     );
